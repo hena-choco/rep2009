@@ -40,13 +40,18 @@ input[type=range] { width: 100%; }
 .pm-stage > h3 { color: #1a5276; border-bottom: 2px solid #1a5276;
   padding-bottom: 4px; }
 
-/* 票の移転（候補者調整・不出馬候補の下）／無所属候補者別の固定票割合 */
-.transfer-row, .fixed-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-  margin: 2px 0 6px 44px; padding: 6px 10px; background: #eaf2f8;
+/* 票の配分（候補者調整・不出馬候補の下）／無所属候補者別の固定票割合 */
+.alloc-box, .fixed-row { margin: 2px 0 6px 44px; padding: 6px 10px; background: #eaf2f8;
   border-left: 3px solid #1a5276; border-radius: 4px; font-size: 13px; }
-.transfer-row .transfer-label, .fixed-row .fixed-label { color: #1a5276; font-weight: bold; white-space: nowrap; }
-.transfer-row input[type=range], .fixed-row input[type=range] { width: 160px; }
-.transfer-row .transfer-val, .fixed-row .fixed-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fixed-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.alloc-head, .alloc-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.alloc-head { margin-bottom: 4px; }
+.alloc-row { padding: 2px 0; }
+.alloc-name { min-width: 170px; }
+.alloc-absent { opacity: .65; }
+.alloc-box .transfer-label, .fixed-row .fixed-label { color: #1a5276; font-weight: bold; white-space: nowrap; }
+.alloc-row input[type=range], .fixed-row input[type=range] { width: 160px; }
+.alloc-box .transfer-val, .fixed-row .fixed-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .toolbar input[type=search] { padding: 6px 10px; min-width: 240px; }

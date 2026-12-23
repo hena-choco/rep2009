@@ -66,7 +66,9 @@
     indFixedVoteShares: {}, // 無所属候補者ID -> 固定票割合%（上書きのみ。新前元初期値が既定）
     partyCoordinates: defaultPartyCoordinates(), // groupId -> 思想座標[5軸]（暫定評価・変更可）
     withdrawn: {},
-    voteTransfers: {},  // candidateId -> {to: candidateId, rate: %|null（null=自動計算）}
+    voteAllocations: {}, // candidateId -> {manual: true, shares: {candidateId: %}}
+                        // 不出馬候補の票の配分の手動調整分のみ。指定がなければ
+                        // 同じ選挙区の残りの候補者全員へ思想座標で自動配分する
     placement: {},      // candidateId -> districtId
     partyOverrides: {}, // candidateId -> partyCode
     extraCandidates: [],// 新規擁立
@@ -124,12 +126,16 @@
       // 各行に source / reason（配置の根拠）を持つ。旧設定（version 8以前）で
       // 組閣が未操作の旧デフォルト（基本14ポスト・首相以外空欄）の場合は
       // 読み込み時に自動提案を適用し、手動配置はそのまま保持する。
-      version: 9, support: state.support,
+      // version 10: 票の移転を「譲る相手を1人選ぶ」方式から、同じ選挙区の
+      // 残りの候補者全員への思想座標別自動配分に変更。手動調整分だけを
+      // voteAllocations に保存する。旧設定（version 9以前）の voteTransfers
+      // （譲る相手指定）は、その相手への一本化配分として移行する。
+      version: 10, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       indFixedVoteShares: state.indFixedVoteShares,
       partyCoordinates: state.partyCoordinates,
-      voteTransfers: state.voteTransfers,
+      voteAllocations: state.voteAllocations,
       withdrawn: state.withdrawn, placement: state.placement,
       partyOverrides: state.partyOverrides, extraCandidates: state.extraCandidates,
       prDisabled: state.prDisabled, prRanks: state.prRanks, prOrder: state.prOrder,
@@ -218,18 +224,33 @@
           ? Math.min(5, Math.max(-5, v)) : def;
       });
     });
-    state.voteTransfers = {};
-    if (c.voteTransfers && typeof c.voteTransfers === "object") {
-      Object.keys(c.voteTransfers).forEach(function (id) {
-        var t = c.voteTransfers[id];
-        if (!t || typeof t.to !== "string" || !t.to) return;
-        state.voteTransfers[id] = {
-          to: t.to,
-          rate: typeof t.rate === "number" && isFinite(t.rate)
-            ? Math.min(100, Math.max(0, t.rate)) : null
-        };
+    // 票の配分（version 10で自動配分方式に変更）。保存されるのは
+    // 手動調整分のみで、指定のない不出馬候補は自動配分される。
+    // 旧設定（version 9以前）の voteTransfers（譲る相手を1人選ぶ方式）は
+    // 後段（候補者データ再構築後）で一本化配分へ移行する。
+    state.voteAllocations = {};
+    if (c.voteAllocations && typeof c.voteAllocations === "object") {
+      Object.keys(c.voteAllocations).forEach(function (id) {
+        var a = c.voteAllocations[id];
+        if (!a || !a.shares || typeof a.shares !== "object") return;
+        var shares = {}, sum = 0;
+        Object.keys(a.shares).forEach(function (toId) {
+          var v = a.shares[toId];
+          if (typeof v === "number" && isFinite(v)) {
+            shares[toId] = Math.min(100, Math.max(0, v));
+            sum += shares[toId];
+          }
+        });
+        if (sum > 100) { // 合計100%を超える壊れた設定は比例縮小する
+          Object.keys(shares).forEach(function (toId) {
+            shares[toId] = shares[toId] * 100 / sum;
+          });
+        }
+        state.voteAllocations[id] = { manual: true, shares: shares };
       });
     }
+    var legacyVoteTransfers = c.voteTransfers &&
+      typeof c.voteTransfers === "object" ? c.voteTransfers : null;
     state.withdrawn = c.withdrawn || {};
     state.placement = c.placement || {};
     state.partyOverrides = c.partyOverrides || {};
@@ -303,6 +324,29 @@
     }
     state.swapSource = null; state.moveSource = null; state.result = null;
     rebuildCandHome();
+    // 旧方式（譲る相手指定）の移行: その相手への一本化配分（手動配分）に
+    // する。移転率が自動計算だった場合は、読み込んだ思想座標で計算した
+    // 自動移転率を割合として保持し、移行前後で配分される票を変えない。
+    // 新方式の手動調整が既にある候補者はそちらを優先する。
+    if (legacyVoteTransfers) {
+      Object.keys(legacyVoteTransfers).forEach(function (id) {
+        if (state.voteAllocations[id]) return;
+        var t = legacyVoteTransfers[id];
+        if (!t || typeof t.to !== "string" || !t.to) return;
+        var autoRate = null;
+        if (candHome[id] && candHome[t.to]) {
+          autoRate = engine.transferRate(
+            effParty(candHome[id].candidate),
+            effParty(candHome[t.to].candidate), {
+              coordinates: state.partyCoordinates,
+              fromProfile: data.profiles[id],
+              toProfile: data.profiles[t.to]
+            });
+        }
+        var migrated = engine.migrateLegacyVoteTransfer(t, autoRate);
+        if (migrated) state.voteAllocations[id] = migrated;
+      });
+    }
     renderSliders(); renderCandidates(); renderPrLists(); renderPreCabinet();
     saveSettings();
   }
@@ -541,7 +585,7 @@
     }
     if (screen === "prlists") renderPrLists();
     if (screen === "members") renderMembers();
-    // 思想座標・支持率の変更を候補者調整の移転率表示に反映し、
+    // 思想座標・支持率の変更を候補者調整の配分表示に反映し、
     // 支持率・政策画面は現在の設定で描き直す
     if (screen === "candidates") renderCandidates();
     if (screen === "support") renderSliders();
@@ -585,8 +629,10 @@
     var rate = engine.transferRate("dpj", "sdp", {
       coordinates: state.partyCoordinates
     });
-    el.textContent = "例：民主党→社民党の移転率は約" +
+    el.textContent = "例：民主党→社民党の配分の重みは約" +
       Math.round(rate) + "%（連立ボーナス込み）。" +
+      "重み合計が100%を超える選挙区では比例縮小して配分し、" +
+      "100%以下では残りが棄権・白票になります。" +
       "連立・推薦+15（上限85%）、同政党内90%、無所属・諸派は一律30%です。";
   }
   function renderSliders() {
@@ -789,7 +835,9 @@
     return state.placement[id] || candHome[id].district.districtId;
   }
 
+  var currentAllocations = {}; // 描画中の配分スナップショット（スライダー操作用）
   function renderCandidates() {
+    currentAllocations = {};
     var q = document.getElementById("district-search").value.trim();
     var pref = prefFilter.value;
     var partyFilter = candPartyFilter.value;
@@ -870,57 +918,123 @@
               : "") +
             "</div>";
         }
-        // 不出馬候補は、同じ選挙区の残りの候補者へ票を譲れる。
-        // 譲る相手を選ばなければ従来どおり票は消える。移転率は思想座標から
-        // 自動計算され、スライダーで個別に上書きできる。
+        // 不出馬候補の予測得票は、同じ選挙区の残りの候補者全員へ
+        // 思想座標の近さに応じて自動配分される（重み合計が100%を超える
+        // 場合のみ比例縮小、残りは棄権・白票）。配分先ごとのスライダーで
+        // 手動調整でき（合計100%まで。他を0にすれば一本化できる）、
+        // 手動調整した配分は座標を変更しても上書きされない。
+        // 配分先が後から不出馬になった場合、自動配分は残りの候補者で
+        // 再正規化し、手動配分は再正規化せずその分を棄権扱いとする。
         if (withdrawn && !c.prOnly) {
           var recipients = (byDistrict[d.districtId] || []).filter(function (o) {
             return o.id !== c.id && !state.withdrawn[o.id] && !o.prOnly;
           }).slice().sort(function (a, b) { return b.baseSupport - a.baseSupport; });
-          var transfer = state.voteTransfers[c.id] || null;
-          var recip = transfer ? recipients.filter(function (o) {
-            return o.id === transfer.to;
-          })[0] : null;
-          var options = '<option value="">譲らない（票は消える）</option>' +
-            recipients.map(function (o) {
-              var og = groupById[engine.PARTY_TO_GROUP[effParty(o)] || "shoha"];
-              return '<option value="' + o.id + '"' +
-                (transfer && transfer.to === o.id ? " selected" : "") + ">" +
-                esc(o.name) + "（" + esc(og.name) + "）</option>";
-            }).join("");
-          if (transfer && !recip) {
-            var missingName = candHome[transfer.to]
-              ? candHome[transfer.to].candidate.name : transfer.to;
-            options += '<option value="' + esc(transfer.to) + '" selected>' +
-              esc(missingName) + "（現在この選挙区の残りの候補者ではないため移転されません）</option>";
-          }
-          html += '<div class="transfer-row">' +
-            '<span class="transfer-label">票を譲る相手</span>' +
-            '<select data-transfer-to="' + c.id + '">' + options + "</select>";
-          if (transfer && recip) {
-            var detail = engine.transferRateDetail(effParty(c), effParty(recip), {
+          var setting = state.voteAllocations[c.id];
+          var manualShares = setting && setting.manual && setting.shares
+            ? setting.shares : null;
+          var recipientArgs = recipients.map(function (o) {
+            return { id: o.id, party: effParty(o), profile: data.profiles[o.id] };
+          });
+          var alloc = engine.voteAllocation(effParty(c), recipientArgs, {
+            coordinates: state.partyCoordinates,
+            fromProfile: data.profiles[c.id],
+            manualShares: manualShares
+          });
+          // 手動調整中は「自動配分なら何%か」を併記する
+          var autoRateById = {};
+          if (manualShares) {
+            engine.voteAllocation(effParty(c), recipientArgs, {
               coordinates: state.partyCoordinates,
-              fromProfile: data.profiles[c.id],
-              toProfile: data.profiles[recip.id]
-            });
-            var rateVal = typeof transfer.rate === "number"
-              ? transfer.rate : Math.round(detail.rate);
-            var reason = detail.reason === "sameParty" ? "同政党内"
-              : detail.reason === "independent" ? "無所属・諸派が関わるため一律"
-              : "思想距離 " + detail.distance.toFixed(1) + " から自動計算" +
-                (detail.bonus ? "（連立・推薦ボーナス+15込み）" : "");
-            html += '<span class="transfer-label">移転率</span>' +
-              '<input type="range" min="0" max="100" step="1" value="' + rateVal +
-              '" data-transfer-rate="' + c.id + '">' +
-              '<span class="transfer-val" data-transfer-rate-val="' + c.id + '">' +
-              rateVal.toFixed(0) + "%" +
-              (typeof transfer.rate === "number" ? "（手動・自動計算は " +
-                detail.rate.toFixed(0) + "%）" : "（" + reason + "）") + "</span>" +
-              (typeof transfer.rate === "number"
-                ? '<button data-transfer-auto="' + c.id + '">自動計算に戻す</button>'
-                : "") +
-              '<span class="meta">撤退候補の予測得票のうちこの割合が相手に上乗せされ、残りは消えます</span>';
+              fromProfile: data.profiles[c.id]
+            }).allocations.forEach(function (a) { autoRateById[a.toId] = a.rate; });
           }
+          var allocById = {};
+          alloc.allocations.forEach(function (a) { allocById[a.toId] = a; });
+          // 手動配分で現在は残りの候補者でない相手（後から不出馬・移動等）。
+          // その分は再正規化せず棄権扱い。スライダーで減らすことはできる。
+          var absentIds = manualShares ? Object.keys(manualShares).filter(function (id) {
+            return !allocById[id];
+          }) : [];
+          // スライダー操作時のスナップショット。自動配分は表示中の
+          // スライダー位置（整数%）で手動配分へ切り替える。
+          var cacheShares = {};
+          recipients.forEach(function (o) {
+            cacheShares[o.id] = manualShares
+              ? allocById[o.id].rate : Math.round(allocById[o.id].rate);
+          });
+          absentIds.forEach(function (id) { cacheShares[id] = manualShares[id]; });
+          if (!manualShares) {
+            var cacheSum = Object.keys(cacheShares).reduce(function (a, id) {
+              return a + cacheShares[id];
+            }, 0);
+            while (cacheSum > 100) { // 四捨五入で100%を超えた分は最大の配分先から引く
+              var maxId = Object.keys(cacheShares).sort(function (a, b) {
+                return cacheShares[b] - cacheShares[a];
+              })[0];
+              cacheShares[maxId]--; cacheSum--;
+            }
+          }
+          currentAllocations[c.id] = {
+            manual: alloc.manual, shares: cacheShares, absentIds: absentIds
+          };
+          var weightSum = alloc.allocations.reduce(function (a, x) {
+            return a + x.weight;
+          }, 0);
+          html += '<div class="alloc-box" data-alloc-box="' + c.id + '">' +
+            '<div class="alloc-head">' +
+            '<span class="transfer-label">票の配分</span>' +
+            '<span data-alloc-mode="' + c.id + '">' +
+            (alloc.manual ? "手動調整" : "自動配分") + "</span>" +
+            '<span class="transfer-val" data-alloc-summary="' + c.id + '">' +
+            "配分合計 " + alloc.totalRate.toFixed(1) + "% / 棄権・白票 " +
+            alloc.abstainRate.toFixed(1) + "%</span>" +
+            (alloc.manual
+              ? '<button data-alloc-auto="' + c.id + '">自動配分に戻す</button>'
+              : "") +
+            '<span class="meta">' + (alloc.manual
+              ? "合計100%まで調整できます。座標を変更しても上書きされません。"
+              : "思想座標の近さで配分します。" +
+                (alloc.normalized
+                  ? "重み合計" + weightSum.toFixed(1) + "%のため比例縮小しています。"
+                  : "残りは棄権・白票扱いです。")) +
+            "</span></div>";
+          if (!recipients.length && !absentIds.length) {
+            html += '<div class="alloc-row"><span class="meta">' +
+              "配分先の候補者がいないため、全て棄権・白票扱いです</span></div>";
+          }
+          recipients.forEach(function (o) {
+            var a = allocById[o.id];
+            var basis = a.reason === "sameParty" ? "同政党内"
+              : a.reason === "independent" ? "無所属・諸派が関わるため一律"
+              : "思想距離 " + a.distance.toFixed(1) +
+                (a.bonus ? "・連立・推薦+15込み" : "");
+            html += '<div class="alloc-row">' +
+              '<span class="alloc-name">' + partyTag(effParty(o)) + " " +
+              esc(o.name) + "</span>" +
+              '<input type="range" min="0" max="100" step="1" value="' +
+              Math.round(a.rate) + '" data-alloc-from="' + c.id +
+              '" data-alloc-to="' + o.id + '">' +
+              '<span class="transfer-val" data-alloc-val="' + c.id + "|" + o.id + '">' +
+              a.rate.toFixed(1) + "%</span>" +
+              '<span class="meta">' + (alloc.manual
+                ? "自動配分なら " + (autoRateById[o.id] || 0).toFixed(1) + "%"
+                : "重み " + a.weight.toFixed(1) + "%（" + basis + "）") +
+              "</span></div>";
+          });
+          absentIds.forEach(function (id) {
+            var absentCand = candHome[id] ? candHome[id].candidate : null;
+            html += '<div class="alloc-row alloc-absent">' +
+              '<span class="alloc-name">' +
+              (absentCand ? partyTag(effParty(absentCand)) + " " : "") +
+              esc(absentCand ? absentCand.name : id) + "</span>" +
+              '<input type="range" min="0" max="100" step="1" value="' +
+              Math.round(manualShares[id]) + '" data-alloc-from="' + c.id +
+              '" data-alloc-to="' + esc(id) + '">' +
+              '<span class="transfer-val" data-alloc-val="' + c.id + "|" + esc(id) + '">' +
+              manualShares[id].toFixed(1) + "%</span>" +
+              '<span class="meta">現在は残りの候補者ではないため棄権扱い' +
+              "（再正規化しません）</span></div>";
+          });
           html += "</div>";
         }
       });
@@ -929,12 +1043,13 @@
     });
     var nWithdrawn = Object.keys(state.withdrawn).filter(function (k) { return state.withdrawn[k]; }).length;
     var nMoved = Object.keys(state.placement).length;
-    var nTransfers = Object.keys(state.voteTransfers).filter(function (k) {
-      return state.withdrawn[k] && state.voteTransfers[k] && state.voteTransfers[k].to;
+    var nManualAlloc = Object.keys(state.voteAllocations).filter(function (k) {
+      return state.withdrawn[k] && state.voteAllocations[k] &&
+        state.voteAllocations[k].manual;
     }).length;
     document.getElementById("adjust-note").textContent =
-      "表示 " + shown + "選挙区 / 不出馬 " + nWithdrawn + "人 / 票の譲渡 " + nTransfers +
-      "件 / 移動済み " + nMoved +
+      "表示 " + shown + "選挙区 / 不出馬 " + nWithdrawn +
+      "人（票は自動配分・手動調整 " + nManualAlloc + "件）/ 移動済み " + nMoved +
       "人 / 新規擁立 " + state.extraCandidates.length + "人（全政党分を編集可能）";
     var banner = document.getElementById("swap-banner");
     if (state.moveSource && candHome[state.moveSource]) {
@@ -995,10 +1110,12 @@
         state.extraCandidates = state.extraCandidates.filter(function (c) { return c.id !== id; });
         delete state.withdrawn[id]; delete state.placement[id];
         delete state.partyOverrides[id]; delete state.prDisabled[id];
-        delete state.voteTransfers[id];
+        delete state.voteAllocations[id];
         delete state.indFixedVoteShares[id];
-        Object.keys(state.voteTransfers).forEach(function (k) {
-          if (state.voteTransfers[k].to === id) delete state.voteTransfers[k];
+        // 削除した候補者への手動配分は取り除く（その分は棄権扱いになる）
+        Object.keys(state.voteAllocations).forEach(function (k) {
+          var a = state.voteAllocations[k];
+          if (a && a.shares) delete a.shares[id];
         });
         rebuildCandHome();
         renderCandidates(); renderPrLists(); saveSettings();
@@ -1015,30 +1132,51 @@
         renderCandidates(); saveSettings();
       });
     });
-    wrap.querySelectorAll("[data-transfer-to]").forEach(function (sel) {
-      sel.addEventListener("change", function () {
-        var id = sel.dataset.transferTo;
-        if (sel.value) state.voteTransfers[id] = { to: sel.value, rate: null };
-        else delete state.voteTransfers[id];
-        renderCandidates(); saveSettings();
-      });
-    });
-    wrap.querySelectorAll("[data-transfer-rate]").forEach(function (input) {
+    // 票の配分スライダー: 動かした時点で手動調整として保存する。
+    // 合計が100%を超える設定はできないよう、その配分先の上限で止める
+    // （残りの候補者でない相手への手動分も合計に含める）。
+    wrap.querySelectorAll("[data-alloc-to]").forEach(function (input) {
       input.addEventListener("input", function () {
-        var id = input.dataset.transferRate;
-        if (!state.voteTransfers[id]) return;
-        // スライダーを動かしたら手動上書きとして保存する（再描画はしない）
-        state.voteTransfers[id].rate = parseFloat(input.value);
-        var label = wrap.querySelector('[data-transfer-rate-val="' + id + '"]');
-        if (label) label.textContent = parseFloat(input.value).toFixed(0) + "%（手動）";
+        var fromId = input.dataset.allocFrom;
+        var toId = input.dataset.allocTo;
+        var cache = currentAllocations[fromId];
+        if (!cache) return;
+        var shares = {};
+        Object.keys(cache.shares).forEach(function (id) {
+          shares[id] = cache.shares[id];
+        });
+        var others = Object.keys(shares).reduce(function (a, id) {
+          return id === toId ? a : a + shares[id];
+        }, 0);
+        var maxAllowed = Math.max(0, 100 - others);
+        var v = parseFloat(input.value);
+        if (v > maxAllowed) { v = maxAllowed; input.value = v; }
+        shares[toId] = v;
+        state.voteAllocations[fromId] = { manual: true, shares: shares };
+        cache.manual = true;
+        cache.shares = shares;
+        var label = wrap.querySelector(
+          '[data-alloc-val="' + fromId + "|" + toId + '"]');
+        if (label) label.textContent = v.toFixed(1) + "%";
+        var mode = wrap.querySelector('[data-alloc-mode="' + fromId + '"]');
+        if (mode) mode.textContent = "手動調整";
+        var applied = Object.keys(shares).reduce(function (a, id) {
+          return cache.absentIds.indexOf(id) >= 0 ? a : a + shares[id];
+        }, 0);
+        var summary = wrap.querySelector(
+          '[data-alloc-summary="' + fromId + '"]');
+        if (summary) {
+          summary.textContent = "配分合計 " + applied.toFixed(1) +
+            "% / 棄権・白票 " + Math.max(0, 100 - applied).toFixed(1) + "%" +
+            (others + v >= 100 ? "（合計100%まで）" : "");
+        }
         saveSettings();
       });
       input.addEventListener("change", function () { renderCandidates(); });
     });
-    wrap.querySelectorAll("[data-transfer-auto]").forEach(function (b) {
+    wrap.querySelectorAll("[data-alloc-auto]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var id = b.dataset.transferAuto;
-        if (state.voteTransfers[id]) state.voteTransfers[id].rate = null;
+        delete state.voteAllocations[b.dataset.allocAuto];
         renderCandidates(); saveSettings();
       });
     });
@@ -1083,7 +1221,7 @@
   document.getElementById("district-search").addEventListener("input", renderCandidates);
   prefFilter.addEventListener("change", renderCandidates);
   document.getElementById("reset-candidates").addEventListener("click", function () {
-    state.withdrawn = {}; state.voteTransfers = {};
+    state.withdrawn = {}; state.voteAllocations = {};
     state.indFixedVoteShares = {};
     state.placement = {}; state.partyOverrides = {};
     state.extraCandidates = []; state.swapSource = null; state.moveSource = null;
@@ -1192,7 +1330,7 @@
       indFixedVoteShares: state.indFixedVoteShares,
       partyCoordinates: state.partyCoordinates,
       withdrawn: state.withdrawn,
-      voteTransfers: state.voteTransfers,
+      voteAllocations: state.voteAllocations,
       placement: state.placement,
       partyOverrides: state.partyOverrides,
       extraCandidates: state.extraCandidates,
@@ -1985,7 +2123,11 @@
       return true;
     });
     sortPeople(rows, sortMode);
-    var shown = rows.slice(0, 200);
+    // 該当者全員を表示する。首班指名では当選議員480人、内閣編成では
+    // 解散前衆参719人が対象になりうるが、この規模の表描画は問題ない。
+    // 先頭だけに絞ると、氏名順で後ろの議員（鳩山由紀夫など）が
+    // 検索しない限り選択できず、他党候補を選べないように見えてしまう。
+    var shown = rows;
     var html = "<table><tr><th>衆/参</th><th>名前</th><th>政党</th><th>会派</th>" +
       "<th>選挙区</th><th class='num'>当選回数</th><th class='num'>年齢</th><th></th></tr>";
     shown.forEach(function (m) {
@@ -2008,7 +2150,7 @@
     var wrap = document.getElementById("picker-list");
     wrap.innerHTML = html;
     document.getElementById("picker-note").textContent =
-      "該当 " + rows.length + "人" + (rows.length > shown.length ? "（先頭200人を表示）" : "");
+      "該当 " + rows.length + "人（全員表示）";
     wrap.querySelectorAll("[data-picker-select]").forEach(function (b) {
       b.addEventListener("click", function () {
         var chosen = pickerState.pool.filter(function (m) {

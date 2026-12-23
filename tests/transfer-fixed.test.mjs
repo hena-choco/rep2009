@@ -1,4 +1,4 @@
-// 固定票・浮動票分離と、思想座標による票の移転率の検証
+// 固定票・浮動票分離と、思想座標による票の自動配分の検証
 // 実行: node tests/transfer-fixed.test.mjs
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -193,7 +193,7 @@ check("全政党の座標が5軸で、旧4軸上書きにはエネルギー初�
 check("無所属・諸派には座標がない",
   !engine.PARTY_COORDINATES.ind && !engine.PARTY_COORDINATES.shoha);
 
-// 5. 移転率の代表例
+// 5. 配分の重み（移転率）の代表例
 {
   const d = engine.transferRateDetail("dpj", "sdp");
   console.log(`  民主→社民: 距離${d.distance.toFixed(2)} 基礎${d.baseRate.toFixed(1)}% +連立${d.bonus} = ${d.rate.toFixed(1)}%`);
@@ -230,86 +230,233 @@ check("無所属・諸派には座標がない",
   check("推薦関係なら+15", approx(recommended - plain, 15));
 }
 
-// 6. 撤退時に譲る相手へ票が移る（岩手第4区: 小沢一郎・民主 → 小原宣良・社民）
+// 6. 撤退時に残りの候補者全員へ自動配分される
+//    （岩手第4区: 小沢一郎・民主62.56%が撤退 → 社民・自民・幸福・共産へ）
 {
-  const fromId = "iwate-4-1", toId = "iwate-4-2", districtId = "iwate-4";
+  const fromId = "iwate-4-1", districtId = "iwate-4";
   const fromShare = rowOf(base, districtId, fromId).share;
-  const toShare = rowOf(base, districtId, toId).share;
-  const noTransfer = engine.simulate(data, { withdrawn: { [fromId]: true } });
-  check("譲らなければ相手の得票は増えない（票は消える）",
-    approx(rowOf(noTransfer, districtId, toId).share, toShare));
-  const moved = engine.simulate(data, {
-    withdrawn: { [fromId]: true },
-    voteTransfers: { [fromId]: { to: toId, rate: null } }
-  });
-  const row = rowOf(moved, districtId, toId);
-  const expected = toShare + fromShare * engine.transferRate("dpj", "sdp") / 100;
-  console.log(`  岩手第4区: 社民 ${toShare.toFixed(1)}% → ${row.share.toFixed(1)}%（移転分 ${row.transferIn.toFixed(1)}%）`);
-  check("自動計算の移転率で相手に上乗せされる", approx(row.share, expected, 0.01));
+  const moved = engine.simulate(data, { withdrawn: { [fromId]: true } });
   const dr = moved.districtResults.find((x) => x.district.districtId === districtId);
-  check("移転記録が残る（自動計算・約53%）",
-    dr.transfers.length === 1 && dr.transfers[0].auto === true &&
-    approx(dr.transfers[0].rate, 53.00, 0.1));
-  check("移転で当選者が社民候補に変わる", dr.winner && dr.winner.id === toId);
-  check("移転後も総480議席", total(moved) === 480);
+  const alloc = dr.allocations[0];
+  const rateOf = (id) => alloc.shares.find((a) => a.toId === id).rate;
+  console.log("  岩手第4区・民主撤退の自動配分: " +
+    alloc.shares.map((a) => `${a.toParty} ${a.rate.toFixed(1)}%`).join(" / ") +
+    ` / 棄権 ${alloc.abstainRate.toFixed(1)}%`);
+  check("自動配分: 残りの候補者全員（4人）に配分される",
+    alloc.manual === false && alloc.shares.length === 4 &&
+    alloc.shares.every((a) => a.rate > 0));
+  check("自動配分: 重み合計100%超は比例縮小して合計100%・棄権0%",
+    alloc.normalized === true && approx(alloc.totalRate, 100, 0.001) &&
+    approx(alloc.abstainRate, 0, 0.001) &&
+    alloc.shares.reduce((a, x) => a + x.weight, 0) > 100);
+  check("自動配分: 近い政党ほど配分が多い（社民31.6 > 自民27.2 > 共産27.0 > 幸福14.3）",
+    approx(rateOf("iwate-4-2"), 31.6, 0.1) &&
+    approx(rateOf("iwate-4-3"), 27.2, 0.1) &&
+    approx(rateOf("iwate-4-5"), 27.0, 0.1) &&
+    approx(rateOf("iwate-4-4"), 14.3, 0.1) &&
+    rateOf("iwate-4-2") > rateOf("iwate-4-3") &&
+    rateOf("iwate-4-5") > rateOf("iwate-4-4"));
+  check("自動配分: 各配分先の得票に予測得票×配分割合が上乗せされる",
+    alloc.shares.every((a) => approx(
+      rowOf(moved, districtId, a.toId).share,
+      rowOf(base, districtId, a.toId).share + fromShare * a.rate / 100, 0.01)));
+  check("自動配分後も総480議席", total(moved) === 480);
 
-  // 手動上書き50%
-  const manual = engine.simulate(data, {
+  // 重み合計が100%以下の場合はそのまま配分し、残りは棄権
+  // （北海道第3区: 森山佳則・幸福2.2%が撤退 → 自民・民主へ）
+  const small = engine.simulate(data, { withdrawn: { "hokkaido-3-3": true } });
+  const smallAlloc = small.districtResults
+    .find((x) => x.district.districtId === "hokkaido-3").allocations[0];
+  check("自動配分: 重み合計100%以下はそのまま（合計75.5%・棄権24.5%）",
+    smallAlloc.normalized === false &&
+    approx(smallAlloc.totalRate, 75.5, 0.1) &&
+    approx(smallAlloc.abstainRate, 24.5, 0.1) &&
+    approx(smallAlloc.shares.find((a) => a.toId === "hokkaido-3-1").rate,
+      engine.transferRate("hrp", "ldp"), 0.01));
+
+  // 配分関数の不変条件: どんな相手構成でも合計は100%以下
+  const synthetic = engine.voteAllocation("dpj", [
+    { id: "a", party: "sdp" }, { id: "b", party: "jcp" },
+    { id: "c", party: "ldp" }, { id: "d", party: "komei" },
+    { id: "e", party: "dpj" }, { id: "f", party: "ind" }
+  ]);
+  check("自動配分: 合計が100%を超えない（同政党・無所属混在でも）",
+    synthetic.totalRate <= 100.001 && synthetic.abstainRate >= 0);
+  const none = engine.voteAllocation("dpj", []);
+  check("自動配分: 配分先がいなければ全て棄権",
+    none.totalRate === 0 && none.abstainRate === 100);
+
+  // 手動調整で他候補を0にして一本化できる
+  const oneHot = engine.simulate(data, {
     withdrawn: { [fromId]: true },
-    voteTransfers: { [fromId]: { to: toId, rate: 50 } }
+    voteAllocations: { [fromId]: { manual: true, shares: { "iwate-4-2": 53 } } }
   });
-  check("移転率を手動50%に上書きできる",
-    approx(rowOf(manual, districtId, toId).share, toShare + fromShare * 0.5, 0.01));
-  // 座標を動かすと自動計算が変わる（社民を民主と同一座標へ → 上限85%）
-  const coordMoved = engine.simulate(data, {
+  const oneHotAlloc = oneHot.districtResults
+    .find((x) => x.district.districtId === districtId).allocations[0];
+  check("手動配分: 社民へ53%に一本化でき、他は0%・棄権47%",
+    oneHotAlloc.manual === true &&
+    approx(oneHotAlloc.shares.find((a) => a.toId === "iwate-4-2").rate, 53) &&
+    oneHotAlloc.shares.filter((a) => a.toId !== "iwate-4-2")
+      .every((a) => a.rate === 0) &&
+    approx(oneHotAlloc.abstainRate, 47));
+  check("手動配分: 一本化で当選者が社民候補になる",
+    oneHot.districtResults.find((x) => x.district.districtId === districtId)
+      .winner.id === "iwate-4-2");
+  // 手動配分は座標を変更しても上書きされない。自動配分は追従する。
+  const manualCoord = engine.simulate(data, {
     withdrawn: { [fromId]: true },
-    voteTransfers: { [fromId]: { to: toId, rate: null } },
+    voteAllocations: { [fromId]: { manual: true, shares: { "iwate-4-2": 53 } } },
     partyCoordinates: { sdp: engine.PARTY_COORDINATES.dpj }
   });
-  check("座標変更が自動計算に反映される（上限85%）",
-    approx(rowOf(coordMoved, districtId, toId).share,
-      toShare + fromShare * 0.85, 0.01));
-  // 譲る相手も不出馬・別選挙区の相手・出馬中の候補者からの移転は効かない
-  const bothOut = engine.simulate(data, {
-    withdrawn: { [fromId]: true, [toId]: true },
-    voteTransfers: { [fromId]: { to: toId, rate: null } }
-  });
-  check("譲る相手も不出馬なら移転しない",
-    bothOut.districtResults.find((x) => x.district.districtId === districtId)
-      .transfers.length === 0);
-  const otherDistrict = engine.simulate(data, {
+  check("手動配分: 座標変更で上書きされない",
+    approx(manualCoord.districtResults
+      .find((x) => x.district.districtId === districtId)
+      .allocations[0].shares.find((a) => a.toId === "iwate-4-2").rate, 53));
+  const autoCoord = engine.simulate(data, {
     withdrawn: { [fromId]: true },
-    voteTransfers: { [fromId]: { to: "hokkaido-1-3", rate: null } }
+    partyCoordinates: { sdp: engine.PARTY_COORDINATES.dpj }
   });
-  check("別選挙区の相手へは移転しない",
-    approx(rowOf(otherDistrict, "hokkaido-1", "hokkaido-1-3").share,
-      rowOf(base, "hokkaido-1", "hokkaido-1-3").share));
+  check("自動配分: 座標変更に追従する（社民の重み85%・配分が増える）",
+    autoCoord.districtResults.find((x) => x.district.districtId === districtId)
+      .allocations[0].shares.find((a) => a.toId === "iwate-4-2").rate >
+      rateOf("iwate-4-2"));
+  // 手動配分の合計が100%を超える設定は比例縮小して100%に収める
+  const over = engine.voteAllocation("dpj",
+    [{ id: "a", party: "sdp" }, { id: "b", party: "ldp" }],
+    { manualShares: { a: 80, b: 80 } });
+  check("手動配分: 合計100%超は比例縮小される（80+80 → 50+50）",
+    approx(over.totalRate, 100, 0.001) &&
+    over.allocations.every((a) => approx(a.rate, 50)));
+
+  // 複数候補の撤退はそれぞれ独立に配分して合算する
+  // （岩手第4区: 民主・自民が撤退 → 社民は両方から受け取る）
+  const multi = engine.simulate(data, {
+    withdrawn: { "iwate-4-1": true, "iwate-4-3": true }
+  });
+  const multiDr = multi.districtResults.find((x) => x.district.districtId === districtId);
+  const sdpIn = multiDr.allocations.reduce((sum, al) => sum +
+    al.shares.filter((a) => a.toId === "iwate-4-2")
+      .reduce((x, a) => x + a.amount, 0), 0);
+  check("複数撤退: それぞれ独立に配分され、配分先で合算される",
+    multiDr.allocations.length === 2 &&
+    approx(rowOf(multi, districtId, "iwate-4-2").transferIn, sdpIn, 0.01) &&
+    sdpIn > 0 && total(multi) === 480);
+  check("複数撤退: 撤退候補同士では配分しない",
+    multiDr.allocations.every((al) =>
+      al.shares.every((a) => a.toId !== "iwate-4-1" && a.toId !== "iwate-4-3")));
+
+  // 配分先が後から不出馬になった場合:
+  // 自動配分は残りの候補者で再正規化、手動配分は再正規化せず棄権扱い
+  const autoRecipientOut = engine.simulate(data, {
+    withdrawn: { [fromId]: true, "iwate-4-2": true }
+  });
+  const autoOutAlloc = autoRecipientOut.districtResults
+    .find((x) => x.district.districtId === districtId)
+    .allocations.find((al) => al.fromId === fromId);
+  check("配分先の不出馬: 自動配分は残り3人で再正規化（合計100%・棄権0%）",
+    autoOutAlloc.shares.length === 3 &&
+    approx(autoOutAlloc.totalRate, 100, 0.001) &&
+    approx(autoOutAlloc.abstainRate, 0, 0.001));
+  const manualRecipientOut = engine.simulate(data, {
+    withdrawn: { [fromId]: true, "iwate-4-2": true },
+    voteAllocations: { [fromId]: { manual: true,
+      shares: { "iwate-4-2": 53, "iwate-4-3": 20 } } }
+  });
+  const manualOutAlloc = manualRecipientOut.districtResults
+    .find((x) => x.district.districtId === districtId)
+    .allocations.find((al) => al.fromId === fromId);
+  check("配分先の不出馬: 手動分は再正規化せず棄権（自民20%のまま・棄権80%）",
+    approx(manualOutAlloc.shares.find((a) => a.toId === "iwate-4-3").rate, 20) &&
+    approx(manualOutAlloc.unappliedManualRate, 53) &&
+    approx(manualOutAlloc.abstainRate, 80));
+
+  // 出馬中の候補者からは配分されない
   const stillRunning = engine.simulate(data, {
-    voteTransfers: { [fromId]: { to: toId, rate: null } }
+    voteAllocations: { [fromId]: { manual: true, shares: { "iwate-4-2": 53 } } }
   });
-  check("出馬中の候補者からは移転しない",
-    approx(rowOf(stillRunning, districtId, toId).share, toShare) &&
-    total(stillRunning) === 480);
+  check("出馬中の候補者からは配分しない",
+    stillRunning.districtResults.find((x) => x.district.districtId === districtId)
+      .allocations.length === 0 && total(stillRunning) === 480);
 }
 
-// 7. 設定保存（version 9）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
+// 6b. 旧設定（譲る相手指定）の移行: その相手への一本化配分になる
+{
+  const fromId = "iwate-4-1", districtId = "iwate-4";
+  const legacyAuto = engine.simulate(data, {
+    withdrawn: { [fromId]: true },
+    voteTransfers: { [fromId]: { to: "iwate-4-2", rate: null } }
+  });
+  const legacyAlloc = legacyAuto.districtResults
+    .find((x) => x.district.districtId === districtId).allocations[0];
+  check("旧設定移行: 自動移転率のまま社民へ一本化（約53%・他0%・棄権47%）",
+    legacyAlloc.manual === true &&
+    approx(legacyAlloc.shares.find((a) => a.toId === "iwate-4-2").rate,
+      engine.transferRate("dpj", "sdp"), 0.1) &&
+    legacyAlloc.shares.filter((a) => a.toId !== "iwate-4-2")
+      .every((a) => a.rate === 0) &&
+    approx(legacyAlloc.abstainRate, 47, 0.1));
+  const legacyManual = engine.simulate(data, {
+    withdrawn: { [fromId]: true },
+    voteTransfers: { [fromId]: { to: "iwate-4-2", rate: 50 } }
+  });
+  check("旧設定移行: 手動移転率50%はそのまま一本化配分50%になる",
+    approx(legacyManual.districtResults
+      .find((x) => x.district.districtId === districtId)
+      .allocations[0].shares.find((a) => a.toId === "iwate-4-2").rate, 50));
+  check("旧設定移行: migrateLegacyVoteTransfer が一本化配分を返す",
+    JSON.stringify(engine.migrateLegacyVoteTransfer(
+      { to: "x", rate: 50 }, 53)) ===
+      '{"manual":true,"shares":{"x":50}}' &&
+    JSON.stringify(engine.migrateLegacyVoteTransfer(
+      { to: "x", rate: null }, 53)) ===
+      '{"manual":true,"shares":{"x":53}}' &&
+    engine.migrateLegacyVoteTransfer(null, 53) === null);
+  // 新方式の手動調整があれば旧指定より優先される
+  const both = engine.simulate(data, {
+    withdrawn: { [fromId]: true },
+    voteAllocations: { [fromId]: { manual: true, shares: { "iwate-4-3": 10 } } },
+    voteTransfers: { [fromId]: { to: "iwate-4-2", rate: 50 } }
+  });
+  check("旧設定移行: 新方式の手動調整が旧指定より優先される",
+    approx(both.districtResults.find((x) => x.district.districtId === districtId)
+      .allocations[0].shares.find((a) => a.toId === "iwate-4-3").rate, 10));
+}
+
+// 7. 設定保存（version 10）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
 {
   const appJs = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  check("設定versionが9に上がっている（思想座標5軸化・組閣自動提案）", /version: 9/.test(appJs));
+  check("設定versionが10に上がっている（票の自動配分方式）", /version: 10/.test(appJs));
   check("設定に固定票割合（政党別・諸派党派別・無所属候補者別）等が含まれる",
     appJs.includes("fixedVoteShares: state.fixedVoteShares") &&
     appJs.includes("shohaFixedVoteShares: state.shohaFixedVoteShares") &&
     appJs.includes("indFixedVoteShares: state.indFixedVoteShares") &&
     appJs.includes("partyCoordinates: state.partyCoordinates") &&
-    appJs.includes("voteTransfers: state.voteTransfers"));
+    appJs.includes("voteAllocations: state.voteAllocations"));
   check("旧設定（version 6以前）読み込みで初期値を補う処理がある",
     appJs.includes("state.fixedVoteShares = defaultFixedVoteShares()") &&
     appJs.includes("state.shohaFixedVoteShares = defaultShohaFixedVoteShares()") &&
     appJs.includes("state.indFixedVoteShares = {}") &&
     appJs.includes("state.partyCoordinates = defaultPartyCoordinates()") &&
-    appJs.includes("state.voteTransfers = {}"));
+    appJs.includes("state.voteAllocations = {}"));
+  check("旧設定（譲る相手指定）を一本化配分へ移行する処理がある",
+    appJs.includes("legacyVoteTransfers") &&
+    appJs.includes("engine.migrateLegacyVoteTransfer(t, autoRate)") &&
+    appJs.includes("その相手への一本化配分"));
+  check("配分UI: 配分先ごとのスライダー・合計/棄権表示・自動配分に戻すボタン",
+    appJs.includes("data-alloc-to") &&
+    appJs.includes("data-alloc-summary") &&
+    appJs.includes("棄権・白票") &&
+    appJs.includes("自動配分に戻す") &&
+    !appJs.includes("data-transfer-to") &&
+    !indexHtml.includes("票を譲る相手"));
+  check("配分UI: 合計100%を超える設定を制限する処理がある",
+    appJs.includes("var maxAllowed = Math.max(0, 100 - others)") &&
+    appJs.includes("合計100%まで"));
+  check("画面説明: 自動配分・再正規化の扱いが明記されている",
+    indexHtml.includes("残りの候補者全員へ思想座標の近さで自動配分") &&
+    indexHtml.includes("自動配分は残りの候補者で再正規化し、手動調整分は再正規化せず棄権扱い"));
   check("旧初期値のままの政党別固定票割合を新初期値へ移行する処理がある",
     appJs.includes("OLD_FIXED_VOTE_DEFAULTS") &&
     appJs.includes("c.fixedVoteShares[g.id] === OLD_FIXED_VOTE_DEFAULTS[g.id]"));
@@ -335,5 +482,5 @@ check("無所属・諸派には座標がない",
     !indexHtml.includes(definition));
 }
 
-console.log(ok ? "\n固定票・移転率検証: 全項目OK" : "\n固定票・移転率検証: NGあり");
+console.log(ok ? "\n固定票・票の自動配分検証: 全項目OK" : "\n固定票・票の自動配分検証: NGあり");
 process.exit(ok ? 0 : 1);
