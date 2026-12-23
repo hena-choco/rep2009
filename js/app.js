@@ -24,10 +24,49 @@
       var c = {}; Object.keys(e).forEach(function (k) { c[k] = e[k]; }); return c;
     });
   }
+  function defaultFixedVoteShares() {
+    var out = {};
+    GROUPS.forEach(function (g) {
+      out[g.id] = engine.FIXED_VOTE_DEFAULTS[g.id];
+    });
+    return out;
+  }
+  function defaultShohaFixedVoteShares() {
+    var out = {};
+    engine.SHOHA_PARTIES.forEach(function (party) {
+      out[party.id] = engine.SHOHA_FIXED_VOTE_DEFAULTS[party.id];
+    });
+    return out;
+  }
+  // 無所属候補者の固定票割合初期値（新前元による仮定）。候補者別の上書きが
+  // なければこの値を使う。
+  function indFixedVoteDefault(candidate) {
+    var profile = data.profiles[candidate.id];
+    var status = (profile && profile.status) || candidate.status;
+    var v = engine.independentFixedVoteDefault(status);
+    return v === null ? state.fixedVoteShares.ind : v;
+  }
+  function indFixedVoteValue(candidate) {
+    var v = state.indFixedVoteShares[candidate.id];
+    return typeof v === "number" && isFinite(v) ? v : indFixedVoteDefault(candidate);
+  }
+  var STATUS_LABELS = { "現": "現職", "前": "前職", "元": "元職", "新": "新人" };
+  function defaultPartyCoordinates() {
+    var out = {};
+    Object.keys(engine.PARTY_COORDINATES).forEach(function (g) {
+      out[g] = engine.PARTY_COORDINATES[g].slice();
+    });
+    return out;
+  }
   var state = {
     support: {},        // groupId -> スライダー値（支持率%）
     supportRef: {},     // groupId -> 基準支持率
+    fixedVoteShares: defaultFixedVoteShares(), // groupId -> 固定票割合%（仮定・変更可）
+    shohaFixedVoteShares: defaultShohaFixedVoteShares(), // 諸派の政党コード -> 固定票割合%
+    indFixedVoteShares: {}, // 無所属候補者ID -> 固定票割合%（上書きのみ。新前元初期値が既定）
+    partyCoordinates: defaultPartyCoordinates(), // groupId -> 思想座標[4軸]（暫定評価・変更可）
     withdrawn: {},
+    voteTransfers: {},  // candidateId -> {to: candidateId, rate: %|null（null=自動計算）}
     placement: {},      // candidateId -> districtId
     partyOverrides: {}, // candidateId -> partyCode
     extraCandidates: [],// 新規擁立
@@ -73,7 +112,18 @@
       // version 2以前の結合ポスト表記は読み込み時に分割して移行する。
       // version 4: 首班指名で連立相手は連立の首相候補をデフォルトで指名する。
       // version 5: 能力値・内閣補正を廃止。旧設定に残る ability 項目は読み捨てる。
-      version: 5, support: state.support,
+      // version 6: 固定票割合・思想座標・票の移転先/移転率を追加。
+      // 旧設定（version 5以前）にはこれらがないため、読み込み時に初期値を補う。
+      // version 7: 諸派の党派別・無所属候補者別の固定票割合を追加し、
+      // 政党別の固定票割合初期値を更新。旧設定（version 6以前）には
+      // 党派別・候補者別の値がないため、読み込み時に初期値を補う
+      // （旧グループ値を初期値から変えていた場合はその値を引き継ぐ）。
+      version: 7, support: state.support,
+      fixedVoteShares: state.fixedVoteShares,
+      shohaFixedVoteShares: state.shohaFixedVoteShares,
+      indFixedVoteShares: state.indFixedVoteShares,
+      partyCoordinates: state.partyCoordinates,
+      voteTransfers: state.voteTransfers,
       withdrawn: state.withdrawn, placement: state.placement,
       partyOverrides: state.partyOverrides, extraCandidates: state.extraCandidates,
       prDisabled: state.prDisabled, prRanks: state.prRanks, prOrder: state.prOrder,
@@ -90,6 +140,88 @@
     if (c.support) GROUPS.forEach(function (g) {
       if (typeof c.support[g.id] === "number") state.support[g.id] = c.support[g.id];
     });
+    // 固定票割合・思想座標・票の移転（version 6で追加）。
+    // 旧設定にはないため初期値で補い、壊れた値は初期値に戻す。
+    state.fixedVoteShares = defaultFixedVoteShares();
+    if (c.fixedVoteShares) GROUPS.forEach(function (g) {
+      var v = c.fixedVoteShares[g.id];
+      if (typeof v === "number" && isFinite(v)) {
+        state.fixedVoteShares[g.id] = Math.min(100, Math.max(0, v));
+      }
+    });
+    // version 7で政党別の固定票割合初期値を更新した。旧設定（version 6以前）は
+    // 自動保存で旧初期値がそのまま入っているため、旧初期値と一致する項目は
+    // 新初期値へ移行し、利用者が変えていた項目はその値を保つ。
+    if (!(typeof c.version === "number" && c.version >= 7) && c.fixedVoteShares) {
+      var OLD_FIXED_VOTE_DEFAULTS = {
+        dpj: 45, ldp: 55, komei: 70, jcp: 70, sdp: 65, your: 25,
+        pnp: 60, nippon: 40, daichi: 65, hrp: 70, shoha: 50, ind: 70
+      };
+      GROUPS.forEach(function (g) {
+        if (c.fixedVoteShares[g.id] === OLD_FIXED_VOTE_DEFAULTS[g.id]) {
+          state.fixedVoteShares[g.id] = engine.FIXED_VOTE_DEFAULTS[g.id];
+        }
+      });
+    }
+    // 諸派の党派別・無所属候補者別の固定票割合（version 7で追加）。
+    // 旧設定にはないため初期値で補う。旧設定で諸派・無所属のグループ値を
+    // 旧初期値（諸派50・無所属70）から変えていた場合は、その値を
+    // 党派別・候補者別へ引き継いで従来の効き方を保つ（旧初期値のまま
+    // だった場合は新しい党派別・新前元初期値を適用する）。
+    state.shohaFixedVoteShares = defaultShohaFixedVoteShares();
+    if (c.shohaFixedVoteShares && typeof c.shohaFixedVoteShares === "object") {
+      engine.SHOHA_PARTIES.forEach(function (party) {
+        var v = c.shohaFixedVoteShares[party.id];
+        if (typeof v === "number" && isFinite(v)) {
+          state.shohaFixedVoteShares[party.id] = Math.min(100, Math.max(0, v));
+        }
+      });
+    } else if (c.fixedVoteShares && typeof c.fixedVoteShares.shoha === "number" &&
+        isFinite(c.fixedVoteShares.shoha) && c.fixedVoteShares.shoha !== 50) {
+      var oldShoha = Math.min(100, Math.max(0, c.fixedVoteShares.shoha));
+      engine.SHOHA_PARTIES.forEach(function (party) {
+        state.shohaFixedVoteShares[party.id] = oldShoha;
+      });
+    }
+    state.indFixedVoteShares = {};
+    if (c.indFixedVoteShares && typeof c.indFixedVoteShares === "object") {
+      Object.keys(c.indFixedVoteShares).forEach(function (id) {
+        var v = c.indFixedVoteShares[id];
+        if (typeof v === "number" && isFinite(v)) {
+          state.indFixedVoteShares[id] = Math.min(100, Math.max(0, v));
+        }
+      });
+    } else if (c.fixedVoteShares && typeof c.fixedVoteShares.ind === "number" &&
+        isFinite(c.fixedVoteShares.ind) && c.fixedVoteShares.ind !== 70) {
+      var oldInd = Math.min(100, Math.max(0, c.fixedVoteShares.ind));
+      data.constituencies.forEach(function (d) {
+        d.candidates.forEach(function (cand) {
+          if (cand.party === "ind") state.indFixedVoteShares[cand.id] = oldInd;
+        });
+      });
+    }
+    state.partyCoordinates = defaultPartyCoordinates();
+    if (c.partyCoordinates) Object.keys(state.partyCoordinates).forEach(function (g) {
+      var arr = c.partyCoordinates[g];
+      if (!Array.isArray(arr)) return;
+      state.partyCoordinates[g] = state.partyCoordinates[g].map(function (def, i) {
+        var v = arr[i];
+        return typeof v === "number" && isFinite(v)
+          ? Math.min(5, Math.max(-5, v)) : def;
+      });
+    });
+    state.voteTransfers = {};
+    if (c.voteTransfers && typeof c.voteTransfers === "object") {
+      Object.keys(c.voteTransfers).forEach(function (id) {
+        var t = c.voteTransfers[id];
+        if (!t || typeof t.to !== "string" || !t.to) return;
+        state.voteTransfers[id] = {
+          to: t.to,
+          rate: typeof t.rate === "number" && isFinite(t.rate)
+            ? Math.min(100, Math.max(0, t.rate)) : null
+        };
+      });
+    }
     state.withdrawn = c.withdrawn || {};
     state.placement = c.placement || {};
     state.partyOverrides = c.partyOverrides || {};
@@ -333,36 +465,119 @@
     });
   });
 
-  // ---- 支持率スライダー ----
+  // ---- 支持率・固定票割合・思想座標スライダー ----
+  // 得票 = 基礎票 ×（固定票割合 + 浮動票割合 × 支持率変化率）。
+  // 固定票は「絶対に動かない票」ではなく、一般的な支持率変動に対して
+  // 動きにくい票（組織動員・支持習慣・地域/候補者関係・強い帰属意識）。
+  // 固定票割合の初期値は仮定、思想座標は公約に基づく暫定評価であり、
+  // どちらも政党ごとに変更できる（画面上部にも明記）。
+  // 諸派は党派（政党コード）ごとに、無所属は小選挙区候補者ごとに
+  // （候補者調整画面）設定でき、ここの無所属スライダーは比例・全体用。
   function renderSliders() {
     var wrap = document.getElementById("sliders");
     wrap.innerHTML = "";
     GROUPS.forEach(function (g) {
-      var row = document.createElement("div");
-      row.className = "slider-row";
+      var block = document.createElement("div");
+      block.className = "slider-block";
       var ref = state.supportRef[g.id];
       var max = Math.max(40, ref * 3);
-      row.innerHTML =
+      var coords = state.partyCoordinates[g.id];
+      var coordHtml = coords
+        ? '<div class="coord-grid">' + engine.COORDINATE_AXES.map(function (axis, i) {
+            return '<label class="coord-item"><span class="coord-label">' +
+              esc(axis.label) + '<span class="coord-pole">（' + esc(axis.negative) +
+              " −5 〜 +5 " + esc(axis.positive) + "）</span></span>" +
+              '<input type="range" min="-5" max="5" step="0.5" value="' + coords[i] +
+              '" data-coord="' + i + '">' +
+              '<span class="coord-val"></span></label>';
+          }).join("") + "</div>"
+        : '<div class="meta coord-none">思想座標なし（票の移転率は一律30%）</div>';
+      var fixedLabel = g.id === "shoha" ? "固定票割合（諸派全体）"
+        : g.id === "ind" ? "固定票割合（比例・全体）" : "固定票割合";
+      var shohaHtml = g.id === "shoha"
+        ? engine.SHOHA_PARTIES.map(function (party) {
+            return '<div class="slider-subrow"><span class="sub-label">└ ' +
+              esc(party.name) + "</span>" +
+              '<input type="range" min="0" max="100" step="1" value="' +
+              state.shohaFixedVoteShares[party.id] +
+              '" data-shoha-fixed="' + party.id + '">' +
+              '<span class="fixed-val" data-shoha-fixed-val="' + party.id +
+              '"></span></div>';
+          }).join("") +
+          '<div class="meta coord-none">小選挙区・比例とも党派別の値が優先されます' +
+          "（諸派全体の値は、ここにない党派用です）。</div>"
+        : g.id === "ind"
+          ? '<div class="meta coord-none">小選挙区の無所属は候補者調整画面で' +
+            "候補者ごとに設定できます（初期値は新前元による仮定: 現職70%・" +
+            "前職60%・元職55%・新人40%）。ここの値は比例の無所属と、" +
+            "候補者別の値がない場合に使われます。</div>"
+          : "";
+      block.innerHTML =
+        '<div class="slider-row">' +
         '<span class="name">' + partyTag(g.id) + "</span>" +
-        '<input type="range" min="0" max="' + max.toFixed(1) + '" step="0.1" value="' + state.support[g.id] + '">' +
-        '<span class="val"></span>';
-      var input = row.querySelector("input");
-      var val = row.querySelector(".val");
+        '<input type="range" min="0" max="' + max.toFixed(1) + '" step="0.1" value="' +
+        state.support[g.id] + '" data-support>' +
+        '<span class="val"></span></div>' +
+        '<div class="slider-subrow"><span class="sub-label">' + fixedLabel + "</span>" +
+        '<input type="range" min="0" max="100" step="1" value="' +
+        state.fixedVoteShares[g.id] + '" data-fixed>' +
+        '<span class="fixed-val"></span></div>' +
+        shohaHtml +
+        coordHtml;
+      var input = block.querySelector("[data-support]");
+      var val = block.querySelector(".val");
+      var fixedInput = block.querySelector("[data-fixed]");
+      var fixedVal = block.querySelector(".fixed-val");
       function show() {
         var v = parseFloat(input.value);
         state.support[g.id] = v;
         var factor = ref > 0 ? v / ref : 1;
-        val.textContent = v.toFixed(1) + "%（基準 " + ref.toFixed(1) + "% / 変化率 ×" + factor.toFixed(2) + "）";
+        var eff = engine.effectiveSupportFactor(g.id, factor, state.fixedVoteShares);
+        val.textContent = v.toFixed(1) + "%（基準 " + ref.toFixed(1) +
+          "% / 変化率 ×" + factor.toFixed(2) + " → 実効 ×" + eff.toFixed(2) + "）";
+        var fv = parseFloat(fixedInput.value);
+        state.fixedVoteShares[g.id] = fv;
+        fixedVal.textContent = "固定 " + fv.toFixed(0) + "% / 浮動 " +
+          (100 - fv).toFixed(0) + "%";
       }
       input.addEventListener("input", show);
+      fixedInput.addEventListener("input", show);
+      block.querySelectorAll("[data-shoha-fixed]").forEach(function (shohaInput) {
+        var partyId = shohaInput.dataset.shohaFixed;
+        var shohaVal = block.querySelector(
+          '[data-shoha-fixed-val="' + partyId + '"]');
+        function showShoha() {
+          var v = parseFloat(shohaInput.value);
+          state.shohaFixedVoteShares[partyId] = v;
+          shohaVal.textContent = "固定 " + v.toFixed(0) + "% / 浮動 " +
+            (100 - v).toFixed(0) + "%";
+        }
+        shohaInput.addEventListener("input", showShoha);
+        showShoha();
+      });
+      block.querySelectorAll("[data-coord]").forEach(function (coordInput) {
+        var axisIndex = parseInt(coordInput.dataset.coord, 10);
+        var coordVal = coordInput.parentNode.querySelector(".coord-val");
+        function showCoord() {
+          var v = parseFloat(coordInput.value);
+          state.partyCoordinates[g.id][axisIndex] = v;
+          coordVal.textContent = (v > 0 ? "+" : "") + v.toFixed(1);
+        }
+        coordInput.addEventListener("input", showCoord);
+        showCoord();
+      });
       show();
-      wrap.appendChild(row);
+      wrap.appendChild(block);
     });
   }
   renderSliders();
   document.getElementById("reset-support").addEventListener("click", function () {
     GROUPS.forEach(function (g) { state.support[g.id] = state.supportRef[g.id]; });
-    renderSliders();
+    state.fixedVoteShares = defaultFixedVoteShares();
+    state.shohaFixedVoteShares = defaultShohaFixedVoteShares();
+    state.indFixedVoteShares = {};
+    state.partyCoordinates = defaultPartyCoordinates();
+    renderSliders(); renderCandidates(); saveSettings();
   });
 
   // ---- 候補者調整 ----
@@ -503,14 +718,91 @@
           "</button>" +
           (c.isExtra ? '<button data-delete-extra="' + c.id + '">擁立取消</button>' : "") +
           "</span></div>";
+        // 無所属の小選挙区候補者は、固定票割合を候補者ごとに調整できる。
+        // 初期値は新前元による仮定（現職70・前職60・元職55・新人40%）。
+        if (effParty(c) === "ind" && !c.prOnly) {
+          var indStatus = (p && p.status) || c.status;
+          var indDefault = indFixedVoteDefault(c);
+          var indValue = indFixedVoteValue(c);
+          var indManual = typeof state.indFixedVoteShares[c.id] === "number";
+          html += '<div class="fixed-row">' +
+            '<span class="fixed-label">固定票割合（無所属・候補者別）</span>' +
+            '<input type="range" min="0" max="100" step="1" value="' + indValue +
+            '" data-ind-fixed="' + c.id + '">' +
+            '<span class="fixed-val" data-ind-fixed-val="' + c.id + '">' +
+            "固定 " + indValue.toFixed(0) + "% / 浮動 " + (100 - indValue).toFixed(0) +
+            "%（初期値: " + esc(STATUS_LABELS[indStatus] || indStatus || "不明") +
+            indDefault.toFixed(0) + "%・仮定" + (indManual ? "／手動" : "") + "）</span>" +
+            (indManual
+              ? '<button data-ind-fixed-reset="' + c.id + '">初期値に戻す</button>'
+              : "") +
+            "</div>";
+        }
+        // 不出馬候補は、同じ選挙区の残りの候補者へ票を譲れる。
+        // 譲る相手を選ばなければ従来どおり票は消える。移転率は思想座標から
+        // 自動計算され、スライダーで個別に上書きできる。
+        if (withdrawn && !c.prOnly) {
+          var recipients = (byDistrict[d.districtId] || []).filter(function (o) {
+            return o.id !== c.id && !state.withdrawn[o.id] && !o.prOnly;
+          }).slice().sort(function (a, b) { return b.baseSupport - a.baseSupport; });
+          var transfer = state.voteTransfers[c.id] || null;
+          var recip = transfer ? recipients.filter(function (o) {
+            return o.id === transfer.to;
+          })[0] : null;
+          var options = '<option value="">譲らない（票は消える）</option>' +
+            recipients.map(function (o) {
+              var og = groupById[engine.PARTY_TO_GROUP[effParty(o)] || "shoha"];
+              return '<option value="' + o.id + '"' +
+                (transfer && transfer.to === o.id ? " selected" : "") + ">" +
+                esc(o.name) + "（" + esc(og.name) + "）</option>";
+            }).join("");
+          if (transfer && !recip) {
+            var missingName = candHome[transfer.to]
+              ? candHome[transfer.to].candidate.name : transfer.to;
+            options += '<option value="' + esc(transfer.to) + '" selected>' +
+              esc(missingName) + "（現在この選挙区の残りの候補者ではないため移転されません）</option>";
+          }
+          html += '<div class="transfer-row">' +
+            '<span class="transfer-label">票を譲る相手</span>' +
+            '<select data-transfer-to="' + c.id + '">' + options + "</select>";
+          if (transfer && recip) {
+            var detail = engine.transferRateDetail(effParty(c), effParty(recip), {
+              coordinates: state.partyCoordinates,
+              fromProfile: data.profiles[c.id],
+              toProfile: data.profiles[recip.id]
+            });
+            var rateVal = typeof transfer.rate === "number"
+              ? transfer.rate : Math.round(detail.rate);
+            var reason = detail.reason === "sameParty" ? "同政党内"
+              : detail.reason === "independent" ? "無所属・諸派が関わるため一律"
+              : "思想距離 " + detail.distance.toFixed(1) + " から自動計算" +
+                (detail.bonus ? "（連立・推薦ボーナス+15込み）" : "");
+            html += '<span class="transfer-label">移転率</span>' +
+              '<input type="range" min="0" max="100" step="1" value="' + rateVal +
+              '" data-transfer-rate="' + c.id + '">' +
+              '<span class="transfer-val" data-transfer-rate-val="' + c.id + '">' +
+              rateVal.toFixed(0) + "%" +
+              (typeof transfer.rate === "number" ? "（手動・自動計算は " +
+                detail.rate.toFixed(0) + "%）" : "（" + reason + "）") + "</span>" +
+              (typeof transfer.rate === "number"
+                ? '<button data-transfer-auto="' + c.id + '">自動計算に戻す</button>'
+                : "") +
+              '<span class="meta">撤退候補の予測得票のうちこの割合が相手に上乗せされ、残りは消えます</span>';
+          }
+          html += "</div>";
+        }
       });
       div.innerHTML = html;
       wrap.appendChild(div);
     });
     var nWithdrawn = Object.keys(state.withdrawn).filter(function (k) { return state.withdrawn[k]; }).length;
     var nMoved = Object.keys(state.placement).length;
+    var nTransfers = Object.keys(state.voteTransfers).filter(function (k) {
+      return state.withdrawn[k] && state.voteTransfers[k] && state.voteTransfers[k].to;
+    }).length;
     document.getElementById("adjust-note").textContent =
-      "表示 " + shown + "選挙区 / 不出馬 " + nWithdrawn + "人 / 移動済み " + nMoved +
+      "表示 " + shown + "選挙区 / 不出馬 " + nWithdrawn + "人 / 票の譲渡 " + nTransfers +
+      "件 / 移動済み " + nMoved +
       "人 / 新規擁立 " + state.extraCandidates.length + "人（全政党分を編集可能）";
     var banner = document.getElementById("swap-banner");
     if (state.moveSource && candHome[state.moveSource]) {
@@ -571,6 +863,11 @@
         state.extraCandidates = state.extraCandidates.filter(function (c) { return c.id !== id; });
         delete state.withdrawn[id]; delete state.placement[id];
         delete state.partyOverrides[id]; delete state.prDisabled[id];
+        delete state.voteTransfers[id];
+        delete state.indFixedVoteShares[id];
+        Object.keys(state.voteTransfers).forEach(function (k) {
+          if (state.voteTransfers[k].to === id) delete state.voteTransfers[k];
+        });
         rebuildCandHome();
         renderCandidates(); renderPrLists(); saveSettings();
       });
@@ -583,7 +880,52 @@
         var id = b.dataset.withdraw;
         if (state.withdrawn[id]) delete state.withdrawn[id];
         else state.withdrawn[id] = true;
-        renderCandidates();
+        renderCandidates(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-transfer-to]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        var id = sel.dataset.transferTo;
+        if (sel.value) state.voteTransfers[id] = { to: sel.value, rate: null };
+        else delete state.voteTransfers[id];
+        renderCandidates(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-transfer-rate]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var id = input.dataset.transferRate;
+        if (!state.voteTransfers[id]) return;
+        // スライダーを動かしたら手動上書きとして保存する（再描画はしない）
+        state.voteTransfers[id].rate = parseFloat(input.value);
+        var label = wrap.querySelector('[data-transfer-rate-val="' + id + '"]');
+        if (label) label.textContent = parseFloat(input.value).toFixed(0) + "%（手動）";
+        saveSettings();
+      });
+      input.addEventListener("change", function () { renderCandidates(); });
+    });
+    wrap.querySelectorAll("[data-transfer-auto]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.transferAuto;
+        if (state.voteTransfers[id]) state.voteTransfers[id].rate = null;
+        renderCandidates(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-ind-fixed]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var id = input.dataset.indFixed;
+        var v = parseFloat(input.value);
+        state.indFixedVoteShares[id] = v;
+        var label = wrap.querySelector('[data-ind-fixed-val="' + id + '"]');
+        if (label) label.textContent = "固定 " + v.toFixed(0) + "% / 浮動 " +
+          (100 - v).toFixed(0) + "%（手動）";
+        saveSettings();
+      });
+      input.addEventListener("change", function () { renderCandidates(); });
+    });
+    wrap.querySelectorAll("[data-ind-fixed-reset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        delete state.indFixedVoteShares[b.dataset.indFixedReset];
+        renderCandidates(); saveSettings();
       });
     });
     wrap.querySelectorAll("[data-swap]").forEach(function (b) {
@@ -609,7 +951,9 @@
   document.getElementById("district-search").addEventListener("input", renderCandidates);
   prefFilter.addEventListener("change", renderCandidates);
   document.getElementById("reset-candidates").addEventListener("click", function () {
-    state.withdrawn = {}; state.placement = {}; state.partyOverrides = {};
+    state.withdrawn = {}; state.voteTransfers = {};
+    state.indFixedVoteShares = {};
+    state.placement = {}; state.partyOverrides = {};
     state.extraCandidates = []; state.swapSource = null; state.moveSource = null;
     rebuildCandHome();
     renderCandidates(); renderPrLists(); saveSettings();
@@ -711,7 +1055,12 @@
   function runSimulation() {
     state.result = engine.simulate(data, {
       supportFactors: supportFactors(),
+      fixedVoteShares: state.fixedVoteShares,
+      shohaFixedVoteShares: state.shohaFixedVoteShares,
+      indFixedVoteShares: state.indFixedVoteShares,
+      partyCoordinates: state.partyCoordinates,
       withdrawn: state.withdrawn,
+      voteTransfers: state.voteTransfers,
       placement: state.placement,
       partyOverrides: state.partyOverrides,
       extraCandidates: state.extraCandidates,

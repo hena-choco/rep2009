@@ -12,10 +12,30 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px; }
 .hidden { display: none !important; }
 button { cursor: pointer; }
 
-.slider-row { display: grid; grid-template-columns: 130px 1fr 170px; align-items: center; gap: 12px; background: #fff; padding: 8px 14px; margin-bottom: 6px; border-radius: 6px; }
+.slider-block { background: #fff; padding: 8px 14px; margin-bottom: 6px; border-radius: 6px; }
+.slider-row { display: grid; grid-template-columns: 130px 1fr 280px; align-items: center; gap: 12px; }
 .slider-row .name { font-weight: bold; }
 .slider-row .val { font-variant-numeric: tabular-nums; font-size: 13px; }
+.slider-subrow { display: grid; grid-template-columns: 130px 1fr 280px; align-items: center; gap: 12px; margin-top: 4px; }
+.slider-subrow .sub-label { font-size: 12px; color: #1a5276; font-weight: bold; text-align: right; }
+.slider-subrow .fixed-val { font-variant-numeric: tabular-nums; font-size: 13px; }
+.coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; margin: 6px 0 2px 142px; }
+@media (max-width: 860px) { .coord-grid { grid-template-columns: 1fr; margin-left: 0; }
+  .slider-row, .slider-subrow { grid-template-columns: 110px 1fr 170px; } }
+.coord-item { display: grid; grid-template-columns: 1fr 110px 44px; align-items: center; gap: 8px; font-size: 12px; }
+.coord-label { color: #1a5276; font-weight: bold; }
+.coord-pole { color: #616a6b; font-weight: normal; }
+.coord-val { font-variant-numeric: tabular-nums; text-align: right; }
+.coord-none { margin: 4px 0 2px 142px; }
 input[type=range] { width: 100%; }
+
+/* 票の移転（候補者調整・不出馬候補の下）／無所属候補者別の固定票割合 */
+.transfer-row, .fixed-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin: 2px 0 6px 44px; padding: 6px 10px; background: #eaf2f8;
+  border-left: 3px solid #1a5276; border-radius: 4px; font-size: 13px; }
+.transfer-row .transfer-label, .fixed-row .fixed-label { color: #1a5276; font-weight: bold; white-space: nowrap; }
+.transfer-row input[type=range], .fixed-row input[type=range] { width: 160px; }
+.transfer-row .transfer-val, .fixed-row .fixed-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .toolbar input[type=search] { padding: 6px 10px; min-width: 240px; }
