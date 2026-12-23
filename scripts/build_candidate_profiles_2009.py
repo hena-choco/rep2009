@@ -20,6 +20,8 @@
     未取得でも「新」は結果から一意に決まる (当選=1/落選=0) ので導出する。
     「前」「元」の未取得者は null (推測しない)。
   - recommendation / policy は詳細ページ取得分のみ。未取得は null / []。
+  - female は選挙パネルCSVの gender 欄＋手動確認リストによる。
+    判定できない候補者は null（当選者480人は全員判定可能で女性54人）。
   - reading / education は詳細ページ優先、次に2012/2017年版プロフィール
     (氏名一致+年齢差整合を確認) で補完。充足内訳をレポートに出す。
 """
@@ -58,6 +60,18 @@ LOCAL_KEYWORDS = [
 SOURCE_SMD = "朝日新聞 2009総選挙 小選挙区候補者一覧"
 SOURCE_PR = "朝日新聞 2009総選挙 比例区候補者一覧"
 SOURCE_CARTA = "朝日新聞 2009総選挙 候補者一覧・詳細"
+
+# パネルCSV（小選挙区候補者のみ収録）で判定できない女性候補者・男性当選者。
+# 女性当選者は公式54人と一致することを検証済み。
+FEMALE_MANUAL = set(
+    "土屋品子 山中燁子 川条志嘉 丸谷佳織 高橋千鶴子 田名部匡代 古屋範子 "
+    "高木美智代 猪口邦子 池坊保子 近藤三津枝 西本勝子 大泉博子 櫛渕万里 "
+    "和嶋未希 玉木朝子 相原しの 石毛鍈子 辻恵 山崎摩耶".split())
+MALE_MANUAL = set(
+    "漆原良夫 江田康幸 亀井静香 下条みつ 三輪信昭 西博義 野木実 坂口力 "
+    "赤松正雄 神崎武法 沓掛哲男 海江田万里 仁木博文 井上義久 笠井亮 "
+    "大山昌宏 志位和夫 菊池長右エ門 石田三示 長島忠美 佐々木憲昭 "
+    "山口和之 金森正 熊谷貞俊".split())
 
 
 def norm(s):
@@ -105,11 +119,21 @@ def main():
 
     # --- パネルCSV: 1996-2005 の当選 (wl=1 小選挙区 / 2 比例復活) 回数 ---
     panel_wins = Counter()
+    panel_gender = {}
     with open(HOME / "workspace/2012-election-game/work/hr96-26.csv",
               encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             if r["year"] in ("1996", "2000", "2003", "2005") and r["wl"] in ("1", "2"):
                 panel_wins[norm(r["j_name"])] += 1
+            for n in (r["j_name"], r["name"]):
+                if norm(n):
+                    panel_gender.setdefault(norm(n), set()).add(r["gender"].strip())
+
+    def panel_female(name):
+        vals = panel_gender.get(norm(name)) if norm(name) else None
+        if vals and len(vals) == 1:
+            return list(vals)[0] == "female"
+        return None
 
     # --- 読み・学歴補完元 (2012 / 2017 / 2017参院) ---
     supplements = []  # (label, {name: record}, expected age diff range)
@@ -277,6 +301,14 @@ def main():
                 rec["houseWins"] = derived
                 stats["houseWins_derived_2012"] += 1
         rec["localExperience"] = local_experience(rec["career"])
+        if name in FEMALE_MANUAL:
+            rec["female"] = True
+        elif name in MALE_MANUAL:
+            rec["female"] = False
+        else:
+            rec["female"] = panel_female(name)
+            if rec["female"] is None:
+                rec["female"] = panel_female(rec.get("filedName") or "")
         aliases = {norm(name), norm(rec.get("filedName") or "")}
         rec["houseWinsSince1996"] = max(
             (panel_wins.get(a, 0) for a in aliases), default=0)
@@ -313,6 +345,7 @@ def main():
                 "recommendation": None,
                 "houseWins": None,
                 "policy": None,
+                "female": None,
                 "source": SOURCE_SMD,
             }
             if norm(cand["name"]) != norm(asahi_name):
@@ -369,6 +402,7 @@ def main():
                     "recommendation": None,
                     "houseWins": None,
                     "policy": None,
+                    "female": None,
                     "source": SOURCE_PR,
                 }
                 won = x["candidateId"] in pr_winners

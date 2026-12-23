@@ -32,7 +32,7 @@ def main():
             for k in (
                 "name", "reading", "age", "party", "partyName", "status",
                 "districtName", "dual", "career", "localExperience",
-                "education", "recommendation", "houseWins", "policy",
+                "education", "recommendation", "houseWins", "policy", "female",
             )
         }
 
@@ -59,7 +59,7 @@ def main():
              "electionType": m.get("electionType"),
              "constituency": m.get("constituency"),
              "proportionalBlock": m.get("proportionalBlock"),
-             "ranIn2009": m.get("ranIn2009"),
+             "ranIn2009": m.get("ranIn2009"), "female": m.get("female"),
              "candidateId2009": m.get("candidateId2009"),
              "note": m.get("note")}
             for m in house
@@ -78,7 +78,8 @@ def main():
              "constituency": m.get("constituency"),
              "prefecture": m.get("prefecture"),
              "constituencyType": m.get("constituencyType"),
-             "termEndYear": m.get("termEndYear"), "note": m.get("note")}
+             "termEndYear": m.get("termEndYear"), "female": m.get("female"),
+             "note": m.get("note")}
             for m in senate
         ],
     }

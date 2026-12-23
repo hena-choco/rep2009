@@ -10,7 +10,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-002",
@@ -23,7 +24,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-003",
@@ -36,7 +38,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-004",
@@ -49,7 +52,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-005",
@@ -62,7 +66,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-006",
@@ -75,7 +80,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-007",
@@ -88,7 +94,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "無所属だが民主系会派"
+  "note": "無所属だが民主系会派",
+  "female": false
  },
  {
   "id": "senate-008",
@@ -101,7 +108,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-009",
@@ -114,7 +122,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-010",
@@ -127,7 +136,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-011",
@@ -140,7 +150,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-012",
@@ -153,7 +164,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-013",
@@ -166,7 +178,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-014",
@@ -179,7 +192,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-015",
@@ -192,7 +206,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-016",
@@ -205,7 +220,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-017",
@@ -218,7 +234,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-018",
@@ -231,7 +248,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-019",
@@ -244,7 +262,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-020",
@@ -257,7 +276,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-021",
@@ -270,7 +290,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-022",
@@ -283,7 +304,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-023",
@@ -296,7 +318,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-024",
@@ -309,7 +332,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-025",
@@ -322,7 +346,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-026",
@@ -335,7 +360,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-027",
@@ -348,7 +374,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-028",
@@ -361,7 +388,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2004年無所属当選後に社会民主党入党"
+  "note": "2004年無所属当選後に社会民主党入党",
+  "female": false
  },
  {
   "id": "senate-029",
@@ -374,7 +402,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2008年自民党離党。各派に属しない議員（民主党入党は2009年8月）"
+  "note": "2008年自民党離党。各派に属しない議員（民主党入党は2009年8月）",
+  "female": false
  },
  {
   "id": "senate-030",
@@ -387,7 +416,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-031",
@@ -400,7 +430,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-032",
@@ -413,7 +444,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-033",
@@ -426,7 +458,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-034",
@@ -439,7 +472,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-035",
@@ -452,7 +486,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-036",
@@ -465,7 +500,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-037",
@@ -478,7 +514,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-038",
@@ -491,7 +528,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-039",
@@ -504,7 +542,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-040",
@@ -517,7 +556,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-041",
@@ -530,7 +570,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-042",
@@ -543,7 +584,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-043",
@@ -556,7 +598,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-044",
@@ -569,7 +612,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-045",
@@ -582,7 +626,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-046",
@@ -595,7 +640,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-047",
@@ -608,7 +654,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-048",
@@ -621,7 +668,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-049",
@@ -634,7 +682,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-050",
@@ -647,7 +696,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-051",
@@ -660,7 +710,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-052",
@@ -673,7 +724,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-053",
@@ -686,7 +738,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-054",
@@ -699,7 +752,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-055",
@@ -712,7 +766,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "参議院議長のため各派に属しない議員"
+  "note": "参議院議長のため各派に属しない議員",
+  "female": false
  },
  {
   "id": "senate-056",
@@ -725,7 +780,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-057",
@@ -738,7 +794,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2005年国民新党結党に参加"
+  "note": "2005年国民新党結党に参加",
+  "female": false
  },
  {
   "id": "senate-058",
@@ -751,7 +808,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-059",
@@ -764,7 +822,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-060",
@@ -777,7 +836,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-061",
@@ -790,7 +850,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-062",
@@ -803,7 +864,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "無所属だが民主系会派"
+  "note": "無所属だが民主系会派",
+  "female": false
  },
  {
   "id": "senate-063",
@@ -816,7 +878,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-064",
@@ -829,7 +892,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-065",
@@ -842,7 +906,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-066",
@@ -855,7 +920,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-067",
@@ -868,7 +934,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-068",
@@ -881,7 +948,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-069",
@@ -894,7 +962,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2008年改革クラブ結成に参加"
+  "note": "2008年改革クラブ結成に参加",
+  "female": false
  },
  {
   "id": "senate-070",
@@ -907,7 +976,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-071",
@@ -920,7 +990,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2007年福島県選挙区補欠選挙当選（佐藤雄平辞職による）"
+  "note": "2007年福島県選挙区補欠選挙当選（佐藤雄平辞職による）",
+  "female": false
  },
  {
   "id": "senate-072",
@@ -933,7 +1004,8 @@
   "constituencyType": "district",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2007年沖縄県選挙区補欠選挙当選（糸数慶子退職による）。当選後自民党入党"
+  "note": "2007年沖縄県選挙区補欠選挙当選（糸数慶子退職による）。当選後自民党入党",
+  "female": true
  },
  {
   "id": "senate-073",
@@ -946,7 +1018,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-074",
@@ -959,7 +1032,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-075",
@@ -972,7 +1046,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-076",
@@ -985,7 +1060,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-077",
@@ -998,7 +1074,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-078",
@@ -1011,7 +1088,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-079",
@@ -1024,7 +1102,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-080",
@@ -1037,7 +1116,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-081",
@@ -1050,7 +1130,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-082",
@@ -1063,7 +1144,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-083",
@@ -1076,7 +1158,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-084",
@@ -1089,7 +1172,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-085",
@@ -1102,7 +1186,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-086",
@@ -1115,7 +1200,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-087",
@@ -1128,7 +1214,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-088",
@@ -1141,7 +1228,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-089",
@@ -1154,7 +1242,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-090",
@@ -1167,7 +1256,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-091",
@@ -1180,7 +1270,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2008年改革クラブ結成に参加"
+  "note": "2008年改革クラブ結成に参加",
+  "female": false
  },
  {
   "id": "senate-092",
@@ -1193,7 +1284,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2006-10-04繰上当選（竹中平蔵辞職による）"
+  "note": "2006-10-04繰上当選（竹中平蔵辞職による）",
+  "female": true
  },
  {
   "id": "senate-093",
@@ -1206,7 +1298,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-094",
@@ -1219,7 +1312,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2005年自民党離党、国民新党結党に参加"
+  "note": "2005年自民党離党、国民新党結党に参加",
+  "female": false
  },
  {
   "id": "senate-095",
@@ -1232,7 +1326,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-096",
@@ -1245,7 +1340,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-097",
@@ -1258,7 +1354,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-098",
@@ -1271,7 +1368,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-099",
@@ -1284,7 +1382,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-100",
@@ -1297,7 +1396,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": "2008年改革クラブ結成に参加"
+  "note": "2008年改革クラブ結成に参加",
+  "female": false
  },
  {
   "id": "senate-101",
@@ -1310,7 +1410,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-102",
@@ -1323,7 +1424,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-103",
@@ -1336,7 +1438,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-104",
@@ -1349,7 +1452,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-105",
@@ -1362,7 +1466,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-106",
@@ -1375,7 +1480,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-107",
@@ -1388,7 +1494,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-108",
@@ -1401,7 +1508,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-109",
@@ -1414,7 +1522,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-110",
@@ -1427,7 +1536,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-111",
@@ -1440,7 +1550,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-112",
@@ -1453,7 +1564,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-113",
@@ -1466,7 +1578,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-114",
@@ -1479,7 +1592,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-115",
@@ -1492,7 +1606,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-116",
@@ -1505,7 +1620,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-117",
@@ -1518,7 +1634,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-118",
@@ -1531,7 +1648,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-119",
@@ -1544,7 +1662,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-120",
@@ -1557,7 +1676,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2010,
   "termEndDate": "2010-07-25",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-121",
@@ -1570,7 +1690,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-122",
@@ -1583,7 +1704,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-123",
@@ -1596,7 +1718,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-124",
@@ -1609,7 +1732,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-125",
@@ -1622,7 +1746,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-126",
@@ -1635,7 +1760,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-127",
@@ -1648,7 +1774,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-128",
@@ -1661,7 +1788,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-129",
@@ -1674,7 +1802,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-130",
@@ -1687,7 +1816,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-131",
@@ -1700,7 +1830,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-132",
@@ -1713,7 +1844,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-133",
@@ -1726,7 +1858,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-134",
@@ -1739,7 +1872,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-135",
@@ -1752,7 +1886,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-136",
@@ -1765,7 +1900,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-137",
@@ -1778,7 +1914,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-138",
@@ -1791,7 +1928,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-139",
@@ -1804,7 +1942,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-140",
@@ -1817,7 +1956,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-141",
@@ -1830,7 +1970,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-142",
@@ -1843,7 +1984,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-143",
@@ -1856,7 +1998,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-144",
@@ -1869,7 +2012,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-145",
@@ -1882,7 +2026,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-146",
@@ -1895,7 +2040,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-147",
@@ -1908,7 +2054,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-148",
@@ -1921,7 +2068,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-149",
@@ -1934,7 +2082,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-150",
@@ -1947,7 +2096,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-151",
@@ -1960,7 +2110,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-152",
@@ -1973,7 +2124,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-153",
@@ -1986,7 +2138,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-154",
@@ -1999,7 +2152,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-155",
@@ -2012,7 +2166,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-156",
@@ -2025,7 +2180,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-157",
@@ -2038,7 +2194,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-158",
@@ -2051,7 +2208,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-159",
@@ -2064,7 +2222,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": "2007-12-28繰上当選（山本孝史死去による）"
+  "note": "2007-12-28繰上当選（山本孝史死去による）",
+  "female": true
  },
  {
   "id": "senate-160",
@@ -2077,7 +2236,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-161",
@@ -2090,7 +2250,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-162",
@@ -2103,7 +2264,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-163",
@@ -2116,7 +2278,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-164",
@@ -2129,7 +2292,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-165",
@@ -2142,7 +2306,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-166",
@@ -2155,7 +2320,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-167",
@@ -2168,7 +2334,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-168",
@@ -2181,7 +2348,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-169",
@@ -2194,7 +2362,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-170",
@@ -2207,7 +2376,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-171",
@@ -2220,7 +2390,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-172",
@@ -2233,7 +2404,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-173",
@@ -2246,7 +2418,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-174",
@@ -2259,7 +2432,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-175",
@@ -2272,7 +2446,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-176",
@@ -2285,7 +2460,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-177",
@@ -2298,7 +2474,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-178",
@@ -2311,7 +2488,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-179",
@@ -2324,7 +2502,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-180",
@@ -2337,7 +2516,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-181",
@@ -2350,7 +2530,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-182",
@@ -2363,7 +2544,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-183",
@@ -2376,7 +2558,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-184",
@@ -2389,7 +2572,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-185",
@@ -2402,7 +2586,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-186",
@@ -2415,7 +2600,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-187",
@@ -2428,7 +2614,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-188",
@@ -2441,7 +2628,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-189",
@@ -2454,7 +2642,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-190",
@@ -2467,7 +2656,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-191",
@@ -2480,7 +2670,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-192",
@@ -2493,7 +2684,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-193",
@@ -2506,7 +2698,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-194",
@@ -2519,7 +2712,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-195",
@@ -2532,7 +2726,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-196",
@@ -2545,7 +2740,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": "参議院副議長のため各派に属しない議員"
+  "note": "参議院副議長のため各派に属しない議員",
+  "female": true
  },
  {
   "id": "senate-197",
@@ -2558,7 +2754,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-198",
@@ -2571,7 +2768,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-199",
@@ -2584,7 +2782,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-200",
@@ -2597,7 +2796,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-201",
@@ -2610,7 +2810,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-202",
@@ -2623,7 +2824,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-203",
@@ -2636,7 +2838,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-204",
@@ -2649,7 +2852,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-205",
@@ -2662,7 +2866,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-206",
@@ -2675,7 +2880,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-207",
@@ -2688,7 +2894,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-208",
@@ -2701,7 +2908,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-209",
@@ -2714,7 +2922,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-210",
@@ -2727,7 +2936,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-211",
@@ -2740,7 +2950,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-212",
@@ -2753,7 +2964,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": "2008-09-12繰上当選（遠山清彦辞職による）"
+  "note": "2008-09-12繰上当選（遠山清彦辞職による）",
+  "female": false
  },
  {
   "id": "senate-213",
@@ -2766,7 +2978,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-214",
@@ -2779,7 +2992,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-215",
@@ -2792,7 +3006,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-216",
@@ -2805,7 +3020,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-217",
@@ -2818,7 +3034,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-218",
@@ -2831,7 +3048,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-219",
@@ -2844,7 +3062,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-220",
@@ -2857,7 +3076,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-221",
@@ -2870,7 +3090,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-222",
@@ -2883,7 +3104,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-223",
@@ -2896,7 +3118,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-224",
@@ -2909,7 +3132,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": "各派に属しない議員（みんなの党入党は2010年）"
+  "note": "各派に属しない議員（みんなの党入党は2010年）",
+  "female": false
  },
  {
   "id": "senate-225",
@@ -2922,7 +3146,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-226",
@@ -2935,7 +3160,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-227",
@@ -2948,7 +3174,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-228",
@@ -2961,7 +3188,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-229",
@@ -2974,7 +3202,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-230",
@@ -2987,7 +3216,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-231",
@@ -3000,7 +3230,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": true
  },
  {
   "id": "senate-232",
@@ -3013,7 +3244,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-233",
@@ -3026,7 +3258,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-234",
@@ -3039,7 +3272,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-235",
@@ -3052,7 +3286,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-236",
@@ -3065,7 +3300,8 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-237",
@@ -3078,7 +3314,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-238",
@@ -3091,7 +3328,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-239",
@@ -3104,7 +3342,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  },
  {
   "id": "senate-240",
@@ -3117,7 +3356,8 @@
   "constituencyType": "district",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": "沖縄社会大衆党。各派に属しない議員"
+  "note": "沖縄社会大衆党。各派に属しない議員",
+  "female": true
  },
  {
   "id": "senate-241",
@@ -3130,6 +3370,7 @@
   "constituencyType": "proportional",
   "termEndYear": 2013,
   "termEndDate": "2013-07-28",
-  "note": ""
+  "note": "",
+  "female": false
  }
 ]

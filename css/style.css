@@ -140,3 +140,14 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 .pm-majority-line { position: absolute; top: -3px; bottom: -3px; width: 2px;
   background: #1c2833; }
 .pm-graph-total { font-variant-numeric: tabular-nums; font-size: 13px; }
+
+/* 特性タグ・内閣構成サマリー（強調色はヘッダー紺 #1a5276 系に統一） */
+.trait-tag { display: inline-block; border: 1px solid #1a5276; color: #1a5276;
+  background: #eaf2f8; border-radius: 3px; padding: 0 5px; margin: 1px 2px 1px 0;
+  font-size: 11px; line-height: 1.6; white-space: nowrap; }
+.trait-tags { display: block; margin-top: 2px; }
+.cabinet-summary { background: #fff; border-left: 3px solid #1a5276;
+  border-radius: 4px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+.cabinet-summary h3 { margin: 0 0 6px; font-size: 15px; color: #1a5276; }
+.cabinet-summary .summary-items { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.cabinet-summary .summary-note { color: #616a6b; font-size: 12px; margin-top: 6px; }

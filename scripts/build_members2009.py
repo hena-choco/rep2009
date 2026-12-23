@@ -53,6 +53,18 @@ for pref in "徳島 香川 愛媛 高知".split():
 for pref in "福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄".split():
     BLOCK[pref] = "九州ブロック"
 
+# 女性議員（ピッカーの属性フィルタ・内閣構成サマリー用）。
+# 選挙パネルCSV（hr96-26.csv）の gender 欄と氏名確認による。
+# 解散前衆院44人（2009年5月時点の公式集計44人と一致）・参院43人。
+FEMALE_HOUSE = set("""仲野博子 森山眞弓 小渕優子 土屋品子 山中燁子 小池百合子 松島みどり 西村智奈美 菊田真紀子 田中眞紀子 稲田朋美 野田聖子 上川陽子
+片山さつき 川条志嘉 渡嘉敷奈緒美 岡下信子 高市早苗 西川京子 丸谷佳織 飯島夕雁 高橋千鶴子 郡和子 田名部匡代 小宮山泰子 永岡桂子
+古屋範子 阿部知子 高木美智代 小宮山洋子 猪口邦子 藤野真紀子 佐藤ゆかり 池坊保子 石井郁子 辻元清美 近藤三津枝 井脇ノブ子 井沢京子
+阿部俊子 西本勝子 広津素子 太田和美 高井美穂""".split())
+FEMALE_SENATE = set("""島田智哉子 広中和歌子 蓮舫 千葉景子 林久美子 島尻安伊子 円より子 下田敦子 神取忍 山谷えり子 南野知恵子 浜四津敏子 浮島とも子
+鰐淵洋子 福島瑞穂 大河原雅子 岡崎トミ子 植松恵美子 牧山弘恵 金子恵美 吉川沙織 大石尚子 相原久美子 神本美恵子 丸川珠代 森雅子
+中山恭子 山東昭子 川口順子 有村治子 橋本聖子 石井みどり 松あきら 山本香苗 姫井由美子 森裕子 青木愛 紙智子 亀井亜紀子 舟山康江
+行田邦子 谷岡郁子 糸数慶子""".split())
+
 # 2009年総選挙 引退・不出馬27人（Wikipedia「第45回衆議院議員総選挙」）
 RETIRE = set("""津島雄二 遠藤武彦 森山眞弓 大野松茂 臼井日出男 鈴木恒夫 小泉純一郎
 河野洋平 小杉隆 木村隆秀 岩永峯一 小野晋也 玉澤徳一郎 佐藤剛男 猪口邦子
@@ -652,6 +664,12 @@ def main():
         m2.update(m)
         senate[i - 1] = m2
     profiles = build_profiles(senate)
+    for m in house:
+        m["female"] = m["name"] in FEMALE_HOUSE
+    for m in senate:
+        m["female"] = m["name"] in FEMALE_SENATE
+    print("女性議員 衆院", sum(m["female"] for m in house),
+          "参院", sum(m["female"] for m in senate))
 
     print("衆院", len(house), collections.Counter(m["caucus"] for m in house))
     print("衆院 ranIn2009", collections.Counter(m["ranIn2009"] for m in house),

@@ -12,7 +12,8 @@
   "candidateName2009": "横路孝弘",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "衆議院副議長のため会派は無所属"
+  "note": "衆議院副議長のため会派は無所属",
+  "female": false
  },
  {
   "name": "三井辨雄",
@@ -27,7 +28,8 @@
   "candidateName2009": "三井辨雄",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石崎岳",
@@ -42,7 +44,8 @@
   "candidateName2009": "石崎岳",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鉢呂吉雄",
@@ -57,7 +60,8 @@
   "candidateName2009": "鉢呂吉雄",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "町村信孝",
@@ -72,7 +76,8 @@
   "candidateName2009": "町村信孝",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐々木隆博",
@@ -87,7 +92,8 @@
   "candidateName2009": "佐々木隆博",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "仲野博子",
@@ -102,7 +108,8 @@
   "candidateName2009": "仲野博子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "金田誠一",
@@ -117,7 +124,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鳩山由紀夫",
@@ -132,7 +140,8 @@
   "candidateName2009": "鳩山由紀夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小平忠正",
@@ -147,7 +156,8 @@
   "candidateName2009": "小平忠正",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中川昭一",
@@ -162,7 +172,8 @@
   "candidateName2009": "中川昭一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "武部勤",
@@ -177,7 +188,8 @@
   "candidateName2009": "武部勤",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "津島雄二",
@@ -192,7 +204,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "江渡聡徳",
@@ -207,7 +220,8 @@
   "candidateName2009": "江渡聡徳",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大島理森",
@@ -222,7 +236,8 @@
   "candidateName2009": "大島理森",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木村太郎",
@@ -237,7 +252,8 @@
   "candidateName2009": "木村太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鈴木俊一",
@@ -252,7 +268,8 @@
   "candidateName2009": "鈴木俊一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "黄川田徹",
@@ -267,7 +284,8 @@
   "candidateName2009": "黄川田徹",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小沢一郎",
@@ -282,7 +300,8 @@
   "candidateName2009": "小沢一郎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "土井亨",
@@ -297,7 +316,8 @@
   "candidateName2009": "土井亨",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "秋葉賢也",
@@ -312,7 +332,8 @@
   "candidateName2009": "秋葉賢也",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西村明宏",
@@ -327,7 +348,8 @@
   "candidateName2009": "西村明宏",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊藤信太郎",
@@ -342,7 +364,8 @@
   "candidateName2009": "伊藤信太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "安住淳",
@@ -357,7 +380,8 @@
   "candidateName2009": "安住淳",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小野寺五典",
@@ -372,7 +396,8 @@
   "candidateName2009": "小野寺五典",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "寺田学",
@@ -387,7 +412,8 @@
   "candidateName2009": "寺田学",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "野呂田芳成",
@@ -402,7 +428,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "無所属だが国民新党・大地・無所属の会会派"
+  "note": "無所属だが国民新党・大地・無所属の会会派",
+  "female": false
  },
  {
   "name": "御法川信英",
@@ -417,7 +444,8 @@
   "candidateName2009": "御法川信英",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "遠藤利明",
@@ -432,7 +460,8 @@
   "candidateName2009": "遠藤利明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "遠藤武彦",
@@ -447,7 +476,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "加藤紘一",
@@ -462,7 +492,8 @@
   "candidateName2009": "加藤紘一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "亀岡偉民",
@@ -477,7 +508,8 @@
   "candidateName2009": "亀岡偉民",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "根本匠",
@@ -492,7 +524,8 @@
   "candidateName2009": "根本匠",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "玄葉光一郎",
@@ -507,7 +540,8 @@
   "candidateName2009": "玄葉光一郎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡部恒三",
@@ -522,7 +556,8 @@
   "candidateName2009": "渡部恒三",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉野正芳",
@@ -537,7 +572,8 @@
   "candidateName2009": "吉野正芳",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤城徳彦",
@@ -552,7 +588,8 @@
   "candidateName2009": "赤城徳彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "額賀福志郎",
@@ -567,7 +604,8 @@
   "candidateName2009": "額賀福志郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "葉梨康弘",
@@ -582,7 +620,8 @@
   "candidateName2009": "葉梨康弘",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "梶山弘志",
@@ -597,7 +636,8 @@
   "candidateName2009": "梶山弘志",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大畠章宏",
@@ -612,7 +652,8 @@
   "candidateName2009": "大畠章宏",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "丹羽雄哉",
@@ -627,7 +668,8 @@
   "candidateName2009": "丹羽雄哉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中村喜四郎",
@@ -642,7 +684,8 @@
   "candidateName2009": "中村喜四郎",
   "candidateParty2009": "無所属",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "船田元",
@@ -657,7 +700,8 @@
   "candidateName2009": "船田元",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "森山眞弓",
@@ -672,7 +716,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "渡辺喜美",
@@ -687,7 +732,8 @@
   "candidateName2009": "渡辺喜美",
   "candidateParty2009": "みんなの党",
   "matchNote": null,
-  "note": "2009年1月自民党離党（みんなの党結党は解散後）"
+  "note": "2009年1月自民党離党（みんなの党結党は解散後）",
+  "female": false
  },
  {
   "name": "佐藤勉",
@@ -702,7 +748,8 @@
   "candidateName2009": "佐藤勉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "茂木敏充",
@@ -717,7 +764,8 @@
   "candidateName2009": "茂木敏充",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐田玄一郎",
@@ -732,7 +780,8 @@
   "candidateName2009": "佐田玄一郎",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "笹川尭",
@@ -747,7 +796,8 @@
   "candidateName2009": "笹川堯",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「笹川堯」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷津義男",
@@ -762,7 +812,8 @@
   "candidateName2009": "谷津義男",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福田康夫",
@@ -777,7 +828,8 @@
   "candidateName2009": "福田康夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小渕優子",
@@ -792,7 +844,8 @@
   "candidateName2009": "小渕優子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "武正公一",
@@ -807,7 +860,8 @@
   "candidateName2009": "武正公一",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "新藤義孝",
@@ -822,7 +876,8 @@
   "candidateName2009": "新藤義孝",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "今井宏",
@@ -837,7 +892,8 @@
   "candidateName2009": "今井宏",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "早川忠孝",
@@ -852,7 +908,8 @@
   "candidateName2009": "早川忠孝",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "枝野幸男",
@@ -867,7 +924,8 @@
   "candidateName2009": "枝野幸男",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大島敦",
@@ -882,7 +940,8 @@
   "candidateName2009": "大島敦",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中野清",
@@ -897,7 +956,8 @@
   "candidateName2009": "中野清",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "柴山昌彦",
@@ -912,7 +972,8 @@
   "candidateName2009": "柴山昌彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大野松茂",
@@ -927,7 +988,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山口泰明",
@@ -942,7 +1004,8 @@
   "candidateName2009": "山口泰明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "新井悦二",
@@ -957,7 +1020,8 @@
   "candidateName2009": "新井悅二",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「新井悅二」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小島敏男",
@@ -972,7 +1036,8 @@
   "candidateName2009": "小島敏男",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "土屋品子",
@@ -987,7 +1052,8 @@
   "candidateName2009": "土屋品子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "三ツ林隆志",
@@ -1002,7 +1068,8 @@
   "candidateName2009": "三ツ林隆志",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田中良生",
@@ -1017,7 +1084,8 @@
   "candidateName2009": "田中良生",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "臼井日出男",
@@ -1032,7 +1100,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山中燁子",
@@ -1047,7 +1116,8 @@
   "candidateName2009": "山中燁子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "松野博一",
@@ -1062,7 +1132,8 @@
   "candidateName2009": "松野博一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "野田佳彦",
@@ -1077,7 +1148,8 @@
   "candidateName2009": "野田佳彦",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "薗浦健太郎",
@@ -1092,7 +1164,8 @@
   "candidateName2009": "薗浦健太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡辺博道",
@@ -1107,7 +1180,8 @@
   "candidateName2009": "渡辺博道",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "桜田義孝",
@@ -1122,7 +1196,8 @@
   "candidateName2009": "桜田義孝",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "水野賢一",
@@ -1137,7 +1212,8 @@
   "candidateName2009": "水野賢一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "林幹雄",
@@ -1152,7 +1228,8 @@
   "candidateName2009": "林幹雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "森英介",
@@ -1167,7 +1244,8 @@
   "candidateName2009": "森英介",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "浜田靖一",
@@ -1182,7 +1260,8 @@
   "candidateName2009": "浜田靖一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "実川幸夫",
@@ -1197,7 +1276,8 @@
   "candidateName2009": "実川幸夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "与謝野馨",
@@ -1212,7 +1292,8 @@
   "candidateName2009": "与謝野馨",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "深谷隆司",
@@ -1227,7 +1308,8 @@
   "candidateName2009": "深谷隆司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石原宏高",
@@ -1242,7 +1324,8 @@
   "candidateName2009": "石原宏高",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平将明",
@@ -1257,7 +1340,8 @@
   "candidateName2009": "平将明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小杉隆",
@@ -1272,7 +1356,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "越智隆雄",
@@ -1287,7 +1372,8 @@
   "candidateName2009": "越智隆雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松本文明",
@@ -1302,7 +1388,8 @@
   "candidateName2009": "松本文明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石原伸晃",
@@ -1317,7 +1404,8 @@
   "candidateName2009": "石原伸晃",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "菅原一秀",
@@ -1332,7 +1420,8 @@
   "candidateName2009": "菅原一秀",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小池百合子",
@@ -1347,7 +1436,8 @@
   "candidateName2009": "小池百合子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "下村博文",
@@ -1362,7 +1452,8 @@
   "candidateName2009": "下村博文",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "太田昭宏",
@@ -1377,7 +1468,8 @@
   "candidateName2009": "太田昭宏",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鴨下一郎",
@@ -1392,7 +1484,8 @@
   "candidateName2009": "鴨下一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松島みどり",
@@ -1407,7 +1500,8 @@
   "candidateName2009": "馬場みどり",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「馬場みどり」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "木村勉",
@@ -1422,7 +1516,8 @@
   "candidateName2009": "木村勉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "島村宜伸",
@@ -1437,7 +1532,8 @@
   "candidateName2009": "島村宜伸",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平沢勝栄",
@@ -1452,7 +1548,8 @@
   "candidateName2009": "平沢勝栄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "菅直人",
@@ -1467,7 +1564,8 @@
   "candidateName2009": "菅直人",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松本洋平",
@@ -1482,7 +1580,8 @@
   "candidateName2009": "松本洋平",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木原誠二",
@@ -1497,7 +1596,8 @@
   "candidateName2009": "木原誠二",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小川友一",
@@ -1512,7 +1612,8 @@
   "candidateName2009": "小川友一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊藤達也",
@@ -1527,7 +1628,8 @@
   "candidateName2009": "伊藤達也",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊藤公介",
@@ -1542,7 +1644,8 @@
   "candidateName2009": "伊藤公介",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "萩生田光一",
@@ -1557,7 +1660,8 @@
   "candidateName2009": "萩生田光一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "井上信治",
@@ -1572,7 +1676,8 @@
   "candidateName2009": "井上信治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松本純",
@@ -1587,7 +1692,8 @@
   "candidateName2009": "松本純",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "菅義偉",
@@ -1602,7 +1708,8 @@
   "candidateName2009": "菅義偉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小此木八郎",
@@ -1617,7 +1724,8 @@
   "candidateName2009": "小此木八郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "林潤",
@@ -1632,7 +1740,8 @@
   "candidateName2009": "林潤",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "坂井学",
@@ -1647,7 +1756,8 @@
   "candidateName2009": "坂井学",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "上田勇",
@@ -1662,7 +1772,8 @@
   "candidateName2009": "上田勇",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鈴木恒夫",
@@ -1677,7 +1788,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "江田憲司",
@@ -1692,7 +1804,8 @@
   "candidateName2009": "江田憲司",
   "candidateParty2009": "みんなの党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山内康一",
@@ -1707,7 +1820,8 @@
   "candidateName2009": "山内康一",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "2009-07-21自民党離党届提出（みんなの党結党は解散後）"
+  "note": "2009-07-21自民党離党届提出（みんなの党結党は解散後）",
+  "female": false
  },
  {
   "name": "田中和徳",
@@ -1722,7 +1836,8 @@
   "candidateName2009": "田中和德",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「田中和德」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小泉純一郎",
@@ -1737,7 +1852,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "桜井郁三",
@@ -1752,7 +1868,8 @@
   "candidateName2009": "櫻井郁三",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「櫻井郁三」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "甘利明",
@@ -1767,7 +1884,8 @@
   "candidateName2009": "甘利明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤間二郎",
@@ -1782,7 +1900,8 @@
   "candidateName2009": "赤間二郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "河野太郎",
@@ -1797,7 +1916,8 @@
   "candidateName2009": "河野太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "河野洋平",
@@ -1812,7 +1932,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "衆議院議長のため会派は無所属"
+  "note": "衆議院議長のため会派は無所属",
+  "female": false
  },
  {
   "name": "山際大志郎",
@@ -1827,7 +1948,8 @@
   "candidateName2009": "山際大志郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西村智奈美",
@@ -1842,7 +1964,8 @@
   "candidateName2009": "本多智奈美",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「本多智奈美」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "近藤基彦",
@@ -1857,7 +1980,8 @@
   "candidateName2009": "近藤基彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "稲葉大和",
@@ -1872,7 +1996,8 @@
   "candidateName2009": "稲葉大和",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "菊田真紀子",
@@ -1887,7 +2012,8 @@
   "candidateName2009": "菊田真紀子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "田中眞紀子",
@@ -1902,7 +2028,8 @@
   "candidateName2009": "田中眞紀子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "無所属だが民主党・無所属クラブ会派"
+  "note": "無所属だが民主党・無所属クラブ会派",
+  "female": true
  },
  {
   "name": "筒井信隆",
@@ -1917,7 +2044,8 @@
   "candidateName2009": "筒井信隆",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "長勢甚遠",
@@ -1932,7 +2060,8 @@
   "candidateName2009": "長勢甚遠",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "宮腰光寛",
@@ -1947,7 +2076,8 @@
   "candidateName2009": "宮腰光寛",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "綿貫民輔",
@@ -1962,7 +2092,8 @@
   "candidateName2009": "綿貫民輔",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "馳浩",
@@ -1977,7 +2108,8 @@
   "candidateName2009": "馳浩",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "森喜朗",
@@ -1992,7 +2124,8 @@
   "candidateName2009": "森喜朗",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "北村茂男",
@@ -2007,7 +2140,8 @@
   "candidateName2009": "北村茂男",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "稲田朋美",
@@ -2022,7 +2156,8 @@
   "candidateName2009": "稲田朋美",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "山本拓",
@@ -2037,7 +2172,8 @@
   "candidateName2009": "山本拓",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高木毅",
@@ -2052,7 +2188,8 @@
   "candidateName2009": "高木毅",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小沢鋭仁",
@@ -2067,7 +2204,8 @@
   "candidateName2009": "小澤鋭仁",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「小澤鋭仁」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "堀内光雄",
@@ -2082,7 +2220,8 @@
   "candidateName2009": "堀内光雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小坂憲次",
@@ -2097,7 +2236,8 @@
   "candidateName2009": "小坂憲次",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "下条みつ",
@@ -2112,7 +2252,8 @@
   "candidateName2009": "下條光康",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「下條光康」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "羽田孜",
@@ -2127,7 +2268,8 @@
   "candidateName2009": "羽田孜",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "後藤茂之",
@@ -2142,7 +2284,8 @@
   "candidateName2009": "後藤茂之",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "宮下一郎",
@@ -2157,7 +2300,8 @@
   "candidateName2009": "宮下一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "野田聖子",
@@ -2172,7 +2316,8 @@
   "candidateName2009": "野田聖子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "棚橋泰文",
@@ -2187,7 +2332,8 @@
   "candidateName2009": "棚橋泰文",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "武藤容治",
@@ -2202,7 +2348,8 @@
   "candidateName2009": "武藤容治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "金子一義",
@@ -2217,7 +2364,8 @@
   "candidateName2009": "金子一義",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古屋圭司",
@@ -2232,7 +2380,8 @@
   "candidateName2009": "古屋圭司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "上川陽子",
@@ -2247,7 +2396,8 @@
   "candidateName2009": "上川陽子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "原田令嗣",
@@ -2262,7 +2412,8 @@
   "candidateName2009": "原田令嗣",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "柳澤伯夫",
@@ -2277,7 +2428,8 @@
   "candidateName2009": "柳澤伯夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "望月義夫",
@@ -2292,7 +2444,8 @@
   "candidateName2009": "望月義夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "細野豪志",
@@ -2307,7 +2460,8 @@
   "candidateName2009": "細野豪志",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡辺周",
@@ -2322,7 +2476,8 @@
   "candidateName2009": "渡辺周",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "片山さつき",
@@ -2337,7 +2492,8 @@
   "candidateName2009": "片山さつき",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "塩谷立",
@@ -2352,7 +2508,8 @@
   "candidateName2009": "塩谷立",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古川元久",
@@ -2367,7 +2524,8 @@
   "candidateName2009": "古川元久",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "近藤昭一",
@@ -2382,7 +2540,8 @@
   "candidateName2009": "近藤昭一",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "牧義夫",
@@ -2397,7 +2556,8 @@
   "candidateName2009": "牧義夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木村隆秀",
@@ -2412,7 +2572,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "丹羽秀樹",
@@ -2427,7 +2588,8 @@
   "candidateName2009": "丹羽秀樹",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鈴木淳司",
@@ -2442,7 +2604,8 @@
   "candidateName2009": "鈴木淳司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊藤忠彦",
@@ -2457,7 +2620,8 @@
   "candidateName2009": "伊藤忠彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "海部俊樹",
@@ -2472,7 +2636,8 @@
   "candidateName2009": "海部俊樹",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "江崎鐵磨",
@@ -2487,7 +2652,8 @@
   "candidateName2009": "江崎鐵磨",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古本伸一郎",
@@ -2502,7 +2668,8 @@
   "candidateName2009": "古本伸一郎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "杉浦正健",
@@ -2517,7 +2684,8 @@
   "candidateName2009": "杉浦正健",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大村秀章",
@@ -2532,7 +2700,8 @@
   "candidateName2009": "大村秀章",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鈴木克昌",
@@ -2547,7 +2716,8 @@
   "candidateName2009": "鈴木克昌",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山本明彦",
@@ -2562,7 +2732,8 @@
   "candidateName2009": "山本明彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "川崎二郎",
@@ -2577,7 +2748,8 @@
   "candidateName2009": "川崎二郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中川正春",
@@ -2592,7 +2764,8 @@
   "candidateName2009": "中川正春",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岡田克也",
@@ -2607,7 +2780,8 @@
   "candidateName2009": "岡田克也",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田村憲久",
@@ -2622,7 +2796,8 @@
   "candidateName2009": "田村憲久",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "三ツ矢憲生",
@@ -2637,7 +2812,8 @@
   "candidateName2009": "三ツ矢憲生",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "上野賢一郎",
@@ -2652,7 +2828,8 @@
   "candidateName2009": "上野賢一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田島一成",
@@ -2667,7 +2844,8 @@
   "candidateName2009": "田島一成",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "三日月大造",
@@ -2682,7 +2860,8 @@
   "candidateName2009": "三日月大造",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岩永峯一",
@@ -2697,7 +2876,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊吹文明",
@@ -2712,7 +2892,8 @@
   "candidateName2009": "伊吹文明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "前原誠司",
@@ -2727,7 +2908,8 @@
   "candidateName2009": "前原誠司",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "泉健太",
@@ -2742,7 +2924,8 @@
   "candidateName2009": "泉健太",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中川泰宏",
@@ -2757,7 +2940,8 @@
   "candidateName2009": "中川泰宏",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷垣禎一",
@@ -2772,7 +2956,8 @@
   "candidateName2009": "谷垣禎一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山井和則",
@@ -2787,7 +2972,8 @@
   "candidateName2009": "山井和則",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中馬弘毅",
@@ -2802,7 +2988,8 @@
   "candidateName2009": "中馬弘毅",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "川条志嘉",
@@ -2817,7 +3004,8 @@
   "candidateName2009": "川条志嘉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "田端正広",
@@ -2832,7 +3020,8 @@
   "candidateName2009": "田端正広",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中山泰秀",
@@ -2847,7 +3036,8 @@
   "candidateName2009": "中山泰秀",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷口隆義",
@@ -2862,7 +3052,8 @@
   "candidateName2009": "谷口隆義",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福島豊",
@@ -2877,7 +3068,8 @@
   "candidateName2009": "福島豊",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡嘉敷奈緒美",
@@ -2892,7 +3084,8 @@
   "candidateName2009": "渡嘉敷奈緒美",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "大塚高司",
@@ -2907,7 +3100,8 @@
   "candidateName2009": "大塚高司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松浪健太",
@@ -2922,7 +3116,8 @@
   "candidateName2009": "松浪健太",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平野博文",
@@ -2937,7 +3132,8 @@
   "candidateName2009": "平野博文",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "北川知克",
@@ -2952,7 +3148,8 @@
   "candidateName2009": "北川知克",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西野陽",
@@ -2967,7 +3164,8 @@
   "candidateName2009": "西野陽",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷畑孝",
@@ -2982,7 +3180,8 @@
   "candidateName2009": "谷畑孝",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "竹本直一",
@@ -2997,7 +3196,8 @@
   "candidateName2009": "竹本直一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "北側一雄",
@@ -3012,7 +3212,8 @@
   "candidateName2009": "北側一雄",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岡下信子",
@@ -3027,7 +3228,8 @@
   "candidateName2009": "岡下信子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "中山太郎",
@@ -3042,7 +3244,8 @@
   "candidateName2009": "中山太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "長安豊",
@@ -3057,7 +3260,8 @@
   "candidateName2009": "長安豊",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "盛山正仁",
@@ -3072,7 +3276,8 @@
   "candidateName2009": "盛山正仁",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤羽一嘉",
@@ -3087,7 +3292,8 @@
   "candidateName2009": "赤羽一嘉",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "関芳弘",
@@ -3102,7 +3308,8 @@
   "candidateName2009": "関芳弘",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "井上喜一",
@@ -3117,7 +3324,8 @@
   "candidateName2009": "井上喜一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷公一",
@@ -3132,7 +3340,8 @@
   "candidateName2009": "谷公一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木挽司",
@@ -3147,7 +3356,8 @@
   "candidateName2009": "木挽司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大前繁雄",
@@ -3162,7 +3372,8 @@
   "candidateName2009": "大前繁雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "冬柴鐵三",
@@ -3177,7 +3388,8 @@
   "candidateName2009": "冬柴鐵三",
   "candidateParty2009": "公明党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西村康稔",
@@ -3192,7 +3404,8 @@
   "candidateName2009": "西村康稔",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡海紀三朗",
@@ -3207,7 +3420,8 @@
   "candidateName2009": "渡海紀三朗",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "戸井田徹",
@@ -3222,7 +3436,8 @@
   "candidateName2009": "戸井田徹",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "河本三郎",
@@ -3237,7 +3452,8 @@
   "candidateName2009": "河本三郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "馬淵澄夫",
@@ -3252,7 +3468,8 @@
   "candidateName2009": "馬淵澄夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高市早苗",
@@ -3267,7 +3484,8 @@
   "candidateName2009": "山本早苗",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「山本早苗」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "奥野信亮",
@@ -3282,7 +3500,8 @@
   "candidateName2009": "奥野信亮",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田野瀬良太郎",
@@ -3297,7 +3516,8 @@
   "candidateName2009": "田野瀬良太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷本龍哉",
@@ -3312,7 +3532,8 @@
   "candidateName2009": "谷本龍哉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石田真敏",
@@ -3327,7 +3548,8 @@
   "candidateName2009": "石田真敏",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "二階俊博",
@@ -3342,7 +3564,8 @@
   "candidateName2009": "二階俊博",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石破茂",
@@ -3357,7 +3580,8 @@
   "candidateName2009": "石破茂",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤澤亮正",
@@ -3372,7 +3596,8 @@
   "candidateName2009": "赤澤亮正",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "細田博之",
@@ -3387,7 +3612,8 @@
   "candidateName2009": "細田博之",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "竹下亘",
@@ -3402,7 +3628,8 @@
   "candidateName2009": "竹下亘",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "逢沢一郎",
@@ -3417,7 +3644,8 @@
   "candidateName2009": "逢沢一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "津村啓介",
@@ -3432,7 +3660,8 @@
   "candidateName2009": "津村啓介",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平沼赳夫",
@@ -3447,7 +3676,8 @@
   "candidateName2009": "平沼赳夫",
   "candidateParty2009": "無所属",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "柚木道義",
@@ -3462,7 +3692,8 @@
   "candidateName2009": "柚木道義",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "村田吉隆",
@@ -3477,7 +3708,8 @@
   "candidateName2009": "村田吉隆",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岸田文雄",
@@ -3492,7 +3724,8 @@
   "candidateName2009": "岸田文雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平口洋",
@@ -3507,7 +3740,8 @@
   "candidateName2009": "平口洋",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "河井克行",
@@ -3522,7 +3756,8 @@
   "candidateName2009": "河井克行",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中川秀直",
@@ -3537,7 +3772,8 @@
   "candidateName2009": "中川秀直",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "寺田稔",
@@ -3552,7 +3788,8 @@
   "candidateName2009": "寺田稔",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "亀井静香",
@@ -3567,7 +3804,8 @@
   "candidateName2009": "亀井静香",
   "candidateParty2009": "国民新党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "宮澤洋一",
@@ -3582,7 +3820,8 @@
   "candidateName2009": "宮沢洋一",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「宮沢洋一」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高村正彦",
@@ -3597,7 +3836,8 @@
   "candidateName2009": "高村正彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "河村建夫",
@@ -3612,7 +3852,8 @@
   "candidateName2009": "河村建夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "安倍晋三",
@@ -3627,7 +3868,8 @@
   "candidateName2009": "安倍晋三",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "仙谷由人",
@@ -3642,7 +3884,8 @@
   "candidateName2009": "仙谷由人",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山口俊一",
@@ -3657,7 +3900,8 @@
   "candidateName2009": "山口俊一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "後藤田正純",
@@ -3672,7 +3916,8 @@
   "candidateName2009": "後藤田正純",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平井卓也",
@@ -3687,7 +3932,8 @@
   "candidateName2009": "平井卓也",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木村義雄",
@@ -3702,7 +3948,8 @@
   "candidateName2009": "木村義雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大野功統",
@@ -3717,7 +3964,8 @@
   "candidateName2009": "大野功統",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "塩崎恭久",
@@ -3732,7 +3980,8 @@
   "candidateName2009": "塩崎恭久",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "村上誠一郎",
@@ -3747,7 +3996,8 @@
   "candidateName2009": "村上誠一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小野晋也",
@@ -3762,7 +4012,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山本公一",
@@ -3777,7 +4028,8 @@
   "candidateName2009": "山本公一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福井照",
@@ -3792,7 +4044,8 @@
   "candidateName2009": "福井照",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中谷元",
@@ -3807,7 +4060,8 @@
   "candidateName2009": "中谷元",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山本有二",
@@ -3822,7 +4076,8 @@
   "candidateName2009": "山本有二",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松本龍",
@@ -3837,7 +4092,8 @@
   "candidateName2009": "松本龍",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山崎拓",
@@ -3852,7 +4108,8 @@
   "candidateName2009": "山崎拓",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "太田誠一",
@@ -3867,7 +4124,8 @@
   "candidateName2009": "太田誠一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡辺具能",
@@ -3882,7 +4140,8 @@
   "candidateName2009": "渡邉具能",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「渡邉具能」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "原田義昭",
@@ -3897,7 +4156,8 @@
   "candidateName2009": "原田義昭",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鳩山邦夫",
@@ -3912,7 +4172,8 @@
   "candidateName2009": "鳩山邦夫",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古賀誠",
@@ -3927,7 +4188,8 @@
   "candidateName2009": "古賀誠",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "麻生太郎",
@@ -3942,7 +4204,8 @@
   "candidateName2009": "麻生太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "三原朝彦",
@@ -3957,7 +4220,8 @@
   "candidateName2009": "三原朝彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西川京子",
@@ -3972,7 +4236,8 @@
   "candidateName2009": "西川京子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "武田良太",
@@ -3987,7 +4252,8 @@
   "candidateName2009": "武田良太",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福岡資麿",
@@ -4002,7 +4268,8 @@
   "candidateName2009": "福岡資麿",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "今村雅弘",
@@ -4017,7 +4284,8 @@
   "candidateName2009": "今村雅弘",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "保利耕輔",
@@ -4032,7 +4300,8 @@
   "candidateName2009": "保利耕輔",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高木義明",
@@ -4047,7 +4316,8 @@
   "candidateName2009": "高木義明",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "久間章生",
@@ -4062,7 +4332,8 @@
   "candidateName2009": "久間章生",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "谷川弥一",
@@ -4077,7 +4348,8 @@
   "candidateName2009": "谷川彌一",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「谷川彌一」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "北村誠吾",
@@ -4092,7 +4364,8 @@
   "candidateName2009": "北村誠吾",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松野頼久",
@@ -4107,7 +4380,8 @@
   "candidateName2009": "松野頼久",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "野田毅",
@@ -4122,7 +4396,8 @@
   "candidateName2009": "野田たけし",
   "candidateParty2009": null,
   "matchNote": "2009年候補者データでは「野田たけし」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "園田博之",
@@ -4137,7 +4412,8 @@
   "candidateName2009": "園田博之",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "金子恭之",
@@ -4152,7 +4428,8 @@
   "candidateName2009": "金子恭之",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉良州司",
@@ -4167,7 +4444,8 @@
   "candidateName2009": "吉良州司",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "衛藤征士郎",
@@ -4182,7 +4460,8 @@
   "candidateName2009": "衛藤征士郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岩屋毅",
@@ -4197,7 +4476,8 @@
   "candidateName2009": "岩屋毅",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中山成彬",
@@ -4212,7 +4492,8 @@
   "candidateName2009": "中山成彬",
   "candidateParty2009": "無所属",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "江藤拓",
@@ -4227,7 +4508,8 @@
   "candidateName2009": "江藤拓",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古川禎久",
@@ -4242,7 +4524,8 @@
   "candidateName2009": "古川禎久",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "保岡興治",
@@ -4257,7 +4540,8 @@
   "candidateName2009": "保岡興治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "徳田毅",
@@ -4272,7 +4556,8 @@
   "candidateName2009": "徳田毅",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "宮路和明",
@@ -4287,7 +4572,8 @@
   "candidateName2009": "宮路和明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小里泰弘",
@@ -4302,7 +4588,8 @@
   "candidateName2009": "小里泰弘",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "森山裕",
@@ -4317,7 +4604,8 @@
   "candidateName2009": "森山裕",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "下地幹郎",
@@ -4332,7 +4620,8 @@
   "candidateName2009": "下地幹郎",
   "candidateParty2009": "国民新党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "照屋寛徳",
@@ -4347,7 +4636,8 @@
   "candidateName2009": "照屋寛徳",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "嘉数知賢",
@@ -4362,7 +4652,8 @@
   "candidateName2009": "嘉数知賢",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西銘恒三郎",
@@ -4377,7 +4668,8 @@
   "candidateName2009": "西銘恒三郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "丸谷佳織",
@@ -4392,7 +4684,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "鈴木宗男",
@@ -4407,7 +4700,8 @@
   "candidateName2009": "鈴木宗男",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "逢坂誠二",
@@ -4422,7 +4716,8 @@
   "candidateName2009": "逢坂誠二",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松木謙公",
@@ -4437,7 +4732,8 @@
   "candidateName2009": "松木謙公",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "飯島夕雁",
@@ -4452,7 +4748,8 @@
   "candidateName2009": "飯島夕雁",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "今津寛",
@@ -4467,7 +4764,8 @@
   "candidateName2009": "今津寛",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉川貴盛",
@@ -4482,7 +4780,8 @@
   "candidateName2009": "吉川貴盛",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "井上義久",
@@ -4497,7 +4796,8 @@
   "candidateName2009": "井上義久",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高橋千鶴子",
@@ -4512,7 +4812,8 @@
   "candidateName2009": "高橋ちづ子",
   "candidateParty2009": null,
   "matchNote": "2009年候補者データでは「高橋ちづ子」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "郡和子",
@@ -4527,7 +4828,8 @@
   "candidateName2009": "郡和子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "横山北斗",
@@ -4542,7 +4844,8 @@
   "candidateName2009": "横山北斗",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉田泉",
@@ -4557,7 +4860,8 @@
   "candidateName2009": "吉田泉",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "近藤洋介",
@@ -4572,7 +4876,8 @@
   "candidateName2009": "近藤洋介",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田名部匡代",
@@ -4587,7 +4892,8 @@
   "candidateName2009": "田名部匡代",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "菅野哲雄",
@@ -4602,7 +4908,8 @@
   "candidateName2009": "菅野哲雄",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "坂本剛二",
@@ -4617,7 +4924,8 @@
   "candidateName2009": "坂本剛二",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中野正志",
@@ -4632,7 +4940,8 @@
   "candidateName2009": "中野正志",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐藤剛男",
@@ -4647,7 +4956,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "玉澤徳一郎",
@@ -4662,7 +4972,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "渡部篤",
@@ -4677,7 +4988,8 @@
   "candidateName2009": "渡部篤",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "二田孝治",
@@ -4692,7 +5004,8 @@
   "candidateName2009": "二田孝治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石井啓一",
@@ -4707,7 +5020,8 @@
   "candidateName2009": "石井啓一",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "遠藤乙彦",
@@ -4722,7 +5036,8 @@
   "candidateName2009": "遠藤乙彦",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "塩川鉄也",
@@ -4737,7 +5052,8 @@
   "candidateName2009": "塩川鉄也",
   "candidateParty2009": "日本共産党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石関貴史",
@@ -4752,7 +5068,8 @@
   "candidateName2009": "石関貴史",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福田昭夫",
@@ -4767,7 +5084,8 @@
   "candidateName2009": "福田昭夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小宮山泰子",
@@ -4782,7 +5100,8 @@
   "candidateName2009": "小宮山泰子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "神風英男",
@@ -4797,7 +5116,8 @@
   "candidateName2009": "神風英男",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高山智司",
@@ -4812,7 +5132,8 @@
   "candidateName2009": "高山智司",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "細川律夫",
@@ -4827,7 +5148,8 @@
   "candidateName2009": "細川律夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山岡賢次",
@@ -4842,7 +5164,8 @@
   "candidateName2009": "山岡賢次",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "日森文尋",
@@ -4857,7 +5180,8 @@
   "candidateName2009": "日森文尋",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "尾身幸次",
@@ -4872,7 +5196,8 @@
   "candidateName2009": "尾身幸次",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西川公也",
@@ -4887,7 +5212,8 @@
   "candidateName2009": "西川公也",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中根一幸",
@@ -4902,7 +5228,8 @@
   "candidateName2009": "中根一幸",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "金子善次郎",
@@ -4917,7 +5244,8 @@
   "candidateName2009": "金子善次郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岡部英明",
@@ -4932,7 +5260,8 @@
   "candidateName2009": "岡部英明",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "永岡桂子",
@@ -4947,7 +5276,8 @@
   "candidateName2009": "永岡桂子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "牧原秀樹",
@@ -4962,7 +5292,8 @@
   "candidateName2009": "牧原秀樹",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "並木正芳",
@@ -4977,7 +5308,8 @@
   "candidateName2009": "並木まさよし",
   "candidateParty2009": null,
   "matchNote": "2009年候補者データでは「並木まさよし」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "富田茂之",
@@ -4992,7 +5324,8 @@
   "candidateName2009": "富田茂之",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古屋範子",
@@ -5007,7 +5340,8 @@
   "candidateName2009": "古屋範子",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "谷口和史",
@@ -5022,7 +5356,8 @@
   "candidateName2009": "谷口和史",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "志位和夫",
@@ -5037,7 +5372,8 @@
   "candidateName2009": "志位和夫",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "後藤斎",
@@ -5052,7 +5388,8 @@
   "candidateName2009": "後藤斎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "笠浩史",
@@ -5067,7 +5404,8 @@
   "candidateName2009": "笠浩史",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岩國哲人",
@@ -5082,7 +5420,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "内山晃",
@@ -5097,7 +5436,8 @@
   "candidateName2009": "内山晃",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田嶋要",
@@ -5112,7 +5452,8 @@
   "candidateName2009": "田嶋要",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "阿部知子",
@@ -5127,7 +5468,8 @@
   "candidateName2009": "阿部知子",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "江崎洋一郎",
@@ -5142,7 +5484,8 @@
   "candidateName2009": "江崎洋一郎",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小野次郎",
@@ -5157,7 +5500,8 @@
   "candidateName2009": "小野次郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "藤田幹雄",
@@ -5172,7 +5516,8 @@
   "candidateName2009": "藤田幹雄",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "長崎幸太郎",
@@ -5187,7 +5532,8 @@
   "candidateName2009": "長崎幸太郎",
   "candidateParty2009": "無所属",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤池誠章",
@@ -5202,7 +5548,8 @@
   "candidateName2009": "赤池誠章",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "福田峰之",
@@ -5217,7 +5564,8 @@
   "candidateName2009": "福田峰之",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "近江屋信広",
@@ -5232,7 +5580,8 @@
   "candidateName2009": "近江屋信広",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鈴木馨祐",
@@ -5247,7 +5596,8 @@
   "candidateName2009": "鈴木馨祐",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "杉村太蔵",
@@ -5262,7 +5612,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "浮島敏男",
@@ -5277,7 +5628,8 @@
   "candidateName2009": "浮島敏男",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高木陽介",
@@ -5292,7 +5644,8 @@
   "candidateName2009": "高木陽介",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高木美智代",
@@ -5307,7 +5660,8 @@
   "candidateName2009": "高木美智代",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "笠井亮",
@@ -5322,7 +5676,8 @@
   "candidateName2009": "笠井亮",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "末松義規",
@@ -5337,7 +5692,8 @@
   "candidateName2009": "末松義規",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "加藤公一",
@@ -5352,7 +5708,8 @@
   "candidateName2009": "加藤公一",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小宮山洋子",
@@ -5367,7 +5724,8 @@
   "candidateName2009": "小宮山洋子",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "長島昭久",
@@ -5382,7 +5740,8 @@
   "candidateName2009": "長島昭久",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "長妻昭",
@@ -5397,7 +5756,8 @@
   "candidateName2009": "長妻昭",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松原仁",
@@ -5412,7 +5772,8 @@
   "candidateName2009": "松原仁",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "保坂展人",
@@ -5427,7 +5788,8 @@
   "candidateName2009": "保阪展人",
   "candidateParty2009": "社会民主党",
   "matchNote": "2009年候補者データでは「保阪展人」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "猪口邦子",
@@ -5442,7 +5804,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "土屋正忠",
@@ -5457,7 +5820,8 @@
   "candidateName2009": "土屋正忠",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "愛知和男",
@@ -5472,7 +5836,8 @@
   "candidateName2009": "愛知和男",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "安井潤一郎",
@@ -5487,7 +5852,8 @@
   "candidateName2009": "安井潤一郎",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "若宮健嗣",
@@ -5502,7 +5868,8 @@
   "candidateName2009": "若宮けんじ",
   "candidateParty2009": null,
   "matchNote": "2009年候補者データでは「若宮けんじ」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大塚拓",
@@ -5517,7 +5884,8 @@
   "candidateName2009": "大塚拓",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "清水清一朗",
@@ -5532,7 +5900,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "漆原良夫",
@@ -5547,7 +5916,8 @@
   "candidateName2009": "漆原良夫",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "糸川正晃",
@@ -5562,7 +5932,8 @@
   "candidateName2009": "糸川正晃",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐々木龍三",
@@ -5577,7 +5948,8 @@
   "candidateName2009": "笹木龍三",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「笹木龍三」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "鷲尾英一郎",
@@ -5592,7 +5964,8 @@
   "candidateName2009": "鷲尾英一郎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "篠原孝",
@@ -5607,7 +5980,8 @@
   "candidateName2009": "篠原孝",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "村井宗明",
@@ -5622,7 +5996,8 @@
   "candidateName2009": "村井宗明",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "長島忠美",
@@ -5637,7 +6012,8 @@
   "candidateName2009": "長島忠美",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "瓦力",
@@ -5652,7 +6028,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "高鳥修一",
@@ -5667,7 +6044,8 @@
   "candidateName2009": "髙鳥修一",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「髙鳥修一」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉田六左ェ門",
@@ -5682,7 +6060,8 @@
   "candidateName2009": "吉田六左エ門",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「吉田六左エ門」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "萩山教嚴",
@@ -5697,7 +6076,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "坂口力",
@@ -5712,7 +6092,8 @@
   "candidateName2009": "坂口力",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大口善徳",
@@ -5727,7 +6108,8 @@
   "candidateName2009": "大口善徳",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伊藤渉",
@@ -5742,7 +6124,8 @@
   "candidateName2009": "伊藤渉",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐々木憲昭",
@@ -5757,7 +6140,8 @@
   "candidateName2009": "佐々木憲昭",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "伴野豊",
@@ -5772,7 +6156,8 @@
   "candidateName2009": "伴野豊",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤松広隆",
@@ -5787,7 +6172,8 @@
   "candidateName2009": "赤松広隆",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "前田雄吉",
@@ -5802,7 +6188,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "2008年10月民主党離党"
+  "note": "2008年10月民主党離党",
+  "female": false
  },
  {
   "name": "園田康博",
@@ -5817,7 +6204,8 @@
   "candidateName2009": "園田康博",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "森本哲生",
@@ -5832,7 +6220,8 @@
   "candidateName2009": "森本哲生",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "中井洽",
@@ -5847,7 +6236,8 @@
   "candidateName2009": "中井洽",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岡本充功",
@@ -5862,7 +6252,8 @@
   "candidateName2009": "岡本充功",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "田村謙治",
@@ -5877,7 +6268,8 @@
   "candidateName2009": "田村謙治",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "藤野真紀子",
@@ -5892,7 +6284,8 @@
   "candidateName2009": "藤野真紀子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "佐藤ゆかり",
@@ -5907,7 +6300,8 @@
   "candidateName2009": "佐藤ゆかり",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "平田耕一",
@@ -5922,7 +6316,8 @@
   "candidateName2009": "平田耕一",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "倉田雅人",
@@ -5937,7 +6332,8 @@
   "candidateName2009": "倉田雅年",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「倉田雅年」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "斉藤斗志二",
@@ -5952,7 +6348,8 @@
   "candidateName2009": "齊藤斗志二",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「齊藤斗志二」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "杉田元司",
@@ -5967,7 +6364,8 @@
   "candidateName2009": "杉田元司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "土井真樹",
@@ -5982,7 +6380,8 @@
   "candidateName2009": "土井真樹",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "篠田陽介",
@@ -5997,7 +6396,8 @@
   "candidateName2009": "篠田陽介",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "馬渡龍治",
@@ -6012,7 +6412,8 @@
   "candidateName2009": "馬渡龍治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "池坊保子",
@@ -6027,7 +6428,8 @@
   "candidateName2009": "池坊保子",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "赤松正雄",
@@ -6042,7 +6444,8 @@
   "candidateName2009": "赤松正雄",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐藤茂樹",
@@ -6057,7 +6460,8 @@
   "candidateName2009": "佐藤茂樹",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西博義",
@@ -6072,7 +6476,8 @@
   "candidateName2009": "西博義",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "滝実",
@@ -6087,7 +6492,8 @@
   "candidateName2009": "滝実",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2005年新党日本で当選、2007年離党。民主党入党は解散後"
+  "note": "2005年新党日本で当選、2007年離党。民主党入党は解散後",
+  "female": false
  },
  {
   "name": "石井郁子",
@@ -6102,7 +6508,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "穀田恵二",
@@ -6117,7 +6524,8 @@
   "candidateName2009": "穀田恵二",
   "candidateParty2009": "日本共産党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "吉井英勝",
@@ -6132,7 +6540,8 @@
   "candidateName2009": "吉井英勝",
   "candidateParty2009": "日本共産党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西村真悟",
@@ -6147,7 +6556,8 @@
   "candidateName2009": "西村真悟",
   "candidateParty2009": "改革クラブ",
   "matchNote": null,
-  "note": "2005年民主党で当選、除籍後に改革クラブ。自由民主党との統一会派"
+  "note": "2005年民主党で当選、除籍後に改革クラブ。自由民主党との統一会派",
+  "female": false
  },
  {
   "name": "松本剛明",
@@ -6162,7 +6572,8 @@
   "candidateName2009": "松本剛明",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "北神圭朗",
@@ -6177,7 +6588,8 @@
   "candidateName2009": "北神圭朗",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "川端達夫",
@@ -6192,7 +6604,8 @@
   "candidateName2009": "川端達夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "土肥隆一",
@@ -6207,7 +6620,8 @@
   "candidateName2009": "土肥隆一",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山口壯",
@@ -6222,7 +6636,8 @@
   "candidateName2009": "山口壯",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "市村浩一郎",
@@ -6237,7 +6652,8 @@
   "candidateName2009": "市村浩一郎",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "藤村修",
@@ -6252,7 +6668,8 @@
   "candidateName2009": "藤村修",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "奥村展三",
@@ -6267,7 +6684,8 @@
   "candidateName2009": "奥村展三",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "辻元清美",
@@ -6282,7 +6700,8 @@
   "candidateName2009": "辻元清美",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "近藤三津枝",
@@ -6297,7 +6716,8 @@
   "candidateName2009": "近藤三津枝",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "井脇ノブ子",
@@ -6312,7 +6732,8 @@
   "candidateName2009": "井脇ノブ子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "柳本卓治",
@@ -6327,7 +6748,8 @@
   "candidateName2009": "柳本卓治",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "宇野治",
@@ -6342,7 +6764,8 @@
   "candidateName2009": "宇野治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "清水鴻一郎",
@@ -6357,7 +6780,8 @@
   "candidateName2009": "清水鴻一郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山本朋広",
@@ -6372,7 +6796,8 @@
   "candidateName2009": "山本朋広",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "井沢京子",
@@ -6387,7 +6812,8 @@
   "candidateName2009": "井澤京子",
   "candidateParty2009": "自由民主党",
   "matchNote": "2009年候補者データでは「井澤京子」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "松浪健四郎",
@@ -6402,7 +6828,8 @@
   "candidateName2009": "松浪健四郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "藤井勇治",
@@ -6417,7 +6844,8 @@
   "candidateName2009": "藤井勇治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "矢野隆司",
@@ -6432,7 +6860,8 @@
   "candidateName2009": "矢野隆司",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "斉藤鉄夫",
@@ -6447,7 +6876,8 @@
   "candidateName2009": "斉藤鉄夫",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "桝屋敬悟",
@@ -6462,7 +6892,8 @@
   "candidateName2009": "桝屋敬悟",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "亀井久興",
@@ -6477,7 +6908,8 @@
   "candidateName2009": "亀井久興",
   "candidateParty2009": "国民新党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "平岡秀夫",
@@ -6492,7 +6924,8 @@
   "candidateName2009": "平岡秀夫",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2005年比例中国ブロック当選、2008年山口2区補欠選挙で当選"
+  "note": "2005年比例中国ブロック当選、2008年山口2区補欠選挙で当選",
+  "female": false
  },
  {
   "name": "三谷光男",
@@ -6507,7 +6940,8 @@
   "candidateName2009": "三谷光男",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "松本大輔",
@@ -6522,7 +6956,8 @@
   "candidateName2009": "松本大輔",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "阿部俊子",
@@ -6537,7 +6972,8 @@
   "candidateName2009": "阿部俊子",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "加藤勝信",
@@ -6552,7 +6988,8 @@
   "candidateName2009": "加藤勝信",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "増原義剛",
@@ -6567,7 +7004,8 @@
   "candidateName2009": "増原義剛",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "萩原誠司",
@@ -6582,7 +7020,8 @@
   "candidateName2009": "萩原誠司",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "橋本岳",
@@ -6597,7 +7036,8 @@
   "candidateName2009": "橋本岳",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "石田祝稔",
@@ -6612,7 +7052,8 @@
   "candidateName2009": "石田祝稔",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "小川淳也",
@@ -6627,7 +7068,8 @@
   "candidateName2009": "小川淳也",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "七条明",
@@ -6642,7 +7084,8 @@
   "candidateName2009": "七条明",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "岡本芳郎",
@@ -6657,7 +7100,8 @@
   "candidateName2009": "岡本芳郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "西本勝子",
@@ -6672,7 +7116,8 @@
   "candidateName2009": "西本勝子",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "神崎武法",
@@ -6687,7 +7132,8 @@
   "candidateName2009": "神崎武法",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "東順治",
@@ -6702,7 +7148,8 @@
   "candidateName2009": "東順治",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "江田康幸",
@@ -6717,7 +7164,8 @@
   "candidateName2009": "江田康幸",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "赤嶺政賢",
@@ -6732,7 +7180,8 @@
   "candidateName2009": "赤嶺政賢",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "原口一博",
@@ -6747,7 +7196,8 @@
   "candidateName2009": "原口一博",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山田正彦",
@@ -6762,7 +7212,8 @@
   "candidateName2009": "山田正彦",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "横光克彦",
@@ -6777,7 +7228,8 @@
   "candidateName2009": "武藤勝彦",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「武藤勝彦」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "古賀一成",
@@ -6792,7 +7244,8 @@
   "candidateName2009": "古賀一成",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "川内博史",
@@ -6807,7 +7260,8 @@
   "candidateName2009": "川内博",
   "candidateParty2009": "民主党",
   "matchNote": "2009年候補者データでは「川内博」表記",
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "大串博志",
@@ -6822,7 +7276,8 @@
   "candidateName2009": "大串博志",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "重野安正",
@@ -6837,7 +7292,8 @@
   "candidateName2009": "重野安正",
   "candidateParty2009": "社会民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "広津素子",
@@ -6852,7 +7308,8 @@
   "candidateName2009": "平林素子",
   "candidateParty2009": "みんなの党",
   "matchNote": "2009年候補者データでは「平林素子」表記",
-  "note": null
+  "note": null,
+  "female": true
  },
  {
   "name": "仲村正治",
@@ -6867,7 +7324,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "佐藤錬",
@@ -6882,7 +7340,8 @@
   "candidateName2009": null,
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "林田彪",
@@ -6897,7 +7356,8 @@
   "candidateName2009": "林田彪",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "山本幸三",
@@ -6912,7 +7372,8 @@
   "candidateName2009": "山本幸三",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "木原稔",
@@ -6927,7 +7388,8 @@
   "candidateName2009": "木原稔",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "遠藤宣彦",
@@ -6942,7 +7404,8 @@
   "candidateName2009": "遠藤宣彦",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "冨岡勉",
@@ -6957,7 +7420,8 @@
   "candidateName2009": "冨岡勉",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "安次富修",
@@ -6972,7 +7436,8 @@
   "candidateName2009": "安次富修",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": null
+  "note": null,
+  "female": false
  },
  {
   "name": "太田和美",
@@ -6987,7 +7452,8 @@
   "candidateName2009": "太田和美",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2006年千葉7区補欠選挙当選"
+  "note": "2006年千葉7区補欠選挙当選",
+  "female": true
  },
  {
   "name": "亀井善太郎",
@@ -7002,7 +7468,8 @@
   "candidateName2009": "亀井善太郎",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": "2006年神奈川16区補欠選挙当選"
+  "note": "2006年神奈川16区補欠選挙当選",
+  "female": false
  },
  {
   "name": "原田憲治",
@@ -7017,7 +7484,8 @@
   "candidateName2009": "原田憲治",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": "2006年大阪9区補欠選挙当選"
+  "note": "2006年大阪9区補欠選挙当選",
+  "female": false
  },
  {
   "name": "階猛",
@@ -7032,7 +7500,8 @@
   "candidateName2009": "階猛",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2007年岩手1区補欠選挙当選"
+  "note": "2007年岩手1区補欠選挙当選",
+  "female": false
  },
  {
   "name": "坂本哲志",
@@ -7047,7 +7516,8 @@
   "candidateName2009": "坂本哲志",
   "candidateParty2009": "自由民主党",
   "matchNote": null,
-  "note": "2007年熊本3区補欠選挙に無所属で当選、後に自民党入党"
+  "note": "2007年熊本3区補欠選挙に無所属で当選、後に自民党入党",
+  "female": false
  },
  {
   "name": "高井美穂",
@@ -7062,7 +7532,8 @@
   "candidateName2009": "高井美穂",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2005年比例四国ブロック繰上当選"
+  "note": "2005年比例四国ブロック繰上当選",
+  "female": true
  },
  {
   "name": "池田元久",
@@ -7077,7 +7548,8 @@
   "candidateName2009": "池田元久",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2006年比例南関東ブロック繰上当選"
+  "note": "2006年比例南関東ブロック繰上当選",
+  "female": false
  },
  {
   "name": "楠田大蔵",
@@ -7092,7 +7564,8 @@
   "candidateName2009": "楠田大蔵",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2006年比例九州ブロック繰上当選"
+  "note": "2006年比例九州ブロック繰上当選",
+  "female": false
  },
  {
   "name": "石川知裕",
@@ -7107,7 +7580,8 @@
   "candidateName2009": "石川知裕",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2007年比例北海道ブロック繰上当選"
+  "note": "2007年比例北海道ブロック繰上当選",
+  "female": false
  },
  {
   "name": "藤井裕久",
@@ -7122,7 +7596,8 @@
   "candidateName2009": "藤井裕久",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "2007年比例南関東ブロック繰上当選"
+  "note": "2007年比例南関東ブロック繰上当選",
+  "female": false
  },
  {
   "name": "和田隆志",
@@ -7137,7 +7612,8 @@
   "candidateName2009": "和田隆志",
   "candidateParty2009": "民主党",
   "matchNote": null,
-  "note": "2008年比例中国ブロック繰上当選（平岡秀夫の山口2区補選立候補による）"
+  "note": "2008年比例中国ブロック繰上当選（平岡秀夫の山口2区補選立候補による）",
+  "female": false
  },
  {
   "name": "大高松男",
@@ -7152,7 +7628,8 @@
   "candidateName2009": "大高松男",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "2009年比例北関東ブロック繰上当選"
+  "note": "2009年比例北関東ブロック繰上当選",
+  "female": false
  },
  {
   "name": "泉原保二",
@@ -7167,6 +7644,7 @@
   "candidateName2009": "泉原保二",
   "candidateParty2009": null,
   "matchNote": null,
-  "note": "2009年比例近畿ブロック繰上当選"
+  "note": "2009年比例近畿ブロック繰上当選",
+  "female": false
  }
 ]
