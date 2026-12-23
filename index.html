@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2009衆議院議員選挙シミュレーター</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>2009衆議院議員選挙シミュレーター</h1>
+  <p class="subtitle">第45回衆議院議員総選挙（2009年8月30日）シミュレーター</p>
+  <nav id="tabs">
+    <button data-screen="cabinet-pre" class="active">内閣編成</button>
+    <button data-screen="candidates">候補者調整</button>
+    <button data-screen="prlists">比例名簿</button>
+    <button data-screen="support">支持率</button>
+    <button data-screen="members">議員データ</button>
+    <button data-screen="counting">開票速報</button>
+    <button data-screen="results">開票結果</button>
+    <button data-screen="pm">首班指名</button>
+    <button data-screen="formation">組閣</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 内閣編成（解散前・最初に行う） -->
+  <section id="screen-cabinet-pre" class="screen active">
+    <h2>内閣編成（解散前）</h2>
+    <p>まず解散前の内閣を編成します。デフォルトは史実の麻生内閣（2009年7月21日解散時点）
+       兼務ポストを分割した29ポストを18人が兼任する形で表示されます。連立デフォルトは自民＋公明です。
+       同一人物を複数ポストに任命して兼任させることもできます。
+       閣僚は解散前の衆議院議員478人・参議院議員241人（欠員あり）から
+       自由に選べます。連立の組み合わせも布陣で表現できます。</p>
+    <p>閣僚の経験・能力は選挙結果に影響します。能力値はIQに類似した
+       平均100・標準偏差15の尺度で、当選回数・地方経験・閣僚級経験・推薦支持等から
+       算出した経験スコアを解散前衆参議員719人の分布で標準化したものです。
+       布陣の平均能力が史実内閣を上回れば
+       その政党の得票にプラス、下回ればマイナスの補正が掛かります。
+       閣僚本人の選挙区にも補正が掛かります。史実どおりの布陣では補正は
+       ちょうど1.0で、結果は史実どおり（民主308・自民119・公明21・共産9…）になります。</p>
+    <div id="cabinet-effect"></div>
+    <div id="pre-cabinet"></div>
+    <h3>設定の保存・共有</h3>
+    <p>内閣布陣・支持率・候補者調整・比例名簿編集・首班指名・組閣の設定は
+       ブラウザに自動保存されます。JSONファイルとして書き出して共有したり、
+       読み込んで再現したりもできます。</p>
+    <div class="toolbar">
+      <button id="export-settings">設定を書き出す（JSON）</button>
+      <label class="file-label">設定を読み込む <input id="import-settings" type="file" accept="application/json"></label>
+      <button id="reset-all">すべての設定をリセット</button>
+      <span id="settings-note"></span>
+    </div>
+  </section>
+
+  <!-- 候補者調整 -->
+  <section id="screen-candidates" class="screen">
+    <h2>候補者調整</h2>
+    <p>候補者の撤退／復帰と、他選挙区候補者との入れ替えができます。
+       得票は「選挙区の政党基礎票 × 候補者補正（現職・当選回数・地方経験・推薦・閣僚経験）× 支持率変化率」で計算します。
+       候補者名をクリックするとプロフィールが表示されます。</p>
+    <div class="toolbar">
+      <input id="district-search" type="search" placeholder="選挙区・候補者名で検索">
+      <select id="pref-filter"><option value="">全都道府県</option></select>
+      <select id="cand-party-filter"><option value="">全政党</option></select>
+      <button id="reset-candidates">候補者調整をリセット</button>
+      <span id="adjust-note"></span>
+    </div>
+    <div id="swap-banner" class="hidden"></div>
+    <details id="new-candidate-box">
+      <summary>新規擁立（候補不在区を含む全選挙区・全政党）</summary>
+      <div class="toolbar">
+        <input id="new-cand-name" type="text" placeholder="候補者名">
+        <select id="new-cand-party"></select>
+        <select id="new-cand-district"></select>
+        <select id="new-cand-status"><option>新</option><option>前</option><option>元</option></select>
+        <label><input id="new-cand-dual" type="checkbox"> 比例重複</label>
+        <label><input id="new-cand-pronly" type="checkbox"> 比例単独</label>
+        <label>名簿順位 <input id="new-cand-rank" type="number" min="1" value="1" style="width:4em"></label>
+        <button id="add-candidate">擁立する</button>
+      </div>
+      <p class="meta">得票は「選挙区の政党基礎票（候補不在の政党は比例ブロック得票率で推計）× 候補者補正 × 支持率変化率」で計算します。</p>
+    </details>
+    <div id="district-list"></div>
+  </section>
+
+  <!-- 比例名簿編集 -->
+  <section id="screen-prlists" class="screen">
+    <h2>比例名簿編集</h2>
+    <p>全ブロック・全政党の比例名簿を編集できます。
+       スイッチで名簿の有効／無効を切り替え、↑↓ボタンや順位入力で名簿順位を変更できます。
+       実際と同じように、複数の候補者に同じ順位を設定できます（同順位）。
+       同順位の重複候補は惜敗率の高い順に当選が決まります。
+       順位入力では他の候補者の順位は動きません。
+       名簿を無効化しても小選挙区への出馬はそのままです
+       （小選挙区の出馬／不出馬は「候補者調整」で切り替えます）。</p>
+    <div class="toolbar">
+      <select id="pr-block-filter"></select>
+      <select id="pr-party-filter"></select>
+      <input id="pr-search" type="search" placeholder="候補者名で検索">
+      <button id="reset-pr">比例名簿編集をリセット</button>
+      <span id="pr-note"></span>
+    </div>
+    <div id="pr-list"></div>
+  </section>
+
+  <!-- 支持率スライダー -->
+  <section id="screen-support" class="screen">
+    <h2>政党支持率</h2>
+    <p>初期値は当時の政党支持率（NHK、2009年8月中旬報道。支持なし29.4%）です。
+       基準点は史実の比例得票率に校正済みで、スライダーは基準支持率からの変化率として得票率に掛かります。
+       NHK調査に数値がない政党は、史実比例得票率を基準値として表示しています。</p>
+    <div id="sliders"></div>
+    <button id="reset-support">支持率を初期値に戻す</button>
+  </section>
+
+  <!-- 議員データ参照 -->
+  <section id="screen-members" class="screen">
+    <h2>議員データ（参照）</h2>
+    <p>解散直前の衆議院議員478人（欠員2）と、2009年7月時点の参議院議員241人（欠員1）です。
+       内閣編成・組閣の閣僚候補プールとしても使われます。
+       能力値は平均100・標準偏差15の尺度です。</p>
+    <div class="toolbar">
+      <select id="member-house">
+        <option value="house">衆議院（解散前・478人）</option>
+        <option value="senate">参議院（241人）</option>
+      </select>
+      <input id="member-search" type="search" placeholder="氏名・選挙区で検索">
+      <select id="member-group-filter"><option value="">全会派</option></select>
+      <select id="member-party-filter"><option value="">全政党</option></select>
+      <select id="member-sort">
+        <option value="ability-desc">能力値の高い順</option>
+        <option value="ability-asc">能力値の低い順</option>
+        <option value="name">氏名順</option>
+      </select>
+      <span id="member-note"></span>
+    </div>
+    <div id="member-list"></div>
+  </section>
+
+  <!-- 開票速報 -->
+  <section id="screen-counting" class="screen">
+    <h2>開票速報</h2>
+    <p>20:00の投票締め切りから開票が進み、選挙区ごとに当選確実が出ます。
+       大差の選挙区は早く、接戦区は深夜までもつれます。最終結果は開票結果画面と一致します。</p>
+    <div class="counting-controls">
+      <button id="counting-start">開票開始</button>
+      <button id="counting-pause" disabled>一時停止</button>
+      <label>速度
+        <select id="counting-speed">
+          <option value="2">ゆっくり</option>
+          <option value="10" selected>標準</option>
+          <option value="30">速い</option>
+          <option value="90">超速</option>
+        </select>
+      </label>
+      <button id="counting-skip">30分進める</button>
+      <button id="counting-finish">最後まで一気に</button>
+      <button id="counting-reset">最初から</button>
+      <span id="counting-clock">20:00</span>
+      <span id="counting-progress"></span>
+    </div>
+    <div id="ticker"><span id="ticker-label">速報</span><span id="ticker-text">開票開始を押してください</span></div>
+    <div class="counting-layout">
+      <div class="counting-main">
+        <h3>選挙区マップ（都道府県別・北海道から沖縄まで）</h3>
+        <div id="counting-map"></div>
+        <div id="counting-legend"></div>
+        <h3>比例代表（11ブロック）</h3>
+        <p class="meta">ブロックごとに定数分のセルを並べ、配分が確定したブロックから
+           当選者の政党カラーで色分けされます。セルをクリックすると当選者プロフィールが表示されます。</p>
+        <div id="counting-pr"></div>
+      </div>
+      <div class="counting-side">
+        <h3>議席ボード</h3>
+        <div id="counting-board"></div>
+        <h3>直近の当選確実</h3>
+        <ul id="counting-recent"></ul>
+        <h3>速報ログ</h3>
+        <ul id="ticker-log"></ul>
+        <button id="counting-to-results" class="hidden">最終結果を見る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 開票結果 -->
+  <section id="screen-results" class="screen">
+    <h2>開票結果</h2>
+    <button id="run-election">開票シミュレーション実行</button>
+    <div id="seat-board"></div>
+    <h3>比例ブロック別結果</h3>
+    <div id="block-results"></div>
+    <h3>選挙区別結果</h3>
+    <div class="toolbar">
+      <input id="result-search" type="search" placeholder="選挙区・当選者名で検索">
+    </div>
+    <div id="district-results"></div>
+  </section>
+
+  <!-- 首班指名（開票後） -->
+  <section id="screen-pm" class="screen">
+    <h2>首班指名選挙（開票後）</h2>
+    <p>開票結果に基づき、政党ごとにどの候補者へ投票するかを選択して首班指名選挙を
+       行います（デフォルトは各党が自党候補へ投票）。過半数は衆議院241票・参議院121票（定数242・欠員1）で、
+       届かなければ上位2名の決選投票（相対多数）になります。両院で結果が異なれば
+       憲法の規定により衆議院の議決が優先します。
+       結果が決まったら「組閣」画面へ進んでください。</p>
+    <div id="pm-vote"></div>
+  </section>
+
+  <!-- 組閣（首班指名後） -->
+  <section id="screen-formation" class="screen">
+    <h2>組閣（首班指名後）</h2>
+    <p>首班指名で勝者を指名した政党（複数可）の当選衆議院議員と、その政党の
+       参議院議員から閣僚を選びます。初期ポストは内閣総理大臣・副総理・各省大臣・
+       内閣官房長官・復興大臣の基本15ポストのみで、国家公安委員会委員長・
+       内閣府特命担当大臣・その他の担当大臣は必要に応じて追加できます。
+       ポストは建制順に並び、同一人物の兼任も可能です。</p>
+    <div id="cabinet-posts"></div>
+  </section>
+</main>
+
+<div id="picker-modal" class="hidden">
+  <div id="picker-card">
+    <button id="picker-close">×</button>
+    <h3 id="picker-title">議員を選択</h3>
+    <div class="toolbar" id="picker-filters">
+      <select id="picker-house">
+        <option value="">衆参両方</option>
+        <option value="衆">衆議院</option>
+        <option value="参">参議院</option>
+      </select>
+      <input id="picker-search" type="search" placeholder="名前で検索">
+      <select id="picker-party"><option value="">全政党</option></select>
+      <select id="picker-caucus"><option value="">全会派</option></select>
+      <input id="picker-constituency" type="search" placeholder="選挙区で検索">
+      <label>能力値 <input id="picker-ability-min" type="number" placeholder="下限" style="width:5em">
+        〜 <input id="picker-ability-max" type="number" placeholder="上限" style="width:5em"></label>
+      <select id="picker-sort">
+        <option value="ability-desc">能力値の高い順</option>
+        <option value="ability-asc">能力値の低い順</option>
+        <option value="name">氏名順</option>
+        <option value="party">政党順</option>
+      </select>
+      <span id="picker-note"></span>
+    </div>
+    <div id="picker-list"></div>
+    <div class="toolbar">
+      <button id="picker-clear">選択を外す（空欄にする）</button>
+      <button id="picker-cancel">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<div id="profile-modal" class="hidden">
+  <div id="profile-card">
+    <button id="profile-close">×</button>
+    <div id="profile-body"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/counting.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

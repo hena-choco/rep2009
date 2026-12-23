@@ -1,0 +1,1754 @@
+/* 2009衆議院議員選挙シミュレーター UI */
+(function () {
+  "use strict";
+  var data = window.SIM_DATA;
+  var engine = window.SimEngine;
+  var GROUPS = engine.DISPLAY_GROUPS;
+  var groupById = {};
+  GROUPS.forEach(function (g) { groupById[g.id] = g; });
+
+  var PARTY_CODES = [
+    ["dpj", "民主党"], ["ldp", "自民党"], ["komei", "公明党"], ["jcp", "共産党"],
+    ["sdp", "社民党"], ["your", "みんなの党"], ["pnp", "国民新党"], ["nippon", "新党日本"],
+    ["daichi", "新党大地"], ["hrp", "幸福実現党"], ["other", "諸派"], ["ind", "無所属"]
+  ];
+  var MEMBER_PARTY_GROUP = {
+    "自由民主党": "ldp", "民主党": "dpj", "公明党": "komei",
+    "日本共産党": "jcp", "社会民主党": "sdp", "沖縄社会大衆党": "sdp",
+    "国民新党": "pnp", "新党日本": "nippon", "新党大地": "daichi",
+    "改革クラブ": "shoha", "無所属": "ind"
+  };
+
+  function cloneLineup(lineup) {
+    return (lineup || []).map(function (e) {
+      var c = {}; Object.keys(e).forEach(function (k) { c[k] = e[k]; }); return c;
+    });
+  }
+  var state = {
+    support: {},        // groupId -> スライダー値（支持率%）
+    supportRef: {},     // groupId -> 基準支持率
+    withdrawn: {},
+    placement: {},      // candidateId -> districtId
+    partyOverrides: {}, // candidateId -> partyCode
+    extraCandidates: [],// 新規擁立
+    prDisabled: {},     // candidateId -> true（比例名簿無効）
+    prRanks: {},        // "blockId|partyCode" -> {candidateId: 順位}（同順位可）
+    prOrder: {},        // "blockId|partyCode" -> [candidateId]（名簿内の並び順）
+    swapSource: null,   // 入れ替え元 candidateId
+    moveSource: null,   // 移動元 candidateId
+    result: null,
+    cabinetLineup: engine.sortCabinetPosts(cloneLineup(engine.HISTORICAL_CABINET)), // 解散前の内閣布陣（建制順）
+    pmVotes: {},        // 首班指名: groupId -> 投票先候補者名
+    pmRunoffVotes: {},  // 首班指名決選投票: groupId -> 投票先候補者名
+    formationCabinet: null // 開票後の組閣 [{post, member}]
+  };
+
+  // 支持率の初期値: NHK支持率。ない政党は史実比例得票率を基準値とする
+  GROUPS.forEach(function (g) {
+    var ref = data.support.reference[g.id];
+    if (typeof ref !== "number") {
+      ref = g.id === "shoha"
+        ? (data.support.calibratedPrShare.kaikakuClub + data.support.calibratedPrShare.honshitsu)
+        : g.id === "ind" ? 0.5
+        : data.support.calibratedPrShare[g.id] || 0.1;
+    }
+    state.supportRef[g.id] = ref;
+    state.support[g.id] = ref;
+  });
+
+  function supportFactors() {
+    var f = {};
+    GROUPS.forEach(function (g) {
+      var ref = state.supportRef[g.id];
+      f[g.id] = ref > 0 ? state.support[g.id] / ref : 1;
+    });
+    return f;
+  }
+
+  // ---- 設定の保存・書き出し・読み込み ----
+  var SETTINGS_KEY = "rep2009-settings-v2";
+  function collectSettings() {
+    return {
+      // version 3: 大臣ポストは1ポスト1行で、同一人物の複数行は兼任。
+      // version 2以前の結合ポスト表記は読み込み時に分割して移行する。
+      version: 3, support: state.support,
+      withdrawn: state.withdrawn, placement: state.placement,
+      partyOverrides: state.partyOverrides, extraCandidates: state.extraCandidates,
+      prDisabled: state.prDisabled, prRanks: state.prRanks, prOrder: state.prOrder,
+      cabinetLineup: state.cabinetLineup,
+      pmVotes: state.pmVotes, pmRunoffVotes: state.pmRunoffVotes,
+      formationCabinet: state.formationCabinet
+    };
+  }
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(collectSettings())); } catch (e) {}
+  }
+  function applySettings(c) {
+    if (!c || typeof c !== "object") throw new Error("設定形式が不正です");
+    if (c.support) GROUPS.forEach(function (g) {
+      if (typeof c.support[g.id] === "number") state.support[g.id] = c.support[g.id];
+    });
+    state.withdrawn = c.withdrawn || {};
+    state.placement = c.placement || {};
+    state.partyOverrides = c.partyOverrides || {};
+    state.extraCandidates = Array.isArray(c.extraCandidates) ? c.extraCandidates : [];
+    state.prDisabled = c.prDisabled || {};
+    // 旧形式設定には prRanks がない。その場合 prOrder の位置を順位として
+    // 扱うエンジンの移行ロジックで従来の挙動を再現する。
+    state.prRanks = c.prRanks || {};
+    state.prOrder = c.prOrder || {};
+    // 旧形式設定（version 2以前）は結合ポスト表記のため、読み込み時に
+    // 1ポスト1行の兼任形式へ分割する。version 3以降はそのまま保持する
+    // （兼任状態もそのまま往復する）。
+    var expandPosts = !(typeof c.version === "number" && c.version >= 3);
+    function maybeExpand(lineup) {
+      return expandPosts ? engine.expandCabinetPosts(lineup) : cloneLineup(lineup);
+    }
+    // 旧形式（preCabinet: [{post, member:"氏名（衆・政党）"}]）からの移行
+    if (Array.isArray(c.cabinetLineup) && c.cabinetLineup.length) {
+      state.cabinetLineup = maybeExpand(c.cabinetLineup);
+    } else if (Array.isArray(c.preCabinet) && c.preCabinet.length) {
+      state.cabinetLineup = engine.expandCabinetPosts(c.preCabinet).map(function (row) {
+        var name = String(row.member || "").replace(/（.*$/, "");
+        return memberEntry(row.post, name) || { post: row.post, name: name, group: "ind" };
+      }).filter(function (e) { return e.name; });
+      if (!state.cabinetLineup.length) state.cabinetLineup = cloneLineup(engine.HISTORICAL_CABINET);
+    } else {
+      state.cabinetLineup = cloneLineup(engine.HISTORICAL_CABINET);
+    }
+    state.cabinetLineup = engine.sortCabinetPosts(state.cabinetLineup);
+    state.pmVotes = c.pmVotes || {};
+    state.pmRunoffVotes = c.pmRunoffVotes || {};
+    var formation = c.formationCabinet || c.cabinet || null;
+    state.formationCabinet = Array.isArray(formation)
+      ? engine.sortCabinetPosts(maybeExpand(formation)) : formation;
+    state.swapSource = null; state.moveSource = null; state.result = null;
+    rebuildCandHome();
+    renderSliders(); renderCandidates(); renderPrLists(); renderPreCabinet();
+    saveSettings();
+  }
+  function bindSettings() {
+    document.getElementById("export-settings").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(collectSettings(), null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "rep2009-settings.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      document.getElementById("settings-note").textContent = "設定を書き出しました";
+    });
+    document.getElementById("import-settings").addEventListener("change", function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      file.text().then(function (text) {
+        applySettings(JSON.parse(text));
+        document.getElementById("settings-note").textContent = "設定を読み込みました";
+      }).catch(function (err) {
+        document.getElementById("settings-note").textContent = "読み込み失敗: " + err.message;
+      });
+      e.target.value = "";
+    });
+    document.getElementById("reset-all").addEventListener("click", function () {
+      try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+      GROUPS.forEach(function (g) { state.support[g.id] = state.supportRef[g.id]; });
+      applySettings({});
+      document.getElementById("settings-note").textContent = "すべての設定をリセットしました";
+    });
+    // 自動保存: 主要操作の後に呼ぶ代わりに、変更を定期チェックする
+    var last = "";
+    setInterval(function () {
+      var cur = JSON.stringify(collectSettings());
+      if (cur !== last) { last = cur; saveSettings(); }
+    }, 1500);
+    // 前回設定の復元
+    try {
+      var saved = localStorage.getItem(SETTINGS_KEY) ||
+        localStorage.getItem("rep2009-settings-v1"); // 旧形式からの移行
+      if (saved) applySettings(JSON.parse(saved));
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function partyTag(party) {
+    var g = groupById[engine.PARTY_TO_GROUP[party] || "shoha"];
+    return '<span class="party-tag" style="background:' + g.color + ";color:" +
+      (g.text || "#fff") + '">' + esc(g.name) + "</span>";
+  }
+
+  // ---- タブ ----
+  document.querySelectorAll("#tabs button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+      document.getElementById("screen-" + btn.dataset.screen).classList.add("active");
+      if (btn.dataset.screen === "counting") initCounting();
+      if (btn.dataset.screen === "results") renderResults();
+      if (btn.dataset.screen === "cabinet-pre") renderPreCabinet();
+      if (btn.dataset.screen === "pm") renderPm();
+      if (btn.dataset.screen === "formation") renderFormationScreen();
+      if (btn.dataset.screen === "prlists") renderPrLists();
+      if (btn.dataset.screen === "members") renderMembers();
+    });
+  });
+
+  // ---- 支持率スライダー ----
+  function renderSliders() {
+    var wrap = document.getElementById("sliders");
+    wrap.innerHTML = "";
+    GROUPS.forEach(function (g) {
+      var row = document.createElement("div");
+      row.className = "slider-row";
+      var ref = state.supportRef[g.id];
+      var max = Math.max(40, ref * 3);
+      row.innerHTML =
+        '<span class="name">' + partyTag(g.id) + "</span>" +
+        '<input type="range" min="0" max="' + max.toFixed(1) + '" step="0.1" value="' + state.support[g.id] + '">' +
+        '<span class="val"></span>';
+      var input = row.querySelector("input");
+      var val = row.querySelector(".val");
+      function show() {
+        var v = parseFloat(input.value);
+        state.support[g.id] = v;
+        var factor = ref > 0 ? v / ref : 1;
+        val.textContent = v.toFixed(1) + "%（基準 " + ref.toFixed(1) + "% / 変化率 ×" + factor.toFixed(2) + "）";
+      }
+      input.addEventListener("input", show);
+      show();
+      wrap.appendChild(row);
+    });
+  }
+  renderSliders();
+  document.getElementById("reset-support").addEventListener("click", function () {
+    GROUPS.forEach(function (g) { state.support[g.id] = state.supportRef[g.id]; });
+    renderSliders();
+  });
+
+  // ---- 候補者調整 ----
+  var candHome = {};   // id -> {candidate, district}
+  var districtById = {};
+  data.constituencies.forEach(function (d) { districtById[d.districtId] = d; });
+  function rebuildCandHome() {
+    candHome = {};
+    data.constituencies.forEach(function (d) {
+      d.candidates.forEach(function (c) { candHome[c.id] = { candidate: c, district: d }; });
+    });
+    state.extraCandidates.forEach(function (c) {
+      var d = districtById[c.districtId];
+      if (!d) return;
+      candHome[c.id] = {
+        candidate: { id: c.id, name: c.name, party: c.party, status: c.status || "新",
+                     baseSupport: 0, dual: !!c.dual, isExtra: true, prOnly: !!c.prOnly },
+        district: d
+      };
+    });
+  }
+  rebuildCandHome();
+  function effParty(c) { return state.partyOverrides[c.id] || c.party; }
+  var prefs = [];
+  data.constituencies.forEach(function (d) {
+    if (prefs.indexOf(d.prefecture) < 0) prefs.push(d.prefecture);
+  });
+  var prefFilter = document.getElementById("pref-filter");
+  prefs.forEach(function (p) {
+    var o = document.createElement("option");
+    o.value = p; o.textContent = p;
+    prefFilter.appendChild(o);
+  });
+
+  var candPartyFilter = document.getElementById("cand-party-filter");
+  GROUPS.forEach(function (g) {
+    var o = document.createElement("option");
+    o.value = g.id; o.textContent = g.name;
+    candPartyFilter.appendChild(o);
+  });
+  candPartyFilter.addEventListener("change", renderCandidates);
+  (function initNewCandidateForm() {
+    var partySel = document.getElementById("new-cand-party");
+    PARTY_CODES.forEach(function (pc) {
+      var o = document.createElement("option");
+      o.value = pc[0]; o.textContent = pc[1];
+      partySel.appendChild(o);
+    });
+    var distSel = document.getElementById("new-cand-district");
+    data.constituencies.forEach(function (d) {
+      var o = document.createElement("option");
+      o.value = d.districtId; o.textContent = d.districtName;
+      distSel.appendChild(o);
+    });
+    document.getElementById("add-candidate").addEventListener("click", function () {
+      var name = document.getElementById("new-cand-name").value.trim();
+      if (!name) { alert("候補者名を入力してください"); return; }
+      var districtId = distSel.value;
+      var id = "extra-" + Date.now().toString(36) + "-" +
+        Math.floor(Math.random() * 1e6).toString(36);
+      state.extraCandidates.push({
+        id: id, name: name, party: partySel.value,
+        status: document.getElementById("new-cand-status").value,
+        districtId: districtId,
+        dual: document.getElementById("new-cand-dual").checked,
+        prOnly: document.getElementById("new-cand-pronly").checked,
+        prBlock: districtById[districtId].proportionalBlock,
+        prRank: parseInt(document.getElementById("new-cand-rank").value, 10) || 1
+      });
+      document.getElementById("new-cand-name").value = "";
+      rebuildCandHome();
+      renderCandidates(); renderPrLists(); saveSettings();
+    });
+  })();
+
+  function currentDistrictOf(id) {
+    return state.placement[id] || candHome[id].district.districtId;
+  }
+
+  function renderCandidates() {
+    var q = document.getElementById("district-search").value.trim();
+    var pref = prefFilter.value;
+    var partyFilter = candPartyFilter.value;
+    var wrap = document.getElementById("district-list");
+    wrap.innerHTML = "";
+    // 配置後の選挙区 -> 候補者
+    var byDistrict = {};
+    Object.keys(candHome).forEach(function (id) {
+      var did = currentDistrictOf(id);
+      (byDistrict[did] = byDistrict[did] || []).push(candHome[id].candidate);
+    });
+    var shown = 0;
+    data.constituencies.forEach(function (d) {
+      if (pref && d.prefecture !== pref) return;
+      var cands = (byDistrict[d.districtId] || []).slice().sort(function (a, b) {
+        return b.baseSupport - a.baseSupport;
+      });
+      if (partyFilter) cands = cands.filter(function (c) {
+        return (engine.PARTY_TO_GROUP[effParty(c)] || "shoha") === partyFilter;
+      });
+      if ((q || partyFilter) && !cands.length) return;
+      if (q && d.districtName.indexOf(q) < 0 &&
+          !cands.some(function (c) { return c.name.indexOf(q) >= 0; })) return;
+      shown++;
+      var div = document.createElement("div");
+      div.className = "district";
+      var html = "<h4>" + esc(d.districtName) +
+        (state.moveSource && currentDistrictOf(state.moveSource) !== d.districtId
+          ? ' <button data-move-here="' + d.districtId + '">移動中の候補者をここへ移す</button>' : "") +
+        "</h4>";
+      cands.forEach(function (c) {
+        var p = data.profiles[c.id] || {};
+        var withdrawn = !!state.withdrawn[c.id];
+        var moved = currentDistrictOf(c.id) !== candHome[c.id].district.districtId;
+        var partyOptions = PARTY_CODES.map(function (pc) {
+          return '<option value="' + pc[0] + '"' +
+            (effParty(c) === pc[0] ? " selected" : "") + ">" + pc[1] + "</option>";
+        }).join("");
+        html += '<div class="cand-row' + (withdrawn ? " withdrawn" : "") + '">' +
+          '<label class="switch" title="出馬／不出馬の切り替え">' +
+          '<input type="checkbox" data-run-toggle="' + c.id + '"' + (withdrawn ? "" : " checked") + ">" +
+          '<span class="switch-label">' + (withdrawn ? "不出馬" : "出馬") + "</span></label>" +
+          partyTag(effParty(c)) +
+          '<button class="cand-name" data-profile="' + c.id + '">' + esc(c.name) + "</button>" +
+          '<span class="meta">' + esc(c.status || "") +
+          (typeof p.houseWins === "number" ? "・当選" + p.houseWins + "回" : "") +
+          (c.dual ? "・比例重複" : "") + (c.prOnly ? "・比例単独" : "") +
+          (c.isExtra ? "・新規擁立" : "・史実得票率" + c.baseSupport.toFixed(1) + "%") +
+          (moved ? "・" + esc(candHome[c.id].district.districtName) + "から移動" : "") +
+          "</span>" +
+          '<span class="ops">' +
+          '<select data-party-change="' + c.id + '" title="所属政党の変更">' + partyOptions + "</select>" +
+          '<button data-withdraw="' + c.id + '">' + (withdrawn ? "復帰" : "撤退") + "</button>" +
+          '<button data-move="' + c.id + '">' +
+          (state.moveSource === c.id ? "移動取消" : "移動") + "</button>" +
+          '<button data-swap="' + c.id + '">' +
+          (state.swapSource === c.id ? "入れ替え取消" : state.swapSource ? "ここへ入れ替え" : "入れ替え") +
+          "</button>" +
+          (c.isExtra ? '<button data-delete-extra="' + c.id + '">擁立取消</button>' : "") +
+          "</span></div>";
+      });
+      div.innerHTML = html;
+      wrap.appendChild(div);
+    });
+    var nWithdrawn = Object.keys(state.withdrawn).filter(function (k) { return state.withdrawn[k]; }).length;
+    var nMoved = Object.keys(state.placement).length;
+    document.getElementById("adjust-note").textContent =
+      "表示 " + shown + "選挙区 / 不出馬 " + nWithdrawn + "人 / 移動済み " + nMoved +
+      "人 / 新規擁立 " + state.extraCandidates.length + "人（全政党分を編集可能）";
+    var banner = document.getElementById("swap-banner");
+    if (state.moveSource && candHome[state.moveSource]) {
+      var mv = candHome[state.moveSource].candidate;
+      banner.classList.remove("hidden");
+      banner.textContent = "移動中: " + mv.name + "（" +
+        districtById[currentDistrictOf(mv.id)].districtName +
+        "）。移動先の選挙区見出しの「移動中の候補者をここへ移す」を押してください。";
+    } else if (state.swapSource) {
+      var src = candHome[state.swapSource].candidate;
+      banner.classList.remove("hidden");
+      banner.textContent = "入れ替え元: " + src.name + "（" +
+        districtById[currentDistrictOf(src.id)].districtName +
+        "）。入れ替え先の候補者の「ここへ入れ替え」を押してください。";
+    } else {
+      banner.classList.add("hidden");
+    }
+    bindCandidateButtons(wrap);
+  }
+
+  function bindCandidateButtons(wrap) {
+    wrap.querySelectorAll("[data-run-toggle]").forEach(function (b) {
+      b.addEventListener("change", function () {
+        if (b.checked) delete state.withdrawn[b.dataset.runToggle];
+        else state.withdrawn[b.dataset.runToggle] = true;
+        renderCandidates(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-party-change]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        var id = sel.dataset.partyChange;
+        var orig = candHome[id] ? candHome[id].candidate.party : null;
+        if (sel.value === orig) delete state.partyOverrides[id];
+        else state.partyOverrides[id] = sel.value;
+        renderCandidates(); renderPrLists(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-move]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.moveSource = state.moveSource === b.dataset.move ? null : b.dataset.move;
+        state.swapSource = null;
+        renderCandidates();
+      });
+    });
+    wrap.querySelectorAll("[data-move-here]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!state.moveSource) return;
+        var id = state.moveSource;
+        state.placement[id] = b.dataset.moveHere;
+        if (state.placement[id] === candHome[id].district.districtId) delete state.placement[id];
+        state.moveSource = null;
+        renderCandidates(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-delete-extra]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.deleteExtra;
+        state.extraCandidates = state.extraCandidates.filter(function (c) { return c.id !== id; });
+        delete state.withdrawn[id]; delete state.placement[id];
+        delete state.partyOverrides[id]; delete state.prDisabled[id];
+        rebuildCandHome();
+        renderCandidates(); renderPrLists(); saveSettings();
+      });
+    });
+    wrap.querySelectorAll("[data-profile]").forEach(function (b) {
+      b.addEventListener("click", function () { showProfile(b.dataset.profile); });
+    });
+    wrap.querySelectorAll("[data-withdraw]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.withdraw;
+        if (state.withdrawn[id]) delete state.withdrawn[id];
+        else state.withdrawn[id] = true;
+        renderCandidates();
+      });
+    });
+    wrap.querySelectorAll("[data-swap]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.swap;
+        if (!state.swapSource) {
+          state.swapSource = id;
+        } else if (state.swapSource === id) {
+          state.swapSource = null;
+        } else {
+          var a = state.swapSource, bId = id;
+          var da = currentDistrictOf(a), db = currentDistrictOf(bId);
+          state.placement[a] = db;
+          state.placement[bId] = da;
+          if (state.placement[a] === candHome[a].district.districtId) delete state.placement[a];
+          if (state.placement[bId] === candHome[bId].district.districtId) delete state.placement[bId];
+          state.swapSource = null;
+        }
+        renderCandidates();
+      });
+    });
+  }
+  document.getElementById("district-search").addEventListener("input", renderCandidates);
+  prefFilter.addEventListener("change", renderCandidates);
+  document.getElementById("reset-candidates").addEventListener("click", function () {
+    state.withdrawn = {}; state.placement = {}; state.partyOverrides = {};
+    state.extraCandidates = []; state.swapSource = null; state.moveSource = null;
+    rebuildCandHome();
+    renderCandidates(); renderPrLists(); saveSettings();
+  });
+  renderCandidates();
+
+  // ---- プロフィール ----
+  var POLICY_Q = ["憲法改正", "集団的自衛権", "財政出動", "消費税引き上げ", "原発再開"];
+  function showProfile(id) {
+    var p = data.profiles[id];
+    if (!p && candHome[id]) {
+      var c = candHome[id].candidate;
+      p = { name: c.name, partyName: (PARTY_CODES.filter(function (pc) {
+              return pc[0] === effParty(c); })[0] || [])[1] || effParty(c),
+            districtName: districtById[currentDistrictOf(id)].districtName,
+            dual: c.dual, status: c.status, career: "新規擁立候補" };
+    }
+    if (!p) return;
+    var html = "<h3>" + esc(p.name) + (p.reading ? "（" + esc(p.reading) + "）" : "") + "</h3><dl>";
+    html += "<dt>政党</dt><dd>" + esc(p.partyName || "") + "</dd>";
+    if (p.districtName) html += "<dt>選挙区</dt><dd>" + esc(p.districtName) + (p.dual ? "（比例重複）" : "") + "</dd>";
+    html += "<dt>能力値（平均100・標準偏差15）</dt><dd>" +
+      engine.candidateAbility(p).toFixed(0) + "</dd>";
+    html += "<dt>新・前・元 / 当選回数</dt><dd>" + esc(p.status || "—") + " / " +
+      (typeof p.houseWins === "number" ? p.houseWins + "回（2009年当選分を含む表示）" : "—") + "</dd>";
+    if (p.age) html += "<dt>年齢</dt><dd>" + p.age + "歳</dd>";
+    if (p.career) html += "<dt>略歴</dt><dd>" + esc(p.career) + "</dd>";
+    if (p.education) html += "<dt>学歴</dt><dd>" + esc(p.education) + "</dd>";
+    if (p.localExperience && p.localExperience.length)
+      html += "<dt>地方経験</dt><dd>" + esc(p.localExperience.join("・")) + "</dd>";
+    if (p.recommendation) html += "<dt>推薦・支持</dt><dd>" + esc(p.recommendation) + "</dd>";
+    if (p.policy) {
+      html += "<dt>政策スタンス（朝日・東大谷口研究室調査）</dt><dd>" +
+        p.policy.map(function (a, i) { return POLICY_Q[i] + ": " + esc(a); }).join("<br>") + "</dd>";
+    }
+    html += "</dl>";
+    document.getElementById("profile-body").innerHTML = html;
+    document.getElementById("profile-modal").classList.remove("hidden");
+  }
+  var SENATE_POLICY_Q = ["普天間移設", "小さな政府", "子ども手当廃止",
+    "高速道路無料化", "郵政民営化", "消費税引き上げ"];
+  function showSenateProfile(id) {
+    var m = data.senateMembers.filter(function (x) { return x.id === id; })[0];
+    var p = data.senateProfiles && data.senateProfiles[id];
+    if (!m) return;
+    var html = "<h3>" + esc(m.name) +
+      (p && p.reading ? "（" + esc(p.reading) + "）" : "") + "（参議院議員）</h3><dl>";
+    html += "<dt>政党 / 会派</dt><dd>" + esc(m.party || "") +
+      (m.group ? " / " + esc(m.group) : "") + "</dd>";
+    html += "<dt>選挙区・区分</dt><dd>" + esc(m.constituency || "") +
+      "（" + m.termEndYear + "年改選）</dd>";
+    html += "<dt>能力値（平均100・標準偏差15）</dt><dd>" +
+      engine.memberAbility(m, p, "senate").toFixed(0) + "</dd>";
+    if (p) {
+      html += "<dt>新・現・元 / 参院当選回数</dt><dd>" +
+        esc(p.statusAtElection || "—") + " / " +
+        (typeof p.senateWins === "number"
+          ? p.senateWins + "回（" + p.electionYear + "年当選分を含む表示）" : "—") + "</dd>";
+      if (p.ageAtElection) html += "<dt>年齢</dt><dd>" + p.ageAtElection +
+        "歳（" + p.electionYear + "年参院選時点）</dd>";
+      if (p.career) html += "<dt>略歴</dt><dd>" + esc(p.career) +
+        "（" + p.electionYear + "年参院選時点）</dd>";
+      if (p.education) html += "<dt>学歴</dt><dd>" + esc(p.education) + "</dd>";
+      if (p.birthplace) html += "<dt>出身地</dt><dd>" + esc(p.birthplace) + "</dd>";
+      if (p.localExperience && p.localExperience.length)
+        html += "<dt>地方経験</dt><dd>" + esc(p.localExperience.join("・")) + "</dd>";
+      if (p.recommendation) html += "<dt>推薦・支持</dt><dd>" + esc(p.recommendation) + "</dd>";
+      if (p.policy) {
+        html += "<dt>政策スタンス（朝日・東大調査、2010年）</dt><dd>" +
+          p.policy.map(function (a, i) {
+            return SENATE_POLICY_Q[i] + ": " + esc(a || "—");
+          }).join("<br>") + "</dd>";
+      }
+      if (p.source) html += "<dt>出典</dt><dd>" + esc(p.source) + "</dd>";
+      if (p.note) html += "<dt>注記</dt><dd>" + esc(p.note) + "</dd>";
+    }
+    html += "</dl>";
+    document.getElementById("profile-body").innerHTML = html;
+    document.getElementById("profile-modal").classList.remove("hidden");
+  }
+  document.getElementById("profile-close").addEventListener("click", function () {
+    document.getElementById("profile-modal").classList.add("hidden");
+  });
+  document.getElementById("profile-modal").addEventListener("click", function (e) {
+    if (e.target === this) this.classList.add("hidden");
+  });
+
+  // ---- 開票結果 ----
+  function runSimulation() {
+    state.result = engine.simulate(data, {
+      supportFactors: supportFactors(),
+      withdrawn: state.withdrawn,
+      placement: state.placement,
+      partyOverrides: state.partyOverrides,
+      extraCandidates: state.extraCandidates,
+      prDisabled: state.prDisabled,
+      prRanks: state.prRanks,
+      prOrder: state.prOrder,
+      cabinetLineup: state.cabinetLineup
+    });
+    return state.result;
+  }
+  function renderResults() {
+    var r = runSimulation();
+    var maxTotal = Math.max.apply(null, GROUPS.map(function (g) { return r.tally[g.id].total; }).concat([1]));
+    var html = "<table><tr><th>政党</th><th class='num'>小選挙区</th><th class='num'>比例</th><th class='num'>合計</th><th></th></tr>";
+    GROUPS.slice().sort(function (a, b) { return r.tally[b.id].total - r.tally[a.id].total; })
+      .forEach(function (g) {
+        var t = r.tally[g.id];
+        html += "<tr><td>" + partyTag(g.id) + "</td><td class='num'>" + t.smd +
+          "</td><td class='num'>" + t.pr + "</td><td class='num'><strong>" + t.total + "</strong></td>" +
+          "<td style='width:40%'><div class='seat-bar' style='background:" + g.color +
+          ";width:" + (t.total / maxTotal * 100) + "%'></div></td></tr>";
+      });
+    html += "</table><p>過半数 241議席 / 3分の2 320議席</p>";
+    document.getElementById("seat-board").innerHTML = html;
+
+    var bh = "<table><tr><th>ブロック</th><th class='num'>定数</th><th>政党別議席（得票率）</th></tr>";
+    r.blockResults.forEach(function (br) {
+      var parts = Object.keys(br.partyResults)
+        .filter(function (p) { return br.partyResults[p].seats > 0; })
+        .sort(function (a, b) { return br.partyResults[b].seats - br.partyResults[a].seats; })
+        .map(function (p) {
+          var pr = br.partyResults[p];
+          var names = pr.winners.map(function (e) {
+            return '<button class="cand-name" data-profile="' + e.candidateId + '">' + esc(e.name) + "</button>";
+          }).join("、");
+          return partyTag(p) + " " + pr.seats + "議席（" + pr.votesShare.toFixed(1) + "%）: " + names;
+        }).join("<br>");
+      bh += "<tr><td>" + esc(br.block.name) + "</td><td class='num'>" + br.block.seats +
+        "</td><td>" + parts + "</td></tr>";
+    });
+    bh += "</table>";
+    var blockWrap = document.getElementById("block-results");
+    blockWrap.innerHTML = bh;
+    bindCandidateButtons(blockWrap);
+
+    renderDistrictResults();
+  }
+  function renderDistrictResults() {
+    if (!state.result) return;
+    var q = document.getElementById("result-search").value.trim();
+    var html = "<table><tr><th>選挙区</th><th>当選者</th><th>政党</th><th class='num'>予測得票率</th><th>次点</th><th class='num'>惜敗率</th></tr>";
+    state.result.districtResults.forEach(function (dr) {
+      var w = dr.winner;
+      if (!w) return;
+      if (q && dr.district.districtName.indexOf(q) < 0 && w.name.indexOf(q) < 0) return;
+      var second = dr.rows[1];
+      html += "<tr><td>" + esc(dr.district.districtName) + "</td>" +
+        '<td><button class="cand-name" data-profile="' + w.id + '">' + esc(w.name) + "</button></td>" +
+        "<td>" + partyTag(w.party) + "</td>" +
+        "<td class='num'>" + dr.rows[0].share.toFixed(1) + "%</td>" +
+        "<td>" + (second ? esc(second.candidate.name) : "—") + "</td>" +
+        "<td class='num'>" + (second ? (second.share / dr.rows[0].share * 100).toFixed(1) + "%" : "—") + "</td></tr>";
+    });
+    html += "</table>";
+    var wrap = document.getElementById("district-results");
+    wrap.innerHTML = html;
+    bindCandidateButtons(wrap);
+  }
+  document.getElementById("run-election").addEventListener("click", renderResults);
+  document.getElementById("result-search").addEventListener("input", renderDistrictResults);
+
+
+  // ---- 比例名簿編集（全ブロック・全政党） ----
+  var prBlockFilter = document.getElementById("pr-block-filter");
+  var prPartyFilter = document.getElementById("pr-party-filter");
+  data.blocks.forEach(function (b) {
+    var o = document.createElement("option");
+    o.value = b.id; o.textContent = b.name + "ブロック（定数" + b.seats + "）";
+    prBlockFilter.appendChild(o);
+  });
+  (function () {
+    var all = document.createElement("option");
+    all.value = ""; all.textContent = "全政党";
+    prPartyFilter.appendChild(all);
+    PARTY_CODES.forEach(function (pc) {
+      var o = document.createElement("option");
+      o.value = pc[0]; o.textContent = pc[1];
+      prPartyFilter.appendChild(o);
+    });
+    // 諸派の内訳政党も選べるようにする
+    [["hrp", "幸福実現党"], ["kaikaku", "新党改革"], ["nippon", "新党日本"]].forEach(function (pc) {
+      var o = document.createElement("option");
+      o.value = pc[0]; o.textContent = pc[1] + "（諸派）";
+      prPartyFilter.appendChild(o);
+    });
+  })();
+
+  // 直近のシミュレーションでの惜敗率（同順位内の表示順・表示値に使う）
+  var prSeki = {};
+  // 現在の名簿（史実名簿＋新規擁立）。各候補に実効順位 effRank を持たせ、
+  // 順位昇順 → 同順位内は惜敗率降順 → 名簿内の並び順で並べる。
+  // 実効順位はエンジンと同じ規則（prRanks 指定 > 史実順位、旧形式の
+  // prOrder のみの場合は並び順の位置）。
+  function currentPrList(blockId, party) {
+    var raw = ((data.proportionalLists[blockId] || {})[party] || []).slice();
+    state.extraCandidates.forEach(function (c) {
+      if (!c.dual && !c.prOnly) return;
+      var b = c.prBlock || (districtById[c.districtId] || {}).proportionalBlock;
+      if (b !== blockId) return;
+      if ((state.partyOverrides[c.id] || c.party) !== party) return;
+      raw.push({ name: c.name, rank: c.prRank || 999, candidateId: c.id,
+                 dual: !!c.dual, status: c.status || "新", isExtra: true });
+    });
+    var key = blockId + "|" + party;
+    var order = state.prOrder[key];
+    var hasRanks = Object.prototype.hasOwnProperty.call(state.prRanks, key);
+    var overrides = hasRanks ? (state.prRanks[key] || {}) : null;
+    var entries = raw.map(function (e, idx) {
+      var copy = {};
+      Object.keys(e).forEach(function (k) { copy[k] = e[k]; });
+      if (overrides && typeof overrides[e.candidateId] === "number") {
+        copy.effRank = Math.max(1, Math.floor(overrides[e.candidateId]));
+      } else if (!overrides && order) {
+        var oi = order.indexOf(e.candidateId);
+        copy.effRank = oi >= 0 ? oi + 1 : order.length + e.rank;
+      } else {
+        copy.effRank = e.rank;
+      }
+      copy._origIndex = idx;
+      copy._orderIndex = order ? order.indexOf(e.candidateId) : -1;
+      return copy;
+    });
+    entries.sort(function (a, b2) {
+      if (a.effRank !== b2.effRank) return a.effRank - b2.effRank;
+      var sa = a.dual && typeof prSeki[a.candidateId] === "number" ? prSeki[a.candidateId] : 0;
+      var sb = b2.dual && typeof prSeki[b2.candidateId] === "number" ? prSeki[b2.candidateId] : 0;
+      if (sa !== sb) return sb - sa;
+      var oa = a._orderIndex >= 0 ? a._orderIndex : 1e9 + a._origIndex;
+      var ob = b2._orderIndex >= 0 ? b2._orderIndex : 1e9 + b2._origIndex;
+      if (oa !== ob) return oa - ob;
+      return a._origIndex - b2._origIndex;
+    });
+    return entries;
+  }
+  function setPrOrder(blockId, party, entries) {
+    state.prOrder[blockId + "|" + party] = entries.map(function (e) { return e.candidateId; });
+  }
+  // 編集対象名簿の順位指定を実体化する。旧形式（prOrder のみ）の名簿を
+  // 初めて編集するときは、現在の実効順位を全員分 prRanks に書き出してから
+  // 編集を適用し、従来の並びを壊さない。
+  function ensurePrRanks(blockId, party) {
+    var key = blockId + "|" + party;
+    if (!Object.prototype.hasOwnProperty.call(state.prRanks, key)) {
+      var ranks = {};
+      currentPrList(blockId, party).forEach(function (e) { ranks[e.candidateId] = e.effRank; });
+      state.prRanks[key] = ranks;
+    }
+    return state.prRanks[key];
+  }
+
+  function renderPrLists() {
+    var wrap = document.getElementById("pr-list");
+    if (!wrap) return;
+    // 同順位内は惜敗率順に表示するため、現在の設定で一度シミュレーションする
+    var sim = runSimulation();
+    prSeki = {};
+    Object.keys(sim.candResult).forEach(function (id) {
+      prSeki[id] = sim.candResult[id].sekihairitsu;
+    });
+    var blockId = prBlockFilter.value || data.blocks[0].id;
+    var partyFilter = prPartyFilter.value;
+    var q = document.getElementById("pr-search").value.trim();
+    var lists = data.proportionalLists[blockId] || {};
+    var parties = Object.keys(lists);
+    state.extraCandidates.forEach(function (c) {
+      var b = c.prBlock || (districtById[c.districtId] || {}).proportionalBlock;
+      var party = state.partyOverrides[c.id] || c.party;
+      if (b === blockId && parties.indexOf(party) < 0) parties.push(party);
+    });
+    parties.sort(function (a, b2) {
+      return (lists[b2] || []).length - (lists[a] || []).length;
+    });
+    wrap.innerHTML = "";
+    var shown = 0, disabled = 0;
+    parties.forEach(function (party) {
+      if (partyFilter && party !== partyFilter) return;
+      var entries = currentPrList(blockId, party);
+      var visible = entries.filter(function (e) { return !q || e.name.indexOf(q) >= 0; });
+      if (!visible.length) return;
+      shown += visible.length;
+      var div = document.createElement("div");
+      div.className = "district";
+      var tieCounts = {};
+      entries.forEach(function (e) { tieCounts[e.effRank] = (tieCounts[e.effRank] || 0) + 1; });
+      var html = "<h4>" + partyTag(party) + " 名簿 " + entries.length + "人</h4>";
+      visible.forEach(function (e) {
+        var off = !!state.prDisabled[e.candidateId];
+        if (off) disabled++;
+        var home = candHome[e.candidateId];
+        var tied = tieCounts[e.effRank] > 1;
+        var seki = e.dual && typeof prSeki[e.candidateId] === "number"
+          ? "・予測惜敗率" + prSeki[e.candidateId].toFixed(1) + "%" : "";
+        html += '<div class="cand-row' + (off ? " withdrawn" : "") + (tied ? " pr-tie" : "") + '">' +
+          '<label class="switch" title="比例名簿の有効／無効">' +
+          '<input type="checkbox" data-pr-toggle="' + e.candidateId + '"' + (off ? "" : " checked") + ">" +
+          '<span class="switch-label">' + (off ? "無効" : "有効") + "</span></label>" +
+          '<span class="meta">順位</span>' +
+          '<input type="number" min="1" value="' + e.effRank + '" style="width:4em" ' +
+          'title="同じ順位を複数の候補者に設定できます。同順位の重複候補は惜敗率順に当選が決まります" ' +
+          'data-pr-rank="' + e.candidateId + '" data-pr-block="' + blockId +
+          '" data-pr-party="' + party + '">' +
+          (tied ? '<span class="pr-tie-badge">' + e.effRank + "位（同順位 " +
+            tieCounts[e.effRank] + "人）</span>" : "") +
+          '<button class="cand-name" data-profile="' + e.candidateId + '">' + esc(e.name) + "</button>" +
+          '<span class="meta">' + esc(e.status || "") +
+          (e.dual ? "・比例重複" + (home ? "（" + esc(districtById[currentDistrictOf(e.candidateId)].districtName) + "）" : "") : "・比例単独") +
+          seki +
+          "・史実順位" + e.rank + (e.isExtra ? "・新規擁立" : "") + "</span>" +
+          '<span class="ops">' +
+          '<button data-pr-up="' + e.candidateId + '" data-pr-block="' + blockId +
+          '" data-pr-party="' + party + '">↑</button>' +
+          '<button data-pr-down="' + e.candidateId + '" data-pr-block="' + blockId +
+          '" data-pr-party="' + party + '">↓</button></span></div>';
+      });
+      div.innerHTML = html;
+      wrap.appendChild(div);
+    });
+    document.getElementById("pr-note").textContent =
+      "表示 " + shown + "人 / 名簿無効 " + disabled + "人（全政党分を編集可能）";
+    bindCandidateButtons(wrap);
+    wrap.querySelectorAll("[data-pr-toggle]").forEach(function (b) {
+      b.addEventListener("change", function () {
+        if (b.checked) delete state.prDisabled[b.dataset.prToggle];
+        else state.prDisabled[b.dataset.prToggle] = true;
+        renderPrLists(); saveSettings();
+      });
+    });
+    // ↑↓: 表示上となり合う候補者と入れ替える。順位が異なる相手とは
+    // 順位を交換し（同順位グループへ入る／出る）、同じ順位の相手とは
+    // 名簿内の並び順だけを入れ替える（比例単独同士のタイブレーク用）。
+    function movePr(btn, delta) {
+      var blockId2 = btn.dataset.prBlock, party2 = btn.dataset.prParty;
+      var entries = currentPrList(blockId2, party2);
+      var id = btn.dataset.prUp || btn.dataset.prDown;
+      var idx = entries.findIndex(function (e) { return e.candidateId === id; });
+      var to = idx + delta;
+      if (idx < 0 || to < 0 || to >= entries.length) return;
+      var ranks = ensurePrRanks(blockId2, party2);
+      var a = entries[idx], b2 = entries[to];
+      if (a.effRank !== b2.effRank) {
+        ranks[a.candidateId] = b2.effRank;
+        ranks[b2.candidateId] = a.effRank;
+      }
+      var tmp = entries[idx]; entries[idx] = entries[to]; entries[to] = tmp;
+      setPrOrder(blockId2, party2, entries);
+      renderPrLists(); saveSettings();
+    }
+    wrap.querySelectorAll("[data-pr-up]").forEach(function (b) {
+      b.addEventListener("click", function () { movePr(b, -1); });
+    });
+    wrap.querySelectorAll("[data-pr-down]").forEach(function (b) {
+      b.addEventListener("click", function () { movePr(b, 1); });
+    });
+    // 順位入力: その候補者の順位だけを変更する。他の候補者と同じ順位を
+    // 設定すれば同順位になり、重複候補間では惜敗率順に当選が決まる。
+    // 他の候補者の順位は動かさない。
+    wrap.querySelectorAll("[data-pr-rank]").forEach(function (input) {
+      input.addEventListener("change", function () {
+        var blockId2 = input.dataset.prBlock, party2 = input.dataset.prParty;
+        var id = input.dataset.prRank;
+        var entries = currentPrList(blockId2, party2);
+        if (!entries.some(function (e) { return e.candidateId === id; })) return;
+        var ranks = ensurePrRanks(blockId2, party2);
+        ranks[id] = Math.max(1, parseInt(input.value, 10) || 1);
+        // 名簿内の並び順では、同じ順位グループの末尾に置く
+        var rest = entries.filter(function (e) { return e.candidateId !== id; });
+        var moved = entries.find(function (e) { return e.candidateId === id; });
+        var insertAt = rest.length;
+        for (var i = 0; i < rest.length; i++) {
+          if (rest[i].effRank > ranks[id]) { insertAt = i; break; }
+        }
+        rest.splice(insertAt, 0, moved);
+        setPrOrder(blockId2, party2, rest);
+        renderPrLists(); saveSettings();
+      });
+    });
+  }
+  prBlockFilter.addEventListener("change", renderPrLists);
+  prPartyFilter.addEventListener("change", renderPrLists);
+  document.getElementById("pr-search").addEventListener("input", renderPrLists);
+  document.getElementById("reset-pr").addEventListener("click", function () {
+    state.prDisabled = {}; state.prRanks = {}; state.prOrder = {};
+    renderPrLists(); saveSettings();
+  });
+
+  // ---- 議員データ参照（解散前衆院478人・参院241人） ----
+  var memberHouse = document.getElementById("member-house");
+  var memberGroupFilter = document.getElementById("member-group-filter");
+  var memberPartyFilter = document.getElementById("member-party-filter");
+  function refreshMemberFilters() {
+    var members = memberHouse.value === "senate" ? data.senateMembers : data.houseMembers;
+    var groups = [], parties = [];
+    members.forEach(function (m) {
+      var g = memberHouse.value === "senate" ? m.group : m.caucus;
+      if (g && groups.indexOf(g) < 0) groups.push(g);
+      if (m.party && parties.indexOf(m.party) < 0) parties.push(m.party);
+    });
+    memberGroupFilter.innerHTML = '<option value="">全会派</option>' + groups.sort().map(function (g) {
+      return '<option value="' + esc(g) + '">' + esc(g) + "</option>";
+    }).join("");
+    memberPartyFilter.innerHTML = '<option value="">全政党</option>' + parties.sort().map(function (p) {
+      return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
+    }).join("");
+  }
+  function renderMembers() {
+    var isSenate = memberHouse.value === "senate";
+    var members = isSenate ? data.senateMembers : data.houseMembers;
+    var q = document.getElementById("member-search").value.trim();
+    var gf = memberGroupFilter.value, pf = memberPartyFilter.value;
+    members.forEach(function (m) {
+      m._ability = engine.memberAbility(m,
+        isSenate ? (data.senateProfiles && data.senateProfiles[m.id])
+                 : data.profiles[m.candidateId2009],
+        isSenate ? "senate" : "house");
+    });
+    var rows = members.filter(function (m) {
+      var g = isSenate ? m.group : m.caucus;
+      if (gf && g !== gf) return false;
+      if (pf && m.party !== pf) return false;
+      if (q && (m.name + " " + (m.constituency || "") + " " + (m.party || "")).indexOf(q) < 0) return false;
+      return true;
+    });
+    var sortMode = document.getElementById("member-sort").value;
+    rows.sort(function (a, b) {
+      if (sortMode === "ability-asc") return a._ability - b._ability;
+      if (sortMode === "name") return String(a.name).localeCompare(String(b.name), "ja");
+      return b._ability - a._ability;
+    });
+    var html = "<table><tr><th>氏名</th><th>政党</th><th>会派</th><th>選挙区・区分</th>" +
+      "<th class='num'>能力値</th><th>" +
+      (isSenate ? "改選年" : "2009年出馬") + "</th></tr>";
+    rows.forEach(function (m) {
+      var groupId = MEMBER_PARTY_GROUP[m.party];
+      html += "<tr><td>" +
+        (isSenate
+          ? '<button class="cand-name" data-senate-profile="' + m.id + '">' + esc(m.name) + "</button>"
+          : m.candidateId2009
+            ? '<button class="cand-name" data-profile="' + m.candidateId2009 + '">' + esc(m.name) + "</button>"
+            : "<strong>" + esc(m.name) + "</strong>") +
+        "</td><td>" + (groupId ? partyTag(groupId) + " " : "") + esc(m.party || "") +
+        "</td><td>" + esc((isSenate ? m.group : m.caucus) || "") +
+        "</td><td>" + esc(m.constituency || m.proportionalBlock || "") +
+        (m.note ? '<div class="meta">' + esc(m.note) + "</div>" : "") +
+        "</td><td class='num'><strong>" + m._ability.toFixed(0) + "</strong></td><td>" +
+        (isSenate ? esc(m.termEndYear || "") : (m.ranIn2009 ? "出馬" : "不出馬")) +
+        "</td></tr>";
+    });
+    html += "</table>";
+    var wrap = document.getElementById("member-list");
+    wrap.innerHTML = html;
+    bindCandidateButtons(wrap);
+    wrap.querySelectorAll("[data-senate-profile]").forEach(function (b) {
+      b.addEventListener("click", function () { showSenateProfile(b.dataset.senateProfile); });
+    });
+    document.getElementById("member-note").textContent =
+      (isSenate ? "参議院" : "衆議院（解散前）") + " 表示 " + rows.length + " / " + members.length + "人";
+  }
+  memberHouse.addEventListener("change", function () { refreshMemberFilters(); renderMembers(); });
+  memberGroupFilter.addEventListener("change", renderMembers);
+  memberPartyFilter.addEventListener("change", renderMembers);
+  document.getElementById("member-search").addEventListener("input", renderMembers);
+  document.getElementById("member-sort").addEventListener("change", renderMembers);
+  refreshMemberFilters();
+
+  // ---- 開票速報（地図・テロップ演出）----
+  var counting = window.SimCounting;
+  // 選挙区マップ: 日本地図の形は模さず、都道府県ごとの行に選挙区セルを
+  // 大きめに並べる（北海道から沖縄まで、選挙区番号順）。色分けの進行が見やすい。
+  var cs = null; // 開票速報の状態
+
+  function buildCountingMap() {
+    var byPref = {}, prefOrder = [];
+    data.constituencies.forEach(function (d) {
+      if (!byPref[d.prefecture]) { byPref[d.prefecture] = []; prefOrder.push(d.prefecture); }
+      byPref[d.prefecture].push(d);
+    });
+    var html = "";
+    prefOrder.forEach(function (pref) {
+      var districts = byPref[pref].slice().sort(function (a, b) { return a.number - b.number; });
+      html += '<div class="pref-row"><div class="pref-head">' + esc(pref) +
+        ' <span class="pref-count" id="pref-count-' + esc(pref) + '">0/' + districts.length +
+        '確定</span></div><div class="pref-cells">';
+      districts.forEach(function (d) {
+        html += '<button type="button" class="district-cell uncalled" id="cell-' + d.districtId +
+          '" data-pref="' + esc(pref) + '" title="' + esc(d.districtName) + '（未確定）">' +
+          '<span class="cell-num">' + d.number + '</span>' +
+          '<span class="cell-name"></span></button>';
+      });
+      html += "</div></div>";
+    });
+    document.getElementById("counting-map").innerHTML = html;
+    document.getElementById("counting-legend").innerHTML = GROUPS.map(function (g) {
+      return '<span><span class="swatch" style="background:' + g.color + '"></span>' + esc(g.name) + "</span>";
+    }).join("") + '<span><span class="swatch uncalled-swatch"></span>未確定</span>';
+  }
+
+  // 比例11ブロック表示: ブロックごとに定数分のセル。当選者名入り。
+  function buildCountingPr(result) {
+    cs.prSummary = counting.prBlockSummary(result, engine);
+    var html = "";
+    cs.prSummary.forEach(function (bs) {
+      html += '<div class="pref-row pr-block-row" id="pr-block-' + bs.block.id + '">' +
+        '<div class="pref-head">' + esc(bs.block.name) + 'ブロック' +
+        '<span class="pref-count">定数' + bs.seats + '・<span class="pr-state">未確定</span></span></div>' +
+        '<div><div class="pref-cells">';
+      bs.cells.forEach(function (cell, i) {
+        html += '<button type="button" class="district-cell pr-cell uncalled" ' +
+          'id="pr-cell-' + bs.block.id + "-" + i + '" title="' +
+          esc(bs.block.name) + 'ブロック（未確定）">' +
+          '<span class="cell-num">' + (i + 1) + '</span><span class="cell-name"></span></button>';
+      });
+      html += '</div><div class="pr-block-detail meta">配分確定後に政党別議席・得票率を表示します</div></div></div>';
+    });
+    document.getElementById("counting-pr").innerHTML = html;
+  }
+
+  function revealPrBlock(br, minute) {
+    var bs = (cs.prSummary || []).filter(function (x) { return x.block.id === br.block.id; })[0];
+    if (!bs) return;
+    bs.cells.forEach(function (cell, i) {
+      var el = document.getElementById("pr-cell-" + bs.block.id + "-" + i);
+      if (!el) return;
+      if (!cell) {
+        el.className = "district-cell pr-cell vacant";
+        el.title = bs.block.name + "ブロック 空席（候補者不足）";
+        el.querySelector(".cell-name").textContent = "空席";
+        return;
+      }
+      var g = groupById[cell.group];
+      el.className = "district-cell pr-cell just-called";
+      el.style.background = g.color;
+      el.style.color = g.text || "#fff";
+      el.title = bs.block.name + "ブロック " + cell.name + "（" + g.name +
+        "）比例当選確実 " + counting.clockLabel(minute);
+      el.querySelector(".cell-name").textContent = cell.name;
+      el.onclick = function () { showProfile(cell.candidateId); };
+      setTimeout(function () { el.classList.remove("just-called"); }, 2000);
+    });
+    var row = document.getElementById("pr-block-" + bs.block.id);
+    if (row) {
+      row.querySelector(".pr-state").textContent =
+        "確定 " + counting.clockLabel(minute);
+      row.querySelector(".pr-block-detail").innerHTML = bs.parties
+        .filter(function (pr) { return pr.seats > 0 || pr.votesShare >= 1; })
+        .map(function (pr) {
+          return partyTag(pr.party) + " " + pr.winnerCount + "議席（得票率" +
+            pr.votesShare.toFixed(1) + "%）";
+        }).join("　");
+    }
+  }
+
+  function updatePrefCounts() {
+    var counts = {}, totals = {};
+    document.querySelectorAll("#counting-map .district-cell").forEach(function (cell) {
+      var pref = cell.dataset.pref;
+      totals[pref] = (totals[pref] || 0) + 1;
+      if (!cell.classList.contains("uncalled")) counts[pref] = (counts[pref] || 0) + 1;
+    });
+    Object.keys(totals).forEach(function (pref) {
+      var el = document.getElementById("pref-count-" + pref);
+      if (el) el.textContent = (counts[pref] || 0) + "/" + totals[pref] + "確定";
+    });
+  }
+
+  function initCounting() {
+    if (cs && cs.timer) clearInterval(cs.timer);
+    var result = runSimulation();
+    cs = {
+      result: result,
+      timeline: counting.buildTimeline(result, engine),
+      minute: -1,       // 未開始
+      eventIndex: 0,    // 次に消化するイベント
+      timer: null,
+      finished: false
+    };
+    buildCountingMap();
+    buildCountingPr(result);
+    document.getElementById("ticker-log").innerHTML = "";
+    document.getElementById("counting-recent").innerHTML = "";
+    document.getElementById("ticker-text").textContent = "開票開始を押してください";
+    document.getElementById("counting-to-results").classList.add("hidden");
+    document.getElementById("counting-start").disabled = false;
+    document.getElementById("counting-pause").disabled = true;
+    renderCountingBoard();
+    updateCountingClock();
+  }
+
+  function updateCountingClock() {
+    var m = Math.max(cs.minute, 0);
+    document.getElementById("counting-clock").textContent = counting.clockLabel(m);
+    var t = counting.tallyAt(cs.timeline, m, engine);
+    document.getElementById("counting-progress").textContent =
+      "開票率 約" + (cs.minute < 0 ? 0 : counting.countingRate(m)) + "% / 確定 " +
+      t.seats + "・" + cs.timeline.totalSeats + "議席（小選挙区 " + t.calledDistricts +
+      "/300・比例ブロック " + t.calledBlocks + "/11）";
+  }
+
+  function renderCountingBoard() {
+    var t = counting.tallyAt(cs.timeline, Math.max(cs.minute, 0), engine);
+    var maxTotal = Math.max.apply(null, GROUPS.map(function (g) { return t.tally[g.id]; }).concat([241]));
+    var html = "<table><tr><th>政党</th><th class='num'>確定議席</th><th></th></tr>";
+    GROUPS.slice().sort(function (a, b) { return t.tally[b.id] - t.tally[a.id]; }).forEach(function (g) {
+      html += "<tr><td>" + partyTag(g.id) + "</td><td class='num'><strong>" + t.tally[g.id] +
+        "</strong></td><td style='width:45%'><div class='seat-bar' style='background:" + g.color +
+        ";width:" + (t.tally[g.id] / maxTotal * 100) + "%'></div></td></tr>";
+    });
+    html += "</table><p>過半数 241議席 / 3分の2 320議席</p>";
+    document.getElementById("counting-board").innerHTML = html;
+  }
+
+  function pushTicker(minute, text) {
+    var tt = document.getElementById("ticker-text");
+    tt.textContent = text;
+    tt.classList.remove("flash");
+    void tt.offsetWidth; // アニメーション再始動
+    tt.classList.add("flash");
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="time">' + counting.clockLabel(minute) + "</span>" + esc(text);
+    var log = document.getElementById("ticker-log");
+    log.insertBefore(li, log.firstChild);
+  }
+
+  // minute まで時刻を進め、跨いだイベントを消化する
+  function advanceCountingTo(minute) {
+    if (!cs || cs.finished && minute <= cs.minute) return;
+    cs.minute = Math.min(minute, cs.timeline.finalMinute);
+    var recent = [];
+    while (cs.eventIndex < cs.timeline.events.length &&
+           cs.timeline.events[cs.eventIndex].minute <= cs.minute) {
+      var ev = cs.timeline.events[cs.eventIndex++];
+      if (ev.type === "district") {
+        var dr = ev.districtResult;
+        var cell = document.getElementById("cell-" + dr.district.districtId);
+        if (cell) {
+          var g = groupById[engine.PARTY_TO_GROUP[dr.winner.party] || "shoha"];
+          cell.className = "district-cell just-called";
+          cell.style.background = g.color;
+          cell.style.color = g.text || "#fff";
+          cell.title = dr.district.districtName + " " + dr.winner.name + "（" + g.name +
+            "）当選確実 " + counting.clockLabel(ev.minute);
+          cell.querySelector(".cell-name").textContent = dr.winner.name;
+          cell.onclick = function () { showProfile(dr.winner.id); };
+          (function (c) {
+            setTimeout(function () { c.classList.remove("just-called"); }, 2000);
+          })(cell);
+        }
+        recent.push(ev);
+      }
+      if (ev.type === "pr") revealPrBlock(ev.blockResult, ev.minute);
+      ev.tickers.forEach(function (text) { pushTicker(ev.minute, text); });
+    }
+    if (recent.length) {
+      var ul = document.getElementById("counting-recent");
+      recent.slice(-8).reverse().forEach(function (ev) {
+        var dr = ev.districtResult;
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="time">' + counting.clockLabel(ev.minute) + "</span> " +
+          esc(dr.district.districtName) + " " + partyTag(dr.winner.party) + " " +
+          '<button class="cand-name" data-profile="' + dr.winner.id + '">' + esc(dr.winner.name) +
+          "</button> 当選確実";
+        ul.insertBefore(li, ul.firstChild);
+      });
+      while (ul.children.length > 10) ul.removeChild(ul.lastChild);
+      bindCandidateButtons(ul);
+    }
+    renderCountingBoard();
+    updateCountingClock();
+    updatePrefCounts();
+    if (cs.eventIndex >= cs.timeline.events.length) finishCounting();
+  }
+
+  function finishCounting() {
+    if (cs.finished) return;
+    cs.finished = true;
+    if (cs.timer) { clearInterval(cs.timer); cs.timer = null; }
+    document.getElementById("counting-pause").disabled = true;
+    document.getElementById("counting-start").disabled = true;
+    document.getElementById("counting-to-results").classList.remove("hidden");
+  }
+
+  document.getElementById("counting-start").addEventListener("click", function () {
+    if (!cs) initCounting();
+    if (cs.timer || cs.finished) return;
+    if (cs.minute < 0) advanceCountingTo(0);
+    document.getElementById("counting-start").disabled = true;
+    document.getElementById("counting-pause").disabled = false;
+    cs.timer = setInterval(function () {
+      var speed = parseFloat(document.getElementById("counting-speed").value); // 1秒あたりの進行分
+      advanceCountingTo(cs.minute + speed * 0.1);
+    }, 100);
+  });
+  document.getElementById("counting-pause").addEventListener("click", function () {
+    if (cs && cs.timer) { clearInterval(cs.timer); cs.timer = null; }
+    document.getElementById("counting-start").disabled = false;
+    document.getElementById("counting-start").textContent = "再開";
+    document.getElementById("counting-pause").disabled = true;
+  });
+  document.getElementById("counting-skip").addEventListener("click", function () {
+    if (!cs) initCounting();
+    advanceCountingTo(Math.max(cs.minute, 0) + 30);
+  });
+  document.getElementById("counting-finish").addEventListener("click", function () {
+    if (!cs) initCounting();
+    advanceCountingTo(cs.timeline.finalMinute);
+  });
+  document.getElementById("counting-reset").addEventListener("click", function () {
+    document.getElementById("counting-start").textContent = "開票開始";
+    initCounting();
+  });
+  document.getElementById("counting-to-results").addEventListener("click", function () {
+    document.querySelector('#tabs button[data-screen="results"]').click();
+  });
+
+  // ---- 内閣編成（解散前）・首班指名・組閣（開票後） ----
+  // 閣僚候補プール: 解散前衆院478人・参院241人
+  var HIST_BY_NAME = {};
+  engine.HISTORICAL_CABINET.forEach(function (e) { HIST_BY_NAME[e.name] = e; });
+  var memberPool = []; // {name, house, partyName, caucus, constituency, group, ability, ...}
+  data.houseMembers.forEach(function (m) {
+    memberPool.push({
+      name: m.name, house: "衆", partyName: m.party, caucus: m.caucus || "",
+      constituency: m.constituency || m.proportionalBlock || "",
+      group: MEMBER_PARTY_GROUP[m.party] || "ind",
+      candidateId: m.candidateId2009 || undefined,
+      ability: engine.memberAbility(m, data.profiles[m.candidateId2009], "house"),
+      label: m.name + "（衆・" + m.party + (m.constituency ? "・" + m.constituency : "") + "）"
+    });
+  });
+  data.senateMembers.forEach(function (m) {
+    memberPool.push({
+      name: m.name, house: "参", partyName: m.party, caucus: m.group || "",
+      constituency: m.constituency || "",
+      group: MEMBER_PARTY_GROUP[m.party] || "ind",
+      senateId: m.id, houseType: "senate",
+      ability: engine.memberAbility(m,
+        data.senateProfiles && data.senateProfiles[m.id], "senate"),
+      label: m.name + "（参・" + m.party + (m.constituency ? "・" + m.constituency : "") + "）"
+    });
+  });
+  var poolByName = {};
+  memberPool.forEach(function (m) { poolByName[m.name] = m; });
+
+  // 氏名から内閣布陣エントリを作る。史実閣僚は史実エントリの属性を引き継ぐ
+  // （同じ布陣に戻せば補正がちょうど1.0になる）。
+  function memberEntry(post, name) {
+    var pool = poolByName[name];
+    if (!pool) return null;
+    var hist = HIST_BY_NAME[name];
+    var entry = { post: post, name: name, group: pool.group };
+    var src = hist || pool;
+    if (src.candidateId) entry.candidateId = src.candidateId;
+    if (src.senateId) entry.senateId = src.senateId;
+    if (pool.senateId) entry.senateId = pool.senateId;
+    if (typeof src.houseWins === "number") entry.houseWins = src.houseWins;
+    if (src.career) entry.career = src.career;
+    if (src.house) entry.house = src.house;
+    if (pool.houseType) entry.house = pool.houseType;
+    if (typeof (src.termEndYear || pool.termEndYear) === "number")
+      entry.termEndYear = src.termEndYear || pool.termEndYear;
+    if (src.status || pool.status) entry.status = src.status || pool.status;
+    return entry;
+  }
+
+  // ---- 兼任表示ヘルパー ----
+  // 現在編集中の行（excludeIndex）を除いた、氏名 -> 他ポスト一覧。
+  // ピッカーで「既に他ポストを兼任中」と分かるようにするために使う。
+  function otherPostsByName(rows, nameKey, excludeIndex) {
+    var map = {};
+    (rows || []).forEach(function (row, i) {
+      if (i === excludeIndex) return;
+      var name = row && row[nameKey];
+      if (!name) return;
+      (map[name] = map[name] || []).push(row.post);
+    });
+    return map;
+  }
+
+  // ---- 議員ピッカー（ポップアップ式選択）----
+  // pool の各要素: {name, house:"衆"|"参"|"民間", partyName, caucus,
+  //   constituency, group, ability, candidateId?}
+  // opts.assignments: {氏名: [他ポスト,...]} があれば兼任中バッジを表示する。
+  // 既に他ポストに入っている人物もそのまま選択できる（兼任可能）。
+  var pickerState = null;
+  function openPicker(opts) {
+    pickerState = opts;
+    document.getElementById("picker-title").textContent = opts.title || "議員を選択";
+    var parties = [], caucuses = [];
+    opts.pool.forEach(function (m) {
+      if (m.partyName && parties.indexOf(m.partyName) < 0) parties.push(m.partyName);
+      if (m.caucus && caucuses.indexOf(m.caucus) < 0) caucuses.push(m.caucus);
+    });
+    document.getElementById("picker-party").innerHTML =
+      '<option value="">全政党</option>' + parties.sort().map(function (x) {
+        return '<option value="' + esc(x) + '">' + esc(x) + "</option>";
+      }).join("");
+    document.getElementById("picker-caucus").innerHTML =
+      '<option value="">全会派</option>' + caucuses.sort().map(function (x) {
+        return '<option value="' + esc(x) + '">' + esc(x) + "</option>";
+      }).join("");
+    ["picker-search", "picker-constituency", "picker-ability-min", "picker-ability-max"]
+      .forEach(function (id) { document.getElementById(id).value = ""; });
+    document.getElementById("picker-house").value = "";
+    document.getElementById("picker-sort").value = "ability-desc";
+    document.getElementById("picker-modal").classList.remove("hidden");
+    renderPickerList();
+  }
+  function closePicker() {
+    document.getElementById("picker-modal").classList.add("hidden");
+    pickerState = null;
+  }
+  function renderPickerList() {
+    if (!pickerState) return;
+    var house = document.getElementById("picker-house").value;
+    var q = document.getElementById("picker-search").value.trim();
+    var party = document.getElementById("picker-party").value;
+    var caucus = document.getElementById("picker-caucus").value;
+    var cq = document.getElementById("picker-constituency").value.trim();
+    var amin = parseFloat(document.getElementById("picker-ability-min").value);
+    var amax = parseFloat(document.getElementById("picker-ability-max").value);
+    var sortMode = document.getElementById("picker-sort").value;
+    var rows = pickerState.pool.filter(function (m) {
+      if (house && m.house !== house) return false;
+      if (q && m.name.indexOf(q) < 0) return false;
+      if (party && m.partyName !== party) return false;
+      if (caucus && m.caucus !== caucus) return false;
+      if (cq && (m.constituency || "").indexOf(cq) < 0) return false;
+      if (!isNaN(amin) && m.ability < amin) return false;
+      if (!isNaN(amax) && m.ability > amax) return false;
+      return true;
+    });
+    rows.sort(function (a, b) {
+      if (sortMode === "ability-asc") return a.ability - b.ability;
+      if (sortMode === "name") return String(a.name).localeCompare(String(b.name), "ja");
+      if (sortMode === "party")
+        return String(a.partyName).localeCompare(String(b.partyName), "ja") || b.ability - a.ability;
+      return b.ability - a.ability;
+    });
+    var shown = rows.slice(0, 200);
+    var html = "<table><tr><th>衆/参</th><th>名前</th><th>政党</th><th>会派</th>" +
+      "<th>選挙区</th><th class='num'>能力値</th><th></th></tr>";
+    shown.forEach(function (m) {
+      var others = (pickerState.assignments || {})[m.name] || [];
+      var concurrent = others.length
+        ? ' <span class="concurrent-badge" title="兼任中: ' + esc(others.join("・")) +
+          '">兼任中（他' + others.length + "ポスト）</span>" +
+          '<br><span class="meta">' + esc(others.join("・")) + "</span>"
+        : "";
+      html += "<tr><td>" + esc(m.house) + "</td><td><strong>" + esc(m.name) + "</strong>" +
+        concurrent + "</td>" +
+        "<td>" + partyTag(m.group) + " " + esc(m.partyName || "") + "</td>" +
+        "<td>" + esc(m.caucus || "") + "</td><td>" + esc(m.constituency || "") + "</td>" +
+        "<td class='num'><strong>" + m.ability.toFixed(0) + "</strong></td>" +
+        '<td><button data-picker-select="' + esc(m.name) + '">選択</button></td></tr>';
+    });
+    html += "</table>";
+    if (!shown.length) html = "<p>条件に合う議員がいません。</p>";
+    var wrap = document.getElementById("picker-list");
+    wrap.innerHTML = html;
+    document.getElementById("picker-note").textContent =
+      "該当 " + rows.length + "人" + (rows.length > shown.length ? "（先頭200人を表示）" : "");
+    wrap.querySelectorAll("[data-picker-select]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var chosen = pickerState.pool.filter(function (m) {
+          return m.name === b.dataset.pickerSelect;
+        })[0];
+        var cb = pickerState.onSelect;
+        closePicker();
+        if (cb) cb(chosen);
+      });
+    });
+  }
+  ["picker-house", "picker-party", "picker-caucus", "picker-sort"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", renderPickerList);
+  });
+  ["picker-search", "picker-constituency", "picker-ability-min", "picker-ability-max"]
+    .forEach(function (id) {
+      document.getElementById(id).addEventListener("input", renderPickerList);
+    });
+  document.getElementById("picker-close").addEventListener("click", closePicker);
+  document.getElementById("picker-cancel").addEventListener("click", closePicker);
+  document.getElementById("picker-clear").addEventListener("click", function () {
+    var cb = pickerState && pickerState.onSelect;
+    closePicker();
+    if (cb) cb(null);
+  });
+  document.getElementById("picker-modal").addEventListener("click", function (e) {
+    if (e.target === this) closePicker();
+  });
+
+  function renderPreCabinet() {
+    state.cabinetLineup = engine.sortCabinetPosts(state.cabinetLineup);
+    var lineup = state.cabinetLineup;
+    var info = engine.cabinetFactors(lineup, data.profiles, data.senateProfiles);
+    var isHistorical = JSON.stringify(lineup.map(function (e) { return e.post + "|" + e.name; })) ===
+      JSON.stringify(engine.sortCabinetPosts(engine.HISTORICAL_CABINET).map(function (e) { return e.post + "|" + e.name; }));
+    var effectHtml = "<h3>内閣布陣の選挙への影響</h3><p>" +
+      (isHistorical
+        ? "現在の布陣は史実の麻生内閣（解散時点）です。補正は全政党1.00で、結果は史実どおりになります。"
+        : "現在の布陣による政党別補正係数（得票への乗数）:") + "</p>";
+    if (!isHistorical) {
+      effectHtml += "<table><tr><th>政党</th><th class='num'>閣僚数</th>" +
+        "<th class='num'>平均能力値</th><th class='num'>基準能力値</th><th class='num'>補正係数</th></tr>";
+      GROUPS.forEach(function (g) {
+        // 兼任者は1人として数える（閣僚数・平均能力値とも人数ベース）
+        var members = engine.uniqueMinisters(lineup)
+          .filter(function (e) { return e.group === g.id && e.name; });
+        if (!members.length && Math.abs(info.factors[g.id] - 1) < 0.0005) return;
+        var avg = members.length
+          ? members.reduce(function (a, e) {
+              return a + engine.ministerAbility(e, data.profiles, data.senateProfiles);
+            }, 0) / members.length
+          : null;
+        effectHtml += "<tr><td>" + partyTag(g.id) + "</td><td class='num'>" + members.length +
+          "</td><td class='num'>" + (avg === null ? "—" : avg.toFixed(1)) +
+          "</td><td class='num'>" + info.baseline[g.id].toFixed(1) +
+          "</td><td class='num'><strong>×" + info.factors[g.id].toFixed(3) + "</strong></td></tr>";
+      });
+      effectHtml += "</table>";
+    }
+    document.getElementById("cabinet-effect").innerHTML = effectHtml;
+
+    var html = '<div class="toolbar"><button id="reset-lineup">史実の麻生内閣に戻す</button>' +
+      '<span class="meta">ポストは1行ごとに分かれており、同一人物を複数ポストに任命して兼任させることができます（補正計算では兼任者は1人として数えます）。' +
+      "「選択」ボタンで議員ピッカー（衆/参・政党・会派・選挙区・能力値で絞り込み）から大臣を選ぶと布陣が変わり、選挙結果に反映されます。" +
+      "特命担当大臣は自由に創設できます。</span></div>" +
+      "<table><tr><th>ポスト</th><th>大臣</th><th>政党</th><th class='num'>能力値</th><th></th></tr>";
+    lineup.forEach(function (row, i) {
+      html += "<tr><td>" + esc(row.post) + "</td><td>" +
+        (row.name ? "<strong>" + esc(row.name) + "</strong> " : "（空席） ") +
+        '<button data-pick-lineup="' + i + '">選択</button></td><td>' +
+        (row.name ? partyTag(row.group) : "—") +
+        "</td><td class='num'>" +
+        (row.name ? engine.ministerAbility(row, data.profiles, data.senateProfiles).toFixed(0) : "—") +
+        '</td><td><button data-remove-lineup-post="' + i + '">ポスト削除</button></td></tr>';
+    });
+    html += "</table>" +
+      '<div class="toolbar"><input type="text" id="new-lineup-post" ' +
+      'placeholder="内閣府特命担当大臣（○○担当）">' +
+      '<button id="add-lineup-post">特命担当大臣を創設</button></div>';
+    var wrap = document.getElementById("pre-cabinet");
+    wrap.innerHTML = html;
+    wrap.querySelectorAll("[data-pick-lineup]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = parseInt(b.dataset.pickLineup, 10);
+        openPicker({
+          title: state.cabinetLineup[i].post + " を選択",
+          pool: memberPool,
+          assignments: otherPostsByName(state.cabinetLineup, "name", i),
+          onSelect: function (chosen) {
+            if (!chosen) {
+              state.cabinetLineup[i] = { post: state.cabinetLineup[i].post, name: "", group: "ind" };
+            } else {
+              state.cabinetLineup[i] = memberEntry(state.cabinetLineup[i].post, chosen.name);
+            }
+            state.result = null;
+            renderPreCabinet(); saveSettings();
+          }
+        });
+      });
+    });
+    wrap.querySelectorAll("[data-remove-lineup-post]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.cabinetLineup.splice(parseInt(b.dataset.removeLineupPost, 10), 1);
+        state.result = null;
+        renderPreCabinet(); saveSettings();
+      });
+    });
+    document.getElementById("add-lineup-post").addEventListener("click", function () {
+      var input = document.getElementById("new-lineup-post");
+      var name = input.value.trim() || "内閣府特命担当大臣";
+      if (name.indexOf("特命担当大臣") < 0) name = "内閣府特命担当大臣（" + name + "）";
+      state.cabinetLineup.push({ post: name, name: "", group: "ind" });
+      state.cabinetLineup = engine.sortCabinetPosts(state.cabinetLineup);
+      renderPreCabinet(); saveSettings();
+    });
+    document.getElementById("reset-lineup").addEventListener("click", function () {
+      state.cabinetLineup = engine.sortCabinetPosts(cloneLineup(engine.HISTORICAL_CABINET));
+      state.result = null;
+      renderPreCabinet(); saveSettings();
+    });
+  }
+
+  // ---- 首班指名 ----
+  var PM_LEADERS = {
+    dpj: "鳩山由紀夫", ldp: "麻生太郎", komei: "太田昭宏", jcp: "志位和夫",
+    your: "渡辺喜美", pnp: "亀井静香", nippon: "田中康夫", daichi: "鈴木宗男"
+  };
+  function electedMembers(result) {
+    // [{name, group, candidateId}] 小選挙区当選＋比例当選
+    var list = [], seen = {};
+    result.districtResults.forEach(function (dr) {
+      if (!dr.winner || seen[dr.winner.id]) return;
+      seen[dr.winner.id] = true;
+      list.push({ name: dr.winner.name, house: "衆",
+        partyName: groupById[engine.PARTY_TO_GROUP[dr.winner.party] || "shoha"].name,
+        caucus: "", constituency: dr.district.districtName,
+        group: engine.PARTY_TO_GROUP[dr.winner.party] || "shoha",
+        ability: engine.candidateAbility(data.profiles[dr.winner.id]),
+        candidateId: dr.winner.id });
+    });
+    Object.keys(result.prWinners).forEach(function (id) {
+      if (seen[id]) return;
+      seen[id] = true;
+      var w = result.prWinners[id];
+      list.push({ name: w.entry.name, house: "衆",
+        partyName: groupById[engine.PARTY_TO_GROUP[w.party] || "shoha"].name,
+        caucus: "", constituency: (data.profiles[id] || {}).districtName || "比例単独",
+        group: engine.PARTY_TO_GROUP[w.party] || "shoha",
+        ability: engine.candidateAbility(data.profiles[id]),
+        candidateId: id });
+    });
+    return list;
+  }
+  function senateTally() {
+    var tally = {};
+    GROUPS.forEach(function (g) { tally[g.id] = 0; });
+    data.senateMembers.forEach(function (m) {
+      var gid = MEMBER_PARTY_GROUP[m.party];
+      if (gid) tally[gid]++;
+    });
+    return tally;
+  }
+  function defaultPmVotes(result) {
+    var elected = electedMembers(result);
+    var votes = {};
+    GROUPS.forEach(function (g) {
+      var mine = elected.filter(function (m) { return m.group === g.id; });
+      if (!mine.length) return;
+      var leader = PM_LEADERS[g.id];
+      if (leader && mine.some(function (m) { return m.name === leader; })) {
+        votes[g.id] = leader;
+      } else {
+        mine.sort(function (a, b) {
+          var wa = (data.profiles[a.candidateId] || {}).houseWins || 0;
+          var wb = (data.profiles[b.candidateId] || {}).houseWins || 0;
+          return wb - wa;
+        });
+        votes[g.id] = mine[0].name;
+      }
+    });
+    return votes;
+  }
+
+  // 首班指名の得票グラフ: 候補者ごとに、投票政党の色で積み上げた横棒。
+  // breakdown は engine.pmElection の breakdown1 / runoffBreakdown。
+  function pmGraphHtml(title, breakdown, totalSeats, majority) {
+    if (!breakdown) return "";
+    var names = Object.keys(breakdown).sort(function (a, b) {
+      return breakdown[b].total - breakdown[a].total;
+    });
+    var html = "<h4>" + esc(title) + "（過半数" + majority + "票）</h4>" +
+      '<div class="pm-graph">';
+    names.forEach(function (name) {
+      var row = breakdown[name];
+      html += '<div class="pm-graph-row"><span class="pm-graph-name">' + esc(name) +
+        '</span><span class="pm-graph-bar">';
+      GROUPS.forEach(function (g) {
+        var v = row.byParty[g.id];
+        if (!v) return;
+        var pct = v / totalSeats * 100;
+        html += '<span class="pm-graph-seg" title="' + esc(g.name) + " " + v + '票" ' +
+          'style="background:' + g.color + ";color:" + (g.text || "#fff") +
+          ";width:" + pct + '%">' + (pct >= 4 ? v : "") + "</span>";
+      });
+      html += '<span class="pm-majority-line" style="left:' +
+        (majority / totalSeats * 100) + '%" title="過半数' + majority + '票"></span>';
+      html += '</span><span class="pm-graph-total">' + row.total + "票</span></div>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  // 首班指名の計算コンテキスト。首班指名画面と組閣画面で共有し、
+  // 勝者・勝者を指名した政党が組閣画面へ引き継がれる。
+  function pmContext() {
+    var r = runSimulation();
+    var elected = electedMembers(r);
+    var electedNames = {};
+    elected.forEach(function (m) { electedNames[m.name] = m; });
+    var defaults = defaultPmVotes(r);
+    GROUPS.forEach(function (g) {
+      if (!state.pmVotes[g.id] || !electedNames[state.pmVotes[g.id]]) {
+        if (defaults[g.id]) state.pmVotes[g.id] = defaults[g.id];
+        else delete state.pmVotes[g.id];
+      }
+    });
+    var houseTally = {}, sTally = senateTally();
+    GROUPS.forEach(function (g) { houseTally[g.id] = r.tally[g.id].total; });
+    var pm = engine.pmElection(houseTally, sTally, state.pmVotes, state.pmRunoffVotes);
+    return { result: r, elected: elected, houseTally: houseTally, senateTally: sTally, pm: pm };
+  }
+
+  function renderPm() {
+    var ctx = pmContext();
+    var r = ctx.result, elected = ctx.elected;
+    var houseTally = ctx.houseTally, sTally = ctx.senateTally, pm = ctx.pm;
+
+    function totalsText(totals) {
+      return Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; })
+        .map(function (n) { return esc(n) + " " + totals[n] + "票"; }).join("／") || "—";
+    }
+    var html = "<h3>首班指名選挙</h3>" +
+      "<p>政党ごとに投票先候補者を選択できます（当選議員から選択）。" +
+      "衆議院の過半数は241票、参議院は121票（定数242・欠員1）です。</p>" +
+      "<table><tr><th>政党</th><th class='num'>衆議院議席</th><th class='num'>参議院議席</th>" +
+      "<th>投票先候補者</th>" +
+      (pm.house.decisiveRound === 2 || pm.senate.decisiveRound === 2
+        ? "<th>決選投票の投票先（空欄＝第1回と同じ／脱落候補なら棄権）</th>" : "") +
+      "</tr>";
+    GROUPS.filter(function (g) { return houseTally[g.id] > 0 || sTally[g.id] > 0; })
+      .sort(function (a, b) { return houseTally[b.id] - houseTally[a.id]; })
+      .forEach(function (g) {
+        html += "<tr><td>" + partyTag(g.id) + "</td><td class='num'>" + houseTally[g.id] +
+          "</td><td class='num'>" + sTally[g.id] + "</td><td>" +
+          (state.pmVotes[g.id] ? "<strong>" + esc(state.pmVotes[g.id]) + "</strong> " : "（未選択） ") +
+          '<button data-pick-pm-vote="' + g.id + '">選択</button></td>';
+        if (pm.house.decisiveRound === 2 || pm.senate.decisiveRound === 2) {
+          html += "<td>" +
+            (state.pmRunoffVotes[g.id]
+              ? "<strong>" + esc(state.pmRunoffVotes[g.id]) + "</strong> " : "（第1回と同じ） ") +
+            '<button data-pick-pm-runoff="' + g.id + '">選択</button></td>';
+        }
+        html += "</tr>";
+      });
+    html += "</table>" +
+      "<p>衆議院 第1回投票: " + totalsText(pm.house.round1) +
+      (pm.house.runoff ? "<br>衆議院 決選投票（" + pm.house.finalists.map(esc).join(" vs ") +
+        "）: " + totalsText(pm.house.runoff) : "") +
+      "<br>参議院 第1回投票: " + totalsText(pm.senate.round1) +
+      (pm.senate.runoff ? "<br>参議院 決選投票（" + pm.senate.finalists.map(esc).join(" vs ") +
+        "）: " + totalsText(pm.senate.runoff) : "") +
+      "</p><p>首班指名の勝者: <strong>" + esc(pm.winner || "—") + "</strong>" +
+      (pm.house.winner !== pm.senate.winner
+        ? "（両院で結果が異なるため、憲法の規定により衆議院の議決が優先します）" : "") +
+      "<br>勝者を指名した政党（組閣の母体）: " +
+      (pm.nominatingParties.length
+        ? pm.nominatingParties.map(function (gid) { return partyTag(gid); }).join(" ")
+        : "—") + "</p>";
+    html += pmGraphHtml("衆議院 第1回投票", pm.house.breakdown1, 480, 241) +
+      (pm.house.runoffBreakdown
+        ? pmGraphHtml("衆議院 決選投票", pm.house.runoffBreakdown, 480, 241) : "") +
+      pmGraphHtml("参議院 第1回投票", pm.senate.breakdown1, 241, 121) +
+      (pm.senate.runoffBreakdown
+        ? pmGraphHtml("参議院 決選投票", pm.senate.runoffBreakdown, 241, 121) : "") +
+      '<p class="meta">棒の色は投票した政党の色、縦線は過半数ラインです。</p>' +
+      '<div class="toolbar"><button id="go-formation">組閣へ進む</button></div>';
+    var wrap = document.getElementById("pm-vote");
+    wrap.innerHTML = html;
+    document.getElementById("go-formation").addEventListener("click", function () {
+      document.querySelector('#tabs button[data-screen="formation"]').click();
+    });
+    wrap.querySelectorAll("[data-pick-pm-vote]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var gid = b.dataset.pickPmVote;
+        openPicker({
+          title: groupById[gid].name + " の投票先候補者を選択",
+          pool: elected,
+          onSelect: function (chosen) {
+            if (chosen) state.pmVotes[gid] = chosen.name;
+            else delete state.pmVotes[gid];
+            renderPm(); saveSettings();
+          }
+        });
+      });
+    });
+    wrap.querySelectorAll("[data-pick-pm-runoff]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var gid = b.dataset.pickPmRunoff;
+        openPicker({
+          title: groupById[gid].name + " の決選投票先を選択",
+          pool: elected,
+          onSelect: function (chosen) {
+            if (chosen) state.pmRunoffVotes[gid] = chosen.name;
+            else delete state.pmRunoffVotes[gid];
+            renderPm(); saveSettings();
+          }
+        });
+      });
+    });
+
+  }
+
+  function renderFormationScreen() {
+    var ctx = pmContext();
+    renderFormation(ctx.result, ctx.pm, ctx.elected);
+  }
+
+  function renderFormation(result, pm, elected) {
+    var eligible = {};
+    pm.nominatingParties.forEach(function (gid) { eligible[gid] = true; });
+    var pool = [];
+    elected.forEach(function (m) {
+      if (eligible[m.group]) pool.push(m);
+    });
+    data.senateMembers.forEach(function (m) {
+      var gid = MEMBER_PARTY_GROUP[m.party];
+      if (gid && eligible[gid]) {
+        pool.push({ name: m.name, house: "参", partyName: m.party,
+          caucus: m.group || "", constituency: m.constituency || "",
+          group: gid,
+          senateId: m.id,
+          ability: engine.memberAbility(m,
+            data.senateProfiles && data.senateProfiles[m.id], "senate") });
+      }
+    });
+    var poolNames = {};
+    pool.forEach(function (m) { poolNames[m.name] = true; });
+
+    if (!state.formationCabinet) {
+      // 組閣の初期リストは基本ポストのみ（国家公安委員会委員長・
+      // 内閣府特命担当大臣・その他の担当大臣は含めない。必要に応じて追加する）
+      state.formationCabinet = engine.formationDefaultCabinet();
+    }
+    state.formationCabinet = engine.sortCabinetPosts(state.formationCabinet);
+    // 制約外の選択は外す。首相ポストは勝者を初期値にする
+    state.formationCabinet.forEach(function (row) {
+      if (row.member && !poolNames[row.member]) row.member = "";
+      if (row.post === "内閣総理大臣" && pm.winner && poolNames[pm.winner]) {
+        row.member = pm.winner;
+      }
+    });
+
+    var html = "<h3>組閣</h3><p>勝者「" + esc(pm.winner || "—") + "」を指名した政党（" +
+      (pm.nominatingParties.map(function (gid) { return groupById[gid].name; }).join("・") || "—") +
+      "）の当選衆議院議員と参議院議員 " + pool.length + "人から閣僚を選べます。" +
+      "初期ポストは内閣総理大臣・副総理・各省大臣・内閣官房長官・復興大臣の基本15ポストのみで、" +
+      "国家公安委員会委員長・内閣府特命担当大臣・その他の担当大臣は下の欄から必要に応じて追加できます。" +
+      "同一人物を複数ポストに任命して兼任させることもできます。" +
+      "内閣府特命担当大臣は自由に創設できます。</p>" +
+      "<table><tr><th>ポスト</th><th>大臣</th><th></th></tr>";
+    state.formationCabinet.forEach(function (row, i) {
+      html += "<tr><td>" + esc(row.post) + "</td><td>" +
+        (row.member ? "<strong>" + esc(row.member) + "</strong> " : "（空席） ") +
+        '<button data-pick-formation="' + i + '">選択</button></td>' +
+        '<td><button data-remove-formation-post="' + i + '">ポスト削除</button></td></tr>';
+    });
+    html += "</table>" +
+      '<div class="toolbar"><input type="text" id="new-formation-post" ' +
+      'placeholder="国家公安委員会委員長／内閣府特命担当大臣（○○担当）など">' +
+      '<button id="add-formation-post">ポストを追加</button></div>';
+    var wrap = document.getElementById("cabinet-posts");
+    wrap.innerHTML = html;
+    wrap.querySelectorAll("[data-pick-formation]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = parseInt(b.dataset.pickFormation, 10);
+        openPicker({
+          title: state.formationCabinet[i].post + " を選択",
+          pool: pool,
+          assignments: otherPostsByName(state.formationCabinet, "member", i),
+          onSelect: function (chosen) {
+            state.formationCabinet[i].member = chosen ? chosen.name : "";
+            renderFormationScreen(); saveSettings();
+          }
+        });
+      });
+    });
+    wrap.querySelectorAll("[data-remove-formation-post]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.formationCabinet.splice(parseInt(b.dataset.removeFormationPost, 10), 1);
+        renderFormationScreen(); saveSettings();
+      });
+    });
+    document.getElementById("add-formation-post").addEventListener("click", function () {
+      var input = document.getElementById("new-formation-post");
+      var name = input.value.trim() || "内閣府特命担当大臣";
+      if (name.indexOf("大臣") < 0 && name.indexOf("委員長") < 0) {
+        name = "内閣府特命担当大臣（" + name + "）";
+      }
+      state.formationCabinet.push({ post: name, member: "" });
+      state.formationCabinet = engine.sortCabinetPosts(state.formationCabinet);
+      renderFormationScreen(); saveSettings();
+    });
+  }
+
+  renderPreCabinet();
+  bindSettings();
+})();

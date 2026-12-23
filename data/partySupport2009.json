@@ -1,0 +1,607 @@
+{
+ "title": "2009年衆院選 政党支持率・比例投票先とスライダー基準値",
+ "note": "政党支持率（support）と比例投票先（pr_intention）は別概念として区別して記録した。",
+ "displayGroups": {
+  "dpj": "民主党",
+  "ldp": "自民党",
+  "komei": "公明党",
+  "jcp": "共産党",
+  "sdp": "社民党",
+  "your": "みんなの党",
+  "pnp": "国民新党",
+  "nippon": "新党日本",
+  "daichi": "新党大地",
+  "hrp": "諸派",
+  "kaikakuClub": "諸派",
+  "honshitsu": "諸派",
+  "other": "諸派",
+  "ind": "無所属"
+ },
+ "partyNames": {
+  "dpj": "民主党",
+  "ldp": "自由民主党",
+  "komei": "公明党",
+  "jcp": "日本共産党",
+  "sdp": "社会民主党",
+  "your": "みんなの党",
+  "pnp": "国民新党",
+  "nippon": "新党日本",
+  "daichi": "新党大地",
+  "hrp": "幸福実現党",
+  "kaikakuClub": "改革クラブ",
+  "honshitsu": "新党本質",
+  "other": "諸派（その他）",
+  "ind": "無所属"
+ },
+ "polls": [
+  {
+   "id": "nhk-2009-08-mid-support",
+   "org": "NHK",
+   "kind": "support",
+   "dates": null,
+   "reported": "2009-08-18頃（実施日は確認できず）",
+   "values": {
+    "ldp": 25.7,
+    "dpj": 28.2,
+    "komei": 3.6,
+    "jcp": 3.6,
+    "sdp": 0.9,
+    "pnp": 0.2,
+    "your": 0.2
+   },
+   "noParty": 29.4,
+   "undecided": null,
+   "note": "新党日本・新党大地・幸福実現党・改革クラブ・新党本質は未公表。残り約8.2%はその他・未定等とみられるが内訳未確認。",
+   "source": "http://yomi.mobi/read.cgi/newsplus/tsushima_newsplus_1250552085/641-741",
+   "sourceNote": "NHK報道（2009-08-18）の転載。NHK公式ページは確認できず。"
+  },
+  {
+   "id": "asahi-2009-08-01-02-support",
+   "org": "朝日新聞",
+   "kind": "support",
+   "dates": "2009-08-01/02",
+   "reported": "2009-08-02",
+   "values": {
+    "ldp": 24,
+    "dpj": 26,
+    "komei": 4,
+    "jcp": 2,
+    "sdp": 1,
+    "pnp": 0,
+    "kaikakuClub": 0,
+    "nippon": 0,
+    "other": 0
+   },
+   "noParty": 30,
+   "undecided": 13,
+   "note": "整数%表示。みんなの党は結党（8/8）前で選択肢なし。幸福実現党・新党大地・新党本質は「その他の政党」に含まれるか未確認。undecidedは「答えない・分からない」。",
+   "source": "https://www.asahi.com/senkyo2009/news/TKY200908020173.html",
+   "sourceNote": "朝日新聞「世論調査―質問と回答〈8月1、2日実施〉」。"
+  },
+  {
+   "id": "asahi-2009-08-01-02-pr",
+   "org": "朝日新聞",
+   "kind": "pr_intention",
+   "dates": "2009-08-01/02",
+   "reported": "2009-08-02",
+   "values": {
+    "ldp": 22,
+    "dpj": 39,
+    "komei": 5,
+    "jcp": 3,
+    "sdp": 1,
+    "pnp": 0,
+    "kaikakuClub": 0,
+    "nippon": 0,
+    "other": 1
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "整数%表示。残り約29%は未定・答えない等（内訳は公表文で確認できず）。",
+   "source": "https://www.asahi.com/senkyo2009/news/TKY200908020173.html",
+   "sourceNote": "朝日新聞「世論調査―質問と回答〈8月1、2日実施〉」。"
+  },
+  {
+   "id": "asahi-2009-07-18-19-support",
+   "org": "朝日新聞",
+   "kind": "support",
+   "dates": "2009-07-18/19",
+   "reported": "2009-07-19",
+   "values": {
+    "ldp": 20,
+    "dpj": 31,
+    "komei": 3,
+    "jcp": 2,
+    "sdp": 1,
+    "pnp": 0,
+    "kaikakuClub": 0,
+    "nippon": 0,
+    "other": 0
+   },
+   "noParty": 35,
+   "undecided": 8,
+   "note": "整数%表示。8/1-2調査の前回値として公表。解散（7/21）直前の調査。",
+   "source": "https://www.asahi.com/senkyo2009/news/TKY200908020173.html",
+   "sourceNote": "朝日新聞「世論調査―質問と回答〈8月1、2日実施〉」の前回値。"
+  },
+  {
+   "id": "asahi-2009-07-18-19-pr",
+   "org": "朝日新聞",
+   "kind": "pr_intention",
+   "dates": "2009-07-18/19",
+   "reported": "2009-07-19",
+   "values": {
+    "ldp": 19,
+    "dpj": 42,
+    "komei": 4,
+    "jcp": 4,
+    "sdp": 1,
+    "pnp": 1,
+    "kaikakuClub": 0,
+    "nippon": 0,
+    "other": 1
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "整数%表示。8/1-2調査の前回値として公表。",
+   "source": "https://www.asahi.com/senkyo2009/news/TKY200908020173.html",
+   "sourceNote": "朝日新聞「世論調査―質問と回答〈8月1、2日実施〉」の前回値。"
+  },
+  {
+   "id": "kyodo-2009-08-08-09-pr",
+   "org": "共同通信",
+   "kind": "pr_intention",
+   "dates": "2009-08-08/09",
+   "reported": "2009-08-10",
+   "values": {
+    "dpj": 34.1,
+    "ldp": 13.3,
+    "komei": 3.8,
+    "jcp": 3.6,
+    "sdp": 1.4,
+    "pnp": 0.7
+   },
+   "noParty": null,
+   "undecided": 38.0,
+   "note": "みんなの党（8/8結党）・新党日本等は未公表。",
+   "source": "https://www.thefreelibrary.com/LEAD%3a+DPJ+widens+lead+over+LDP+in+latest+Kyodo+survey+on+general...-a0205636891",
+   "sourceNote": "共同通信英文配信の転載。"
+  },
+  {
+   "id": "kyodo-2009-08-15-16-pr",
+   "org": "共同通信",
+   "kind": "pr_intention",
+   "dates": "2009-08-15/16",
+   "reported": "2009-08-17頃",
+   "values": {
+    "dpj": 32.6,
+    "ldp": 16.5,
+    "komei": 4.9,
+    "jcp": 3.8,
+    "sdp": 1.1,
+    "pnp": 0.9,
+    "your": 0.7,
+    "nippon": 0.2,
+    "kaikakuClub": 0
+   },
+   "noParty": null,
+   "undecided": 35.1,
+   "note": "幸福実現党・新党大地・新党本質は未公表。",
+   "source": "https://wikileaks.jcvignoli.com/cable_09TOKYO1897/?hl=Iraq",
+   "sourceNote": "東京新聞2009-08-18付の共同通信調査記事要約（米大使館公電経由）。"
+  },
+  {
+   "id": "kyodo-2009-08-26-27-pr",
+   "org": "共同通信",
+   "kind": "pr_intention",
+   "dates": "2009-08-26/27",
+   "reported": "2009-08-28",
+   "values": {
+    "dpj": 35.9,
+    "ldp": 17.9,
+    "komei": 5.2,
+    "jcp": 3.9,
+    "sdp": 2.2,
+    "pnp": 0.3,
+    "your": 1.0,
+    "kaikakuClub": 0.1,
+    "nippon": 0.1
+   },
+   "noParty": null,
+   "undecided": 30.9,
+   "note": "投開票直前の最終調査。幸福実現党・新党大地・新党本質は未公表。",
+   "source": "https://www.thefreelibrary.com/DPJ+enjoys+twice+as+much+support+as+LDP%3a+Kyodo+poll.-a0207538144",
+   "sourceNote": "共同通信英文配信の転載。"
+  },
+  {
+   "id": "sankei-fnn-2009-08-08-09-support",
+   "org": "産経新聞・FNN",
+   "kind": "support",
+   "dates": "2009-08-08/09",
+   "reported": "2009-08-11",
+   "values": {
+    "dpj": 31.1,
+    "ldp": 22.0
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "確認できたのは民主・自民のみ。",
+   "source": "https://wikileaks.jcvignoli.com/cable_09TOKYO1825",
+   "sourceNote": "産経新聞2009-08-11付記事要約（米大使館公電経由）。"
+  },
+  {
+   "id": "sankei-fnn-2009-08-08-09-pr",
+   "org": "産経新聞・FNN",
+   "kind": "pr_intention",
+   "dates": "2009-08-08/09",
+   "reported": "2009-08-11",
+   "values": {
+    "dpj": 44.6,
+    "ldp": 25.4
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "確認できたのは民主・自民のみ。",
+   "source": "https://wikileaks.jcvignoli.com/cable_09TOKYO1825",
+   "sourceNote": "産経新聞2009-08-11付記事要約（米大使館公電経由）。"
+  },
+  {
+   "id": "mainichi-2009-08-26-27-support",
+   "org": "毎日新聞",
+   "kind": "support",
+   "dates": "2009-08-26/27",
+   "reported": "2009-08-28",
+   "values": {
+    "dpj": 39,
+    "ldp": 20
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "整数%表示。確認できたのは民主・自民のみ。実施日は「水・木実施」との報道から8/26-27と推定。",
+   "source": "https://wikileaks.org/plusd/cables/09TOKYO1983_a.html",
+   "sourceNote": "毎日新聞2009-08-28付記事要約（米大使館公電経由）。"
+  },
+  {
+   "id": "mainichi-2009-08-26-27-pr",
+   "org": "毎日新聞",
+   "kind": "pr_intention",
+   "dates": "2009-08-26/27",
+   "reported": "2009-08-28",
+   "values": {
+    "dpj": 44,
+    "ldp": 21
+   },
+   "noParty": null,
+   "undecided": null,
+   "note": "整数%表示。確認できたのは民主・自民のみ。実施日は推定（上記参照）。",
+   "source": "https://wikileaks.org/plusd/cables/09TOKYO1983_a.html",
+   "sourceNote": "毎日新聞2009-08-28付記事要約（米大使館公電経由）。"
+  }
+ ],
+ "actualPrVoteShare": {
+  "dpj": 42.411,
+  "ldp": 26.73,
+  "komei": 11.445,
+  "jcp": 7.026,
+  "sdp": 4.272,
+  "your": 4.271,
+  "pnp": 1.733,
+  "nippon": 0.751,
+  "daichi": 0.615,
+  "hrp": 0.653,
+  "kaikakuClub": 0.083,
+  "honshitsu": 0.011,
+  "other": 0.0,
+  "ind": 0.0
+ },
+ "recommendedBaseline": {
+  "kind": "calibrated_actual_pr_share",
+  "description": "スライダーの基準点（増減ゼロ）では実際の比例得票率を使い、史実の議席配分を再現する。支持率スライダーを動かした場合は、基準支持率からの変化率を実際の得票率に掛ける。",
+  "reason": "世論調査の支持率・比例投票先をそのまま使うと史実の議席にならない（validation参照）。支持政党なし・未定が3割前後いて投票先が調査時点で決まっておらず、支持率と実際の投票行動も乖離する（例: NHK支持率では民主28.2・自民25.7と拮抗するが、実際の比例得票率は民主42.4・自民26.7）。基準点を史実に校正し、スライダーはそこからの増減として扱うのがシミュレーターとして一貫する（2012年版と同じ方針）。",
+  "values": {
+   "dpj": 42.411,
+   "ldp": 26.73,
+   "komei": 11.445,
+   "jcp": 7.026,
+   "sdp": 4.272,
+   "your": 4.271,
+   "pnp": 1.733,
+   "nippon": 0.751,
+   "daichi": 0.615,
+   "hrp": 0.653,
+   "kaikakuClub": 0.083,
+   "honshitsu": 0.011,
+   "other": 0.0,
+   "ind": 0.0
+  },
+  "sliderReferenceSupport": {
+   "pollId": "nhk-2009-08-mid-support",
+   "description": "スライダーの初期表示に使う当時の政党支持率（NHK、2009年8月中旬報道）。未公表の政党はnull。",
+   "values": {
+    "dpj": 28.2,
+    "ldp": 25.7,
+    "komei": 3.6,
+    "jcp": 3.6,
+    "sdp": 0.9,
+    "your": 0.2,
+    "pnp": 0.2,
+    "nippon": null,
+    "daichi": null,
+    "hrp": null,
+    "kaikakuClub": null,
+    "honshitsu": null,
+    "other": null,
+    "ind": null
+   },
+   "noParty": 29.4
+  },
+  "calibrationFactorFromSupport": {
+   "dpj": 0.939,
+   "ldp": 0.649,
+   "komei": 1.984,
+   "jcp": 1.218,
+   "sdp": 2.967,
+   "your": 13.347,
+   "pnp": 5.416,
+   "nippon": null,
+   "daichi": null,
+   "hrp": null,
+   "kaikakuClub": null,
+   "honshitsu": null,
+   "other": null,
+   "ind": null
+  }
+ },
+ "validation": {
+  "a_actualSharePrSeats": {
+   "dpj": 87,
+   "ldp": 55,
+   "daichi": 1,
+   "komei": 21,
+   "jcp": 9,
+   "sdp": 4,
+   "hrp": 0,
+   "honshitsu": 0,
+   "your": 3,
+   "pnp": 0,
+   "nippon": 0,
+   "kaikakuClub": 0
+  },
+  "historicalPrSeats": {
+   "dpj": 87,
+   "ldp": 55,
+   "daichi": 1,
+   "komei": 21,
+   "jcp": 9,
+   "sdp": 4,
+   "hrp": 0,
+   "honshitsu": 0,
+   "your": 3,
+   "pnp": 0,
+   "nippon": 0,
+   "kaikakuClub": 0
+  },
+  "historicalSmdSeats": {
+   "dpj": 221,
+   "ldp": 64,
+   "ind": 6,
+   "your": 2,
+   "sdp": 3,
+   "nippon": 1,
+   "pnp": 3
+  },
+  "pollBased": {
+   "nhk-2009-08-mid-support": {
+    "normalized": {
+     "ldp": 41.19,
+     "dpj": 45.19,
+     "komei": 5.77,
+     "jcp": 5.77,
+     "sdp": 1.44,
+     "pnp": 0.32,
+     "your": 0.32
+    },
+    "scaleFactors": {
+     "dpj": 1.066,
+     "ldp": 1.541,
+     "komei": 0.504,
+     "jcp": 0.821,
+     "sdp": 0.337,
+     "your": 0.075,
+     "pnp": 0.185,
+     "nippon": 1.0,
+     "daichi": 1.0,
+     "hrp": 1.0,
+     "kaikakuClub": 1.0,
+     "honshitsu": 1.0,
+     "other": 1.0,
+     "ind": 1.0
+    },
+    "b_prSeatsUniform": {
+     "dpj": 84,
+     "ldp": 82,
+     "komei": 7,
+     "jcp": 7
+    },
+    "c_smdSeatsScaled": {
+     "dpj": 106,
+     "ldp": 188,
+     "your": 1,
+     "ind": 4,
+     "nippon": 1
+    }
+   },
+   "asahi-2009-08-01-02-support": {
+    "normalized": {
+     "ldp": 42.11,
+     "dpj": 45.61,
+     "komei": 7.02,
+     "jcp": 3.51,
+     "sdp": 1.75,
+     "pnp": 0.0,
+     "kaikakuClub": 0.0,
+     "nippon": 0.0,
+     "other": 0.0
+    },
+    "scaleFactors": {
+     "dpj": 1.075,
+     "ldp": 1.575,
+     "komei": 0.613,
+     "jcp": 0.5,
+     "sdp": 0.41,
+     "your": 1.0,
+     "pnp": 0.0,
+     "nippon": 0.0,
+     "daichi": 1.0,
+     "hrp": 1.0,
+     "kaikakuClub": 0.0,
+     "honshitsu": 1.0,
+     "other": 1.0,
+     "ind": 1.0
+    },
+    "b_prSeatsUniform": {
+     "dpj": 86,
+     "ldp": 85,
+     "komei": 8,
+     "jcp": 1
+    },
+    "c_smdSeatsScaled": {
+     "dpj": 104,
+     "ldp": 189,
+     "your": 2,
+     "ind": 4,
+     "komei": 1
+    }
+   },
+   "asahi-2009-08-01-02-pr": {
+    "normalized": {
+     "ldp": 30.99,
+     "dpj": 54.93,
+     "komei": 7.04,
+     "jcp": 4.23,
+     "sdp": 1.41,
+     "pnp": 0.0,
+     "kaikakuClub": 0.0,
+     "nippon": 0.0,
+     "other": 1.41
+    },
+    "scaleFactors": {
+     "dpj": 1.295,
+     "ldp": 1.159,
+     "komei": 0.615,
+     "jcp": 0.602,
+     "sdp": 0.33,
+     "your": 1.0,
+     "pnp": 0.0,
+     "nippon": 0.0,
+     "daichi": 1.0,
+     "hrp": 1.0,
+     "kaikakuClub": 0.0,
+     "honshitsu": 1.0,
+     "other": 1.0,
+     "ind": 1.0
+    },
+    "b_prSeatsUniform": {
+     "dpj": 97,
+     "ldp": 68,
+     "komei": 10,
+     "jcp": 5
+    },
+    "c_smdSeatsScaled": {
+     "dpj": 243,
+     "ldp": 50,
+     "your": 2,
+     "ind": 4,
+     "komei": 1
+    }
+   },
+   "kyodo-2009-08-15-16-pr": {
+    "normalized": {
+     "dpj": 53.71,
+     "ldp": 27.18,
+     "komei": 8.07,
+     "jcp": 6.26,
+     "sdp": 1.81,
+     "pnp": 1.48,
+     "your": 1.15,
+     "nippon": 0.33,
+     "kaikakuClub": 0.0
+    },
+    "scaleFactors": {
+     "dpj": 1.266,
+     "ldp": 1.017,
+     "komei": 0.705,
+     "jcp": 0.891,
+     "sdp": 0.424,
+     "your": 0.269,
+     "pnp": 0.854,
+     "nippon": 0.439,
+     "daichi": 1.0,
+     "hrp": 1.0,
+     "kaikakuClub": 0.0,
+     "honshitsu": 1.0,
+     "other": 1.0,
+     "ind": 1.0
+    },
+    "b_prSeatsUniform": {
+     "dpj": 97,
+     "ldp": 60,
+     "komei": 15,
+     "jcp": 8
+    },
+    "c_smdSeatsScaled": {
+     "dpj": 255,
+     "ldp": 36,
+     "your": 1,
+     "ind": 4,
+     "komei": 1,
+     "pnp": 3
+    }
+   },
+   "kyodo-2009-08-26-27-pr": {
+    "normalized": {
+     "dpj": 53.9,
+     "ldp": 26.88,
+     "komei": 7.81,
+     "jcp": 5.86,
+     "sdp": 3.3,
+     "pnp": 0.45,
+     "your": 1.5,
+     "kaikakuClub": 0.15,
+     "nippon": 0.15
+    },
+    "scaleFactors": {
+     "dpj": 1.271,
+     "ldp": 1.006,
+     "komei": 0.682,
+     "jcp": 0.834,
+     "sdp": 0.772,
+     "your": 0.351,
+     "pnp": 0.26,
+     "nippon": 0.2,
+     "daichi": 1.0,
+     "hrp": 1.0,
+     "kaikakuClub": 1.807,
+     "honshitsu": 1.0,
+     "other": 1.0,
+     "ind": 1.0
+    },
+    "b_prSeatsUniform": {
+     "dpj": 98,
+     "ldp": 59,
+     "komei": 15,
+     "jcp": 7,
+     "sdp": 1
+    },
+    "c_smdSeatsScaled": {
+     "dpj": 255,
+     "ldp": 37,
+     "ind": 5,
+     "your": 1,
+     "komei": 1,
+     "sdp": 1
+    }
+   }
+  }
+ }
+}
