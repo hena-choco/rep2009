@@ -71,7 +71,8 @@
     return {
       // version 3: 大臣ポストは1ポスト1行で、同一人物の複数行は兼任。
       // version 2以前の結合ポスト表記は読み込み時に分割して移行する。
-      version: 3, support: state.support,
+      // version 4: 首班指名で連立相手は連立の首相候補をデフォルトで指名する。
+      version: 4, support: state.support,
       withdrawn: state.withdrawn, placement: state.placement,
       partyOverrides: state.partyOverrides, extraCandidates: state.extraCandidates,
       prDisabled: state.prDisabled, prRanks: state.prRanks, prOrder: state.prOrder,
@@ -119,6 +120,14 @@
     state.cabinetLineup = engine.sortCabinetPosts(state.cabinetLineup);
     state.pmVotes = c.pmVotes || {};
     state.pmRunoffVotes = c.pmRunoffVotes || {};
+    // version 3以前は連立相手の投票先デフォルトが自党候補だったため、
+    // 保存済みの連立相手の投票先を破棄して新デフォルト（連立の首相候補）を
+    // 適用する。手動で選び直せばその選択が保存される。
+    if (!(typeof c.version === "number" && c.version >= 4)) {
+      Object.keys(engine.PM_COALITION_DEFAULTS || {}).forEach(function (gid) {
+        delete state.pmVotes[gid];
+      });
+    }
     var formation = c.formationCabinet || c.cabinet || null;
     state.formationCabinet = Array.isArray(formation)
       ? engine.sortCabinetPosts(maybeExpand(formation)) : formation;
@@ -1277,6 +1286,8 @@
     ["picker-search", "picker-constituency", "picker-ability-min", "picker-ability-max"]
       .forEach(function (id) { document.getElementById(id).value = ""; });
     document.getElementById("picker-house").value = "";
+    document.getElementById("picker-party").value = "";
+    document.getElementById("picker-caucus").value = "";
     document.getElementById("picker-sort").value = "ability-desc";
     document.getElementById("picker-modal").classList.remove("hidden");
     renderPickerList();
@@ -1503,6 +1514,11 @@
     GROUPS.forEach(function (g) {
       var mine = elected.filter(function (m) { return m.group === g.id; });
       if (!mine.length) return;
+      var coalitionLeader = (engine.PM_COALITION_DEFAULTS || {})[g.id];
+      if (coalitionLeader && elected.some(function (m) { return m.name === coalitionLeader; })) {
+        votes[g.id] = coalitionLeader;
+        return;
+      }
       var leader = PM_LEADERS[g.id];
       if (leader && mine.some(function (m) { return m.name === leader; })) {
         votes[g.id] = leader;

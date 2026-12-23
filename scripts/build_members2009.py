@@ -587,6 +587,25 @@ def build_profiles(senate):
             if name in by17:
                 reading = (by17[name].get("reading") or "").replace(" ", "") or None
                 education = by17[name].get("education")
+        # 2012/2017年版衆院候補者プロフィールでも読み・学歴のみ補完
+        # （朝日2004参院選の詳細ページ本文は画像のため取得できない）
+        if reading is None or education is None:
+            for cand_path in (
+                HOME / "workspace/codex-rep2012-complete/data/candidateProfiles2012.json",
+                HOME / "workspace/codex-rep2017-complete/data/candidateProfiles2017.json",
+            ):
+                if not cand_path.exists():
+                    continue
+                by_cand = {v["name"]: v
+                           for v in json.loads(cand_path.read_text()).values()}
+                src = by_cand.get(name)
+                if src:
+                    if reading is None:
+                        reading = (src.get("reading") or "").replace(" ", "") or None
+                    if education is None:
+                        education = src.get("education")
+                if reading is not None and education is not None:
+                    break
         wins = 1 if status == "新" else None
         if p12 and p12["electionYear"] == 2010:
             reading = p12["reading"]

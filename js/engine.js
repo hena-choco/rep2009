@@ -26,7 +26,7 @@
  *   2007参院選（2013年改選組）の候補者詳細が出典で、略歴は当該選挙時点。
  *   解散前衆院議員のうち2009年不出馬でプロフィールがない議員は
  *   現職平均の当選5回で代替する。
- *   校正定数は721人の経験スコアの平均21.919・標準偏差6.844。
+ *   校正定数は解散前衆参719人の経験スコアの平均21.535・標準偏差7.466。
  *   候補者にも同じ尺度を適用する（新人候補は平均より低くなる）。
  *
  * 解散前の内閣布陣の補正（cabinetFactors / 閣僚本人の選挙区補正）:
@@ -67,6 +67,11 @@
     your: "your", pnp: "pnp", nippon: "nippon", daichi: "daichi",
     hrp: "hrp", kaikakuClub: "shoha", honshitsu: "shoha", other: "shoha", ind: "ind"
   };
+
+  // 首班指名のデフォルト投票先（連立相手は連立の首相候補を指名する）。
+  // 2009年は民主党・社民党・国民新党の連立で、社民・国民新とも鳩山由紀夫を指名した。
+  // 以前は各党とも自党候補がデフォルトだったため、連立相手が組閣母体に入らなかった。
+  var PM_COALITION_DEFAULTS = { sdp: "鳩山由紀夫", pnp: "鳩山由紀夫" };
 
   function correction(candidate, profile) {
     var c = 1.0;
@@ -119,7 +124,7 @@
     { post: "内閣府特命担当大臣（男女共同参画）", name: "小渕優子", group: "ldp", candidateId: "gunma-5-3" }
   ];
 
-  // 閣僚エントリの人物キー。衆参721人の氏名に重複はないため氏名を主キーとし、
+  // 閣僚エントリの人物キー。衆参719人の氏名に重複はないため氏名を主キーとし、
   // 氏名がない場合は候補者ID・参院IDで識別する。空席は null。
   function ministerKey(entry) {
     if (!entry) return null;
@@ -243,7 +248,7 @@
   }
 
   // ---- 能力値（平均100・標準偏差15のIQ類似尺度）----
-  var ABILITY_CALIBRATION = { meanRaw: 17.6949930458972, sdRaw: 5.9366055185939945 };
+  var ABILITY_CALIBRATION = { meanRaw: 21.534770514603746, sdRaw: 7.465836025662429 };
 
   function careerTier(career) {
     var c = career || "";
@@ -758,6 +763,7 @@
     cabinetFactors: cabinetFactors,
     ministerDistrictFactors: ministerDistrictFactors,
     pmElection: pmElection,
+    PM_COALITION_DEFAULTS: PM_COALITION_DEFAULTS,
     simulate: simulate
   };
   global.SimEngine = api;

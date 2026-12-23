@@ -284,7 +284,7 @@
  "senate-015": {
   "senateId": "senate-015",
   "name": "富岡由紀夫",
-  "reading": null,
+  "reading": "とみおか　ゆきお",
   "ageAtElection": 40,
   "electionYear": 2004,
   "partyShortAtElection": "民主",
@@ -293,13 +293,13 @@
   "statusAtElection": "新",
   "senateWins": 1,
   "career": "〈元〉富士銀行員",
-  "education": null,
+  "education": "早大",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/el_kouho_senkyoku.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-016": {
   "senateId": "senate-016",
@@ -508,7 +508,7 @@
  "senate-026": {
   "senateId": "senate-026",
   "name": "浅尾慶一郎",
-  "reading": null,
+  "reading": "あさおけいいちろう",
   "ageAtElection": 40,
   "electionYear": 2004,
   "partyShortAtElection": "民主",
@@ -517,13 +517,13 @@
   "statusAtElection": "現",
   "senateWins": null,
   "career": "〈元〉興銀行員",
-  "education": null,
+  "education": "米スタンフォード大院",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/el_kouho_senkyoku.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-027": {
   "senateId": "senate-027",
@@ -1328,7 +1328,7 @@
  "senate-066": {
   "senateId": "senate-066",
   "name": "犬塚直史",
-  "reading": null,
+  "reading": "いぬづかただし",
   "ageAtElection": 49,
   "electionYear": 2004,
   "partyShortAtElection": "民主",
@@ -1337,13 +1337,13 @@
   "statusAtElection": "新",
   "senateWins": 1,
   "career": "米ホテル会社長",
-  "education": null,
+  "education": "米ダラス大院",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/el_kouho_senkyoku.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-067": {
   "senateId": "senate-067",
@@ -1734,7 +1734,7 @@
  "senate-086": {
   "senateId": "senate-086",
   "name": "円より子",
-  "reading": null,
+  "reading": "まどかよりこ",
   "ageAtElection": null,
   "electionYear": 2004,
   "partyShortAtElection": "民主",
@@ -1743,13 +1743,13 @@
   "statusAtElection": "現",
   "senateWins": null,
   "career": null,
-  "education": null,
+  "education": "津田塾大",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/search_aiueo.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-087": {
   "senateId": "senate-087",
@@ -1874,7 +1874,7 @@
  "senate-093": {
   "senateId": "senate-093",
   "name": "秋元司",
-  "reading": null,
+  "reading": "あきもとつかさ",
   "ageAtElection": null,
   "electionYear": 2004,
   "partyShortAtElection": "自民",
@@ -1883,13 +1883,13 @@
   "statusAtElection": "新",
   "senateWins": 1,
   "career": null,
-  "education": null,
+  "education": "大東大",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/search_aiueo.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-094": {
   "senateId": "senate-094",
@@ -2296,7 +2296,7 @@
  "senate-114": {
   "senateId": "senate-114",
   "name": "鰐淵洋子",
-  "reading": null,
+  "reading": "わにぶちようこ",
   "ageAtElection": null,
   "electionYear": 2004,
   "partyShortAtElection": "公明",
@@ -2305,13 +2305,13 @@
   "statusAtElection": "新",
   "senateWins": 1,
   "career": null,
-  "education": null,
+  "education": "創価女短大",
   "birthplace": null,
   "localExperience": [],
   "policy": null,
-  "source": "朝日新聞2004参院選候補者一覧",
+  "source": "朝日新聞2004参院選候補者一覧＋朝日新聞2010参院選（2012年版経由）",
   "sourceUrl": "https://www.asahi.com/2004senkyo/kouho/search_aiueo.html",
-  "note": "読み・学歴は朝日2004年詳細ページ本文が取得できず未収録"
+  "note": null
  },
  "senate-115": {
   "senateId": "senate-115",

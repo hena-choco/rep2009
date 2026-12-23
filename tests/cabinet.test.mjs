@@ -183,6 +183,19 @@ check("投票先変更で組閣の母体が変わる",
   pm2.nominatingParties.includes("dpj") && pm2.nominatingParties.includes("komei"),
   JSON.stringify(pm2.nominatingParties));
 
+// 連立デフォルト: 社民党・国民新党は鳩山由紀夫を指名し、民主＋社民＋国民新が組閣母体
+check("首班指名デフォルト: 社民・国民新は鳩山由紀夫を指名",
+  engine.PM_COALITION_DEFAULTS.sdp === "鳩山由紀夫" &&
+  engine.PM_COALITION_DEFAULTS.pnp === "鳩山由紀夫",
+  JSON.stringify(engine.PM_COALITION_DEFAULTS));
+const pmCoalition = engine.pmElection(houseTally, senateTally,
+  { ...votes, ...engine.PM_COALITION_DEFAULTS }, {});
+check("連立指名: 鳩山由紀夫318票・組閣母体は民主＋社民＋国民新",
+  pmCoalition.winner === "鳩山由紀夫" &&
+  pmCoalition.house.round1["鳩山由紀夫"] === 318 &&
+  ["dpj", "sdp", "pnp"].every((g) => pmCoalition.nominatingParties.includes(g)),
+  JSON.stringify(pmCoalition.nominatingParties));
+
 // 決選投票: 過半数に届かない場合は上位2名で相対多数
 const pm3 = engine.pmElection(
   { ldp: 200, dpj: 150, your: 130 }, { ldp: 80, dpj: 90, your: 71 },
@@ -206,11 +219,11 @@ const abilities = [
 ];
 // 参院プロフィールの充足率
 const senateProfiles = Object.values(data.senateProfiles || {});
-check("参院プロフィール241人分（略歴215人、読み184人、学歴182人、当選回数205人）",
+check("参院プロフィール241人分（略歴215人、読み190人、学歴188人、当選回数205人）",
   senateProfiles.length === 241 &&
   senateProfiles.filter((p) => p.career).length === 215 &&
-  senateProfiles.filter((p) => p.reading).length === 184 &&
-  senateProfiles.filter((p) => p.education).length === 182 &&
+  senateProfiles.filter((p) => p.reading).length === 190 &&
+  senateProfiles.filter((p) => p.education).length === 188 &&
   senateProfiles.filter((p) => typeof p.senateWins === "number").length === 205,
   `(n=${senateProfiles.length})`);
 const mean = abilities.reduce((a, b) => a + b, 0) / abilities.length;
