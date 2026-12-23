@@ -165,20 +165,31 @@ check("固定0%なら変化率そのまま、固定100%なら変化率によら�
     total(indDoubled) === 480 && total(shohaDoubled) === 480);
 }
 
-// 4. 思想座標の初期値
-check("座標初期値: 自民(-1,+2,+4,-3)・民主(+3,+1,-1,+2)",
-  JSON.stringify(engine.PARTY_COORDINATES.ldp) === "[-1,2,4,-3]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.dpj) === "[3,1,-1,2]");
-check("座標初期値: 公明・共産・社民・みんな",
-  JSON.stringify(engine.PARTY_COORDINATES.komei) === "[2,1,-1,1]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.jcp) === "[5,4,-5,4]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.sdp) === "[4,3,-5,5]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.your) === "[-4,-5,2,0]");
-check("座標初期値: 国民新・新党日本・新党大地・幸福実現",
-  JSON.stringify(engine.PARTY_COORDINATES.pnp) === "[2,5,2,-3]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.nippon) === "[3,2,-1,2]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.daichi) === "[2,4,-1,0]" &&
-  JSON.stringify(engine.PARTY_COORDINATES.hrp) === "[-4,-4,5,-5]");
+// 4. 思想座標の初期値（5軸）
+check("軸ラベル: 経済・市場介入・安全保障・価値観・エネルギー",
+  JSON.stringify(engine.COORDINATE_AXES.map((a) => a.label)) ===
+    '["経済","市場介入","安全保障","価値観","エネルギー"]' &&
+  JSON.stringify(engine.COORDINATE_AXES.map((a) => [a.negative, a.positive])) ===
+    '[["市場重視","再分配"],["民間主導","国家主導"],["護憲","改憲"],' +
+    '["保守","リベラル"],["原発推進","脱原発"]]');
+check("座標初期値: 自民(-1,+2,+4,-3,-4)・民主(+3,+1,-1,+2,-3)",
+  JSON.stringify(engine.PARTY_COORDINATES.ldp) === "[-1,2,4,-3,-4]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.dpj) === "[3,1,-1,2,-3]");
+check("座標初期値: 公明・共産・社民・みんな（エネルギー軸含む）",
+  JSON.stringify(engine.PARTY_COORDINATES.komei) === "[2,1,-1,1,-2]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.jcp) === "[5,4,-5,4,3]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.sdp) === "[4,3,-5,5,5]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.your) === "[-4,-5,2,0,-2]");
+check("座標初期値: 国民新・新党日本・新党大地・幸福実現（エネルギー軸含む）",
+  JSON.stringify(engine.PARTY_COORDINATES.pnp) === "[2,5,2,-3,-3]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.nippon) === "[3,2,-1,2,2]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.daichi) === "[2,4,-1,0,-2]" &&
+  JSON.stringify(engine.PARTY_COORDINATES.hrp) === "[-4,-4,5,-5,-5]");
+check("全政党の座標が5軸で、旧4軸上書きにはエネルギー初期値が補われる",
+  Object.values(engine.PARTY_COORDINATES).every((c) => c.length === 5) &&
+  approx(engine.transferRate("dpj", "sdp", {
+    coordinates: { dpj: [3, 1, -1, 2], sdp: [4, 3, -5, 5] }
+  }), engine.transferRate("dpj", "sdp")));
 check("無所属・諸派には座標がない",
   !engine.PARTY_COORDINATES.ind && !engine.PARTY_COORDINATES.shoha);
 
@@ -186,13 +197,15 @@ check("無所属・諸派には座標がない",
 {
   const d = engine.transferRateDetail("dpj", "sdp");
   console.log(`  民主→社民: 距離${d.distance.toFixed(2)} 基礎${d.baseRate.toFixed(1)}% +連立${d.bonus} = ${d.rate.toFixed(1)}%`);
-  check("民主→社民 約72%（連立ボーナス込み）", approx(d.rate, 71.86, 0.1));
-  check("自民→公明 約62%（連立ボーナス込み）",
-    approx(engine.transferRate("ldp", "komei"), 62.03, 0.1));
-  check("民主→共産 約55%（ボーナスなし）",
-    approx(engine.transferRate("dpj", "jcp"), 55.32, 0.1));
-  check("自民→民主 約41%（距離が大きいほど低い）",
-    approx(engine.transferRate("ldp", "dpj"), 40.82, 0.1));
+  check("民主→社民 約53%（5軸・連立ボーナス込み）", approx(d.rate, 53.00, 0.1));
+  check("自民→公明 約65%（5軸・連立ボーナス込み）",
+    approx(engine.transferRate("ldp", "komei"), 65.08, 0.1));
+  check("自民→共産 約17%（5軸・ボーナスなし）",
+    approx(engine.transferRate("ldp", "jcp"), 17.14, 0.1));
+  check("民主→共産 約45%（ボーナスなし）",
+    approx(engine.transferRate("dpj", "jcp"), 45.31, 0.1));
+  check("自民→民主 約46%（距離が大きいほど低い）",
+    approx(engine.transferRate("ldp", "dpj"), 45.63, 0.1));
   check("同政党内は90%", engine.transferRate("dpj", "dpj") === 90 &&
     engine.transferRate("hrp", "hrp") === 90);
   check("無所属・諸派が関わる場合は一律30%",
@@ -234,9 +247,9 @@ check("無所属・諸派には座標がない",
   console.log(`  岩手第4区: 社民 ${toShare.toFixed(1)}% → ${row.share.toFixed(1)}%（移転分 ${row.transferIn.toFixed(1)}%）`);
   check("自動計算の移転率で相手に上乗せされる", approx(row.share, expected, 0.01));
   const dr = moved.districtResults.find((x) => x.district.districtId === districtId);
-  check("移転記録が残る（自動計算・約72%）",
+  check("移転記録が残る（自動計算・約53%）",
     dr.transfers.length === 1 && dr.transfers[0].auto === true &&
-    approx(dr.transfers[0].rate, 71.86, 0.1));
+    approx(dr.transfers[0].rate, 53.00, 0.1));
   check("移転で当選者が社民候補に変わる", dr.winner && dr.winner.id === toId);
   check("移転後も総480議席", total(moved) === 480);
 
@@ -279,12 +292,12 @@ check("無所属・諸派には座標がない",
     total(stillRunning) === 480);
 }
 
-// 7. 設定保存（version 7）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
+// 7. 設定保存（version 8）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
 {
   const appJs = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  check("設定versionが7に上がっている", /version: 7/.test(appJs));
+  check("設定versionが8に上がっている（思想座標5軸化）", /version: 8/.test(appJs));
   check("設定に固定票割合（政党別・諸派党派別・無所属候補者別）等が含まれる",
     appJs.includes("fixedVoteShares: state.fixedVoteShares") &&
     appJs.includes("shohaFixedVoteShares: state.shohaFixedVoteShares") &&
@@ -304,11 +317,22 @@ check("無所属・諸派には座標がない",
     appJs.includes("c.fixedVoteShares.shoha !== 50") &&
     appJs.includes("c.fixedVoteShares.ind !== 70"));
   check("無所属候補者別・諸派党派別の調整UIがある",
-    appJs.includes("data-ind-fixed") && appJs.includes("data-shoha-fixed"));
+    appJs.includes("data-ind-fixed") &&
+    indexHtml.includes('id="fixed-vote-sliders"') &&
+    appJs.includes("engine.SHOHA_PARTIES.forEach"));
+  check("思想座標5軸の調整UIと暫定評価の明記がある",
+    indexHtml.includes('id="ideology-sliders"') &&
+    indexHtml.includes("思想座標（暫定評価）") &&
+    indexHtml.includes("座標は公約に基づく暫定評価です") &&
+    appJs.includes("engine.COORDINATE_AXES.forEach"));
+  check("旧設定（4軸）読み込みでエネルギー軸の初期値を補う処理がある",
+    appJs.includes("旧設定（version 7以前・4軸）には5軸目がないため") &&
+    appJs.includes("state.partyCoordinates = defaultPartyCoordinates()"));
   const definition = "絶対に動かない票」ではなく";
-  check("固定票の定義が画面・READMEに明記されている",
-    indexHtml.includes(definition) && readme.includes(definition) &&
-    indexHtml.includes("地域/候補者関係・") && readme.includes("地域/候補者関係・"));
+  check("固定票の詳しい定義はREADMEにあり、画面は短い一文に留まる",
+    readme.includes(definition) && readme.includes("地域/候補者関係・") &&
+    indexHtml.includes("初期値は仮定です。自由に変更できます。") &&
+    !indexHtml.includes(definition));
 }
 
 console.log(ok ? "\n固定票・移転率検証: 全項目OK" : "\n固定票・移転率検証: NGあり");

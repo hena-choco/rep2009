@@ -12,22 +12,33 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px; }
 .hidden { display: none !important; }
 button { cursor: pointer; }
 
-.slider-block { background: #fff; padding: 8px 14px; margin-bottom: 6px; border-radius: 6px; }
-.slider-row { display: grid; grid-template-columns: 130px 1fr 280px; align-items: center; gap: 12px; }
+/* 支持率・政策（2017年版の構成に統一） */
+.slider-row { display: grid; grid-template-columns: 130px 1fr 170px; align-items: center; gap: 12px; background: #fff; padding: 8px 14px; margin-bottom: 6px; border-radius: 6px; }
 .slider-row .name { font-weight: bold; }
-.slider-row .val { font-variant-numeric: tabular-nums; font-size: 13px; }
-.slider-subrow { display: grid; grid-template-columns: 130px 1fr 280px; align-items: center; gap: 12px; margin-top: 4px; }
-.slider-subrow .sub-label { font-size: 12px; color: #1a5276; font-weight: bold; text-align: right; }
-.slider-subrow .fixed-val { font-variant-numeric: tabular-nums; font-size: 13px; }
-.coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; margin: 6px 0 2px 142px; }
-@media (max-width: 860px) { .coord-grid { grid-template-columns: 1fr; margin-left: 0; }
-  .slider-row, .slider-subrow { grid-template-columns: 110px 1fr 170px; } }
-.coord-item { display: grid; grid-template-columns: 1fr 110px 44px; align-items: center; gap: 8px; font-size: 12px; }
-.coord-label { color: #1a5276; font-weight: bold; }
-.coord-pole { color: #616a6b; font-weight: normal; }
-.coord-val { font-variant-numeric: tabular-nums; text-align: right; }
-.coord-none { margin: 4px 0 2px 142px; }
+.slider-row .val { font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.35; }
 input[type=range] { width: 100%; }
+.ideology-party { background: #fff; border-radius: 6px; padding: 10px 14px;
+  margin-bottom: 8px; }
+.ideology-party-name { font-weight: bold; margin-bottom: 6px; }
+.ideology-row { display: grid;
+  grid-template-columns: 130px 150px 1fr 190px 44px;
+  align-items: center; gap: 10px; padding: 2px 0; font-size: 13px; }
+.ideology-axis { font-weight: bold; }
+.ideology-pole { color: #616a6b; font-size: 12px; }
+.ideology-row .val { font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 860px) {
+  .ideology-row { grid-template-columns: 110px 1fr 44px; }
+  .ideology-pole { display: none; }
+}
+
+/* 開票の速報／結果切替・首班指名の2段（強調色はヘッダー紺に統一） */
+.subtabs { display: flex; gap: 4px; margin-bottom: 14px; }
+.subtabs button { border: 1px solid #1a5276; background: #fff; color: #1a5276;
+  padding: 7px 22px; cursor: pointer; border-radius: 6px; font-size: 14px; }
+.subtabs button.active { background: #1a5276; color: #fff; font-weight: bold; }
+.pm-stage { margin-bottom: 28px; }
+.pm-stage > h3 { color: #1a5276; border-bottom: 2px solid #1a5276;
+  padding-bottom: 4px; }
 
 /* 票の移転（候補者調整・不出馬候補の下）／無所属候補者別の固定票割合 */
 .transfer-row, .fixed-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
@@ -72,7 +83,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .coalition-row { display: flex; gap: 8px; align-items: center; background: #fff; padding: 6px 12px; margin-bottom: 4px; border-radius: 6px; }
 select.cabinet-select { min-width: 220px; padding: 4px; }
 
-/* 開票速報 */
+/* 開票・速報表示 */
 .counting-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .counting-controls button, .counting-controls select { padding: 6px 12px; font-size: 14px; }
 #counting-clock { font-size: 28px; font-weight: bold; font-variant-numeric: tabular-nums; color: #1a5276; }

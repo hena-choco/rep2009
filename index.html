@@ -14,12 +14,10 @@
     <button data-screen="cabinet-pre" class="active">内閣編成</button>
     <button data-screen="candidates">候補者調整</button>
     <button data-screen="prlists">比例名簿</button>
-    <button data-screen="support">支持率</button>
-    <button data-screen="members">議員データ</button>
-    <button data-screen="counting">開票速報</button>
-    <button data-screen="results">開票結果</button>
+    <button data-screen="support">支持率・政策</button>
+    <button data-screen="counting">開票</button>
     <button data-screen="pm">首班指名</button>
-    <button data-screen="formation">組閣</button>
+    <button data-screen="members">議員データ</button>
   </nav>
 </header>
 
@@ -32,8 +30,7 @@
        同一人物を複数ポストに任命して兼任させることもできます。
        閣僚は解散前の衆議院議員478人・参議院議員241人（欠員あり）から
        自由に選べます。連立の組み合わせも布陣で表現できます。</p>
-    <p>内閣布陣は選挙結果に影響しません。布陣への評価は「支持率」画面の
-       スライダーで表現してください。議員は単一の数値では順位付けせず、
+    <p>内閣布陣は選挙結果に影響しません。布陣への評価は「支持率・政策」画面のスライダーで表現してください。議員は単一の数値では順位付けせず、
        略歴から抽出した特性タグ（閣僚経験・党役員経験・地方首長経験・官僚出身・
        民間出身・専門分野など）と当選回数・年齢で表示します。
        布陣の構成サマリーは平均年齢・初入閣人数などの事実の集計のみです。
@@ -65,7 +62,7 @@
        スライダーで個別に変更もできます。撤退候補の予測得票に移転率を掛けた分が相手に上乗せされ、残りは消えます。
        無所属の小選挙区候補者は、候補者の下のスライダーで固定票割合を候補者ごとに調整できます
        （初期値は新前元による仮定で、現職70%・前職60%・元職55%・新人40%。比例の無所属は
-       「支持率」画面の無所属グループ値を使います）。諸派は「支持率」画面で党派ごとに調整できます。
+       「支持率・政策」画面の無所属グループ値を使います）。諸派は「支持率・政策」画面で党派ごとに調整できます。
        候補者名をクリックするとプロフィールが表示されます。</p>
     <div class="toolbar">
       <input id="district-search" type="search" placeholder="選挙区・候補者名で検索">
@@ -112,67 +109,31 @@
     <div id="pr-list"></div>
   </section>
 
-  <!-- 支持率スライダー -->
+  <!-- 支持率・政策（支持率／固定票・浮動票／思想座標） -->
   <section id="screen-support" class="screen">
-    <h2>政党支持率・固定票割合・思想座標</h2>
-    <p>支持率の初期値は当時の政党支持率（NHK、2009年8月中旬報道。支持なし29.4%）です。
-       基準点は史実の比例得票率に校正済みで、スライダーは基準支持率からの変化率として得票率に掛かります。
-       NHK調査に数値がない政党は、史実比例得票率を基準値として表示しています。</p>
-    <p>得票は「基礎票 ×（固定票割合 ＋ 浮動票割合 × 支持率変化率）」で計算します
-       （小選挙区・比例共通）。支持率を動かさなければ（変化率1.0）固定票割合によらず
-       史実どおりになります。固定票割合が高い政党ほど、支持率を上げても得票は伸びにくく、
-       下げても減りにくくなります。ここでいう固定票は「絶対に動かない票」ではなく、
-       「一般的な支持率変動に対して動きにくい票（組織動員・支持習慣・地域/候補者関係・
-       強い帰属意識）」を指します。<strong>固定票割合の初期値は仮定であり</strong>、
-       政党ごとにスライダーで変更できます。初期値は民主35%・自民50%・公明75%・共産70%・
-       社民60%・みんな25%・国民新55%・新党日本35%・新党大地65%・幸福実現60%です
-       （例: 公明は支持率2倍で得票×1.25、半分で×0.875。民主は2倍で×1.65）。
-       諸派は党派ごとに（改革クラブ60%・新党本質50%・諸派その他50%、諸派全体の値は
-       ここにない党派用）、無所属は小選挙区候補者ごとに候補者調整画面で
-       （初期値は新前元による仮定で現職70%・前職60%・元職55%・新人40%）調整でき、
-       ここの無所属の値は比例の無所属と候補者別の値がない場合に使われます。</p>
-    <p>思想座標は候補者調整で票を譲るときの移転率の自動計算に使います
-       （移転率 ＝ 5 ＋ 70 × exp(−(距離÷5)²)、距離は4軸差のRMS。連立相手・推薦関係は+15で上限85%、
-       同政党内90%、無所属・諸派が関わる場合は一律30%）。
-       <strong>座標は各党の公約に基づく暫定評価であり</strong>、政党ごとに4軸とも
-       スライダーで変更できます。無所属・諸派には座標を置いていません。</p>
+    <h2>支持率・政策</h2>
+    <h3>政党支持率</h3>
+    <p>初期値は当時のNHK政党支持率（2009年8月中旬、支持なし29.4%）で、基準支持率からの変化率で得票が動きます。</p>
     <div id="sliders"></div>
+    <h3>固定票・浮動票（仮定値）</h3>
+    <p>初期値は仮定です。自由に変更できます。固定票が高い政党ほど、支持率が動いても得票が動きにくくなります。</p>
+    <div id="fixed-vote-sliders"></div>
+    <h3>思想座標（暫定評価）</h3>
+    <p>座標は公約に基づく暫定評価です。初期値は仮定です。自由に変更できます。無所属・諸派は座標なし（移転率は一律30%）です。</p>
+    <p id="transfer-example" class="meta"></p>
+    <div id="ideology-sliders"></div>
     <button id="reset-support">支持率・固定票割合・思想座標を初期値に戻す</button>
   </section>
 
-  <!-- 議員データ参照 -->
-  <section id="screen-members" class="screen">
-    <h2>議員データ（参照）</h2>
-    <p>解散直前の衆議院議員478人（欠員2）と、2009年7月時点の参議院議員241人（欠員1）です。
-       内閣編成・組閣の閣僚候補プールとしても使われます。
-       当選回数・年齢・特性タグ（略歴から抽出）で表示します。</p>
-    <div class="toolbar">
-      <select id="member-house">
-        <option value="house">衆議院（解散前・478人）</option>
-        <option value="senate">参議院（241人）</option>
-      </select>
-      <input id="member-search" type="search" placeholder="氏名・選挙区で検索">
-      <select id="member-group-filter"><option value="">全会派</option></select>
-      <select id="member-party-filter"><option value="">全政党</option></select>
-      <select id="member-trait-filter"><option value="">特性・属性で絞り込み</option></select>
-      <select id="member-sort">
-        <option value="name">氏名順</option>
-        <option value="party">政党順</option>
-        <option value="wins-desc">当選回数の多い順</option>
-        <option value="wins-asc">当選回数の少ない順</option>
-        <option value="age-desc">年齢の高い順</option>
-        <option value="age-asc">年齢の低い順</option>
-      </select>
-      <span id="member-note"></span>
-    </div>
-    <div id="member-list"></div>
-  </section>
-
-  <!-- 開票速報 -->
+  <!-- 開票（速報／結果を画面内で切り替え） -->
   <section id="screen-counting" class="screen">
-    <h2>開票速報</h2>
-    <p>20:00の投票締め切りから開票が進み、選挙区ごとに当選確実が出ます。
-       大差の選挙区は早く、接戦区は深夜までもつれます。最終結果は開票結果画面と一致します。</p>
+    <h2>開票</h2>
+    <p>20:00の投票締め切りから開票が進みます。速報と最終結果を切り替えて見られます。</p>
+    <div class="subtabs" role="tablist" aria-label="開票の表示切替">
+      <button type="button" data-counting-view="live" class="active" aria-selected="true">速報</button>
+      <button type="button" data-counting-view="results" aria-selected="false">結果</button>
+    </div>
+    <div id="counting-live">
     <div class="counting-controls">
       <button id="counting-start">開票開始</button>
       <button id="counting-pause" disabled>一時停止</button>
@@ -211,11 +172,9 @@
         <button id="counting-to-results" class="hidden">最終結果を見る</button>
       </div>
     </div>
-  </section>
-
-  <!-- 開票結果 -->
-  <section id="screen-results" class="screen">
-    <h2>開票結果</h2>
+    </div>
+    <div id="counting-results" class="hidden">
+      <h3>開票結果</h3>
     <button id="run-election">開票シミュレーション実行</button>
     <div id="seat-board"></div>
     <h3>比例ブロック別結果</h3>
@@ -225,29 +184,51 @@
       <input id="result-search" type="search" placeholder="選挙区・当選者名で検索">
     </div>
     <div id="district-results"></div>
+    </div>
   </section>
 
-  <!-- 首班指名（開票後） -->
+  <!-- 首班指名（首班指名選挙 → 組閣の2段構成） -->
   <section id="screen-pm" class="screen">
-    <h2>首班指名選挙（開票後）</h2>
-    <p>開票結果に基づき、政党ごとにどの候補者へ投票するかを選択して首班指名選挙を
-       行います（デフォルトは各党が自党候補へ投票）。過半数は衆議院241票・参議院121票（定数242・欠員1）で、
-       届かなければ上位2名の決選投票（相対多数）になります。両院で結果が異なれば
-       憲法の規定により衆議院の議決が優先します。
-       結果が決まったら「組閣」画面へ進んでください。</p>
+    <h2>首班指名</h2>
+    <p>まず首班指名選挙を行い、結果が出たら下の組閣へ進みます。</p>
+    <div class="pm-stage" id="pm-stage-vote">
+      <h3>首班指名選挙</h3>
     <div id="pm-vote"></div>
+    </div>
+    <div class="pm-stage" id="pm-stage-formation">
+      <h3>組閣</h3>
+    <div id="cabinet-posts"></div>
+    </div>
   </section>
 
-  <!-- 組閣（首班指名後） -->
-  <section id="screen-formation" class="screen">
-    <h2>組閣（首班指名後）</h2>
-    <p>首班指名で勝者を指名した政党（複数可）の当選衆議院議員と、その政党の
-       参議院議員から閣僚を選びます。初期ポストは内閣総理大臣・副総理・各省大臣・
-       内閣官房長官の基本14ポストのみで、国家公安委員会委員長・
-       内閣府特命担当大臣・その他の担当大臣は必要に応じて追加できます。
-       ポストは建制順に並び、同一人物の兼任も可能です。</p>
-    <div id="cabinet-posts"></div>
+  <!-- 議員データ参照 -->
+  <section id="screen-members" class="screen">
+    <h2>議員データ（参照）</h2>
+    <p>解散直前の衆議院議員478人（欠員2）と、2009年7月時点の参議院議員241人（欠員1）です。
+       内閣編成・組閣の閣僚候補プールとしても使われます。
+       当選回数・年齢・特性タグ（略歴から抽出）で表示します。</p>
+    <div class="toolbar">
+      <select id="member-house">
+        <option value="house">衆議院（解散前・478人）</option>
+        <option value="senate">参議院（241人）</option>
+      </select>
+      <input id="member-search" type="search" placeholder="氏名・選挙区で検索">
+      <select id="member-group-filter"><option value="">全会派</option></select>
+      <select id="member-party-filter"><option value="">全政党</option></select>
+      <select id="member-trait-filter"><option value="">特性・属性で絞り込み</option></select>
+      <select id="member-sort">
+        <option value="name">氏名順</option>
+        <option value="party">政党順</option>
+        <option value="wins-desc">当選回数の多い順</option>
+        <option value="wins-asc">当選回数の少ない順</option>
+        <option value="age-desc">年齢の高い順</option>
+        <option value="age-asc">年齢の低い順</option>
+      </select>
+      <span id="member-note"></span>
+    </div>
+    <div id="member-list"></div>
   </section>
+
 </main>
 
 <div id="picker-modal" class="hidden">
