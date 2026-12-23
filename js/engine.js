@@ -630,6 +630,143 @@
     return summary;
   }
 
+  // ---- 組閣（開票後）のデフォルト配置（案B）----
+  // 1) 首相ポストは首班指名の勝者。
+  // 2) 解散前内閣（preCabinet）の閣僚が当選していて組閣母体（pool）に
+  //    含まれる場合は、同じポストへ再任として引き継ぐ（兼任も引き継ぐ。
+  //    落選者・母体外の人は pool にいないため置かれない）。
+  // 3) 空いた基本ポストは、専門分野タグが合う閣僚経験者を優先して提案する。
+  //    該当者がいなければ専門タグのみ→閣僚経験のみの順に探し、どちらも
+  //    いなければ空欄のままにする。副総理・内閣官房長官は専門分野がないため
+  //    閣僚経験＋党役員経験→閣僚経験の順。同条件では当選回数の多い順、
+  //    次に衆院議員、読み（なければ氏名）順で決定的に選ぶ。
+  //    同一人物の重複配置は避ける（兼任は再任の引き継ぎ分のみ。
+  //    勝者は首相ポストのみに置く）。
+  // 追加ポスト（基本14ポスト以外）には提案を適用しない。existing を渡すと
+  // 追加ポストの行はそのまま保持し、基本ポストだけを提案し直す
+  // （「自動提案を再適用」用。削除されていた基本ポストは復活する）。
+  // 各行は {post, member, source, reason}。source は
+  // "winner"（首班指名の勝者）/ "reappointed"（再任）/ "proposed"（自動提案）/
+  // "manual"（手動・追加ポストの保持分）/ ""（空欄）。
+  var FORMATION_POST_FIELD_TRAITS = {
+    "総務大臣": "internalAffairs", "法務大臣": "justice",
+    "外務大臣": "foreign", "財務大臣": "finance",
+    "文部科学大臣": "education", "厚生労働大臣": "health",
+    "農林水産大臣": "agriculture", "経済産業大臣": "industry",
+    "国土交通大臣": "transport", "環境大臣": "environment",
+    "防衛大臣": "defense"
+  };
+  function proposeFormationCabinet(options) {
+    var opts = options || {};
+    var winner = opts.winner || "";
+    var pool = opts.pool || [];
+    var poolByName = {};
+    pool.forEach(function (m) { if (m && m.name) poolByName[m.name] = m; });
+    var rows = FORMATION_DEFAULT_POSTS.map(function (post) {
+      return { post: post, member: "", source: "", reason: "" };
+    });
+    var rowByPost = {};
+    rows.forEach(function (row) { rowByPost[row.post] = row; });
+    var used = {}; // 提案で重複配置しない人物（再任・勝者を含む）
+    // 1) 首相は勝者（母体内にいる場合のみ。従来仕様どおり）
+    if (winner && poolByName[winner]) {
+      rowByPost["内閣総理大臣"].member = winner;
+      rowByPost["内閣総理大臣"].source = "winner";
+      rowByPost["内閣総理大臣"].reason = "首班指名の勝者";
+      used[winner] = true;
+    }
+    // 2) 解散前内閣から同じポストへ再任（兼任も引き継ぐ）
+    (opts.preCabinet || []).forEach(function (entry) {
+      if (!entry) return;
+      var row = rowByPost[entry.post];
+      var name = entry.name || entry.member || "";
+      if (!row || row.member || !name || name === winner) return;
+      if (!poolByName[name]) return; // 落選・組閣母体外は置かない
+      row.member = name;
+      row.source = "reappointed";
+      row.reason = "再任（解散前内閣から引き継ぎ）";
+      used[name] = true;
+    });
+    // 3) 空きポストへ自動提案。各省大臣（専門分野あり）を先に決め、
+    // 副総理・内閣官房長官は最後に決めて専門人材を先に確保する。
+    function hasTrait(person, id) {
+      return (person.traits || []).indexOf(id) >= 0 ||
+        (id === "cabinet" && person.cabinetExperience === true);
+    }
+    function compareCandidates(a, b) {
+      var wa = typeof a.wins === "number" ? a.wins : -1;
+      var wb = typeof b.wins === "number" ? b.wins : -1;
+      if (wa !== wb) return wb - wa;
+      var ha = a.house === "衆" ? 0 : 1, hb = b.house === "衆" ? 0 : 1;
+      if (ha !== hb) return ha - hb;
+      return String(a.reading || a.name).localeCompare(
+        String(b.reading || b.name), "ja");
+    }
+    function tiersFor(post) {
+      var field = FORMATION_POST_FIELD_TRAITS[post];
+      if (field) {
+        var label = TRAIT_LABEL[field] || field;
+        return [
+          { test: function (m) {
+              return hasTrait(m, field) && hasTrait(m, "cabinet");
+            }, reason: "自動提案：" + label + "タグ＋閣僚経験" },
+          { test: function (m) { return hasTrait(m, field); },
+            reason: "自動提案：" + label + "タグ" },
+          { test: function (m) { return hasTrait(m, "cabinet"); },
+            reason: "自動提案：閣僚経験（専門タグ一致なし）" }
+        ];
+      }
+      return [
+        { test: function (m) {
+            return hasTrait(m, "cabinet") && hasTrait(m, "partyExec");
+          }, reason: "自動提案：閣僚経験＋党役員経験" },
+        { test: function (m) { return hasTrait(m, "cabinet"); },
+          reason: "自動提案：閣僚経験" }
+      ];
+    }
+    // 優先度の高い条件から全ポスト分を先に割り当てる。ポストごとに
+    // 下位条件まで探すと、他分野の専門人材を閣僚経験枠で先に使ってしまう。
+    // 副総理・内閣官房長官は各省大臣の後（専門人材を先に確保する）。
+    var proposalOrder = MINISTRY_ORDER.concat(["副総理", "内閣官房長官"]);
+    for (var tierIndex = 0; tierIndex < 3; tierIndex++) {
+      proposalOrder.forEach(function (post) {
+        var row = rowByPost[post];
+        if (!row || row.member) return;
+        var tier = tiersFor(post)[tierIndex];
+        if (!tier) return;
+        var candidates = pool.filter(function (m) {
+          return m && m.name && !used[m.name] && tier.test(m);
+        }).sort(compareCandidates);
+        if (!candidates.length) return; // 次の優先度で探す／空欄のまま
+        row.member = candidates[0].name;
+        row.source = "proposed";
+        row.reason = tier.reason;
+        used[candidates[0].name] = true;
+      });
+    }
+    // 追加ポストは提案対象外。既存行があればそのまま保持する。
+    var added = (opts.existing || []).filter(function (row) {
+      return row && FORMATION_DEFAULT_POSTS.indexOf(row.post) < 0;
+    }).map(function (row) {
+      return { post: row.post, member: row.member || "",
+        source: row.member ? (row.source || "manual") : "",
+        reason: row.member ? (row.reason || "") : "" };
+    });
+    return sortCabinetPosts(rows.concat(added));
+  }
+  // 「空欄に戻す」: 首相ポスト以外を空欄化する（追加ポストも含む）。
+  // 首相は勝者表示を保つため、member・source・reason をそのまま残す。
+  function clearFormationCabinet(rows) {
+    return (rows || []).map(function (row) {
+      if (row && row.post === "内閣総理大臣") {
+        return { post: row.post, member: row.member || "",
+          source: row.source || (row.member ? "winner" : ""),
+          reason: row.reason || (row.member ? "首班指名の勝者" : "") };
+      }
+      return { post: row && row.post, member: "", source: "", reason: "" };
+    });
+  }
+
   /**
    * 首班指名選挙の計算。
    * houseTally / senateTally: {groupId: 議席数}
@@ -1082,6 +1219,9 @@
     sortCabinetPosts: sortCabinetPosts,
     FORMATION_DEFAULT_POSTS: FORMATION_DEFAULT_POSTS,
     formationDefaultCabinet: formationDefaultCabinet,
+    FORMATION_POST_FIELD_TRAITS: FORMATION_POST_FIELD_TRAITS,
+    proposeFormationCabinet: proposeFormationCabinet,
+    clearFormationCabinet: clearFormationCabinet,
     correction: correction,
     TRAIT_DEFS: TRAIT_DEFS,
     TRAIT_LABEL: TRAIT_LABEL,

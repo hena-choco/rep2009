@@ -292,12 +292,12 @@ check("無所属・諸派には座標がない",
     total(stillRunning) === 480);
 }
 
-// 7. 設定保存（version 8）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
+// 7. 設定保存（version 9）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
 {
   const appJs = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  check("設定versionが8に上がっている（思想座標5軸化）", /version: 8/.test(appJs));
+  check("設定versionが9に上がっている（思想座標5軸化・組閣自動提案）", /version: 9/.test(appJs));
   check("設定に固定票割合（政党別・諸派党派別・無所属候補者別）等が含まれる",
     appJs.includes("fixedVoteShares: state.fixedVoteShares") &&
     appJs.includes("shohaFixedVoteShares: state.shohaFixedVoteShares") &&

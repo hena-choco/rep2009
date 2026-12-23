@@ -79,7 +79,7 @@
     cabinetLineup: engine.sortCabinetPosts(cloneLineup(engine.HISTORICAL_CABINET)), // 解散前の内閣布陣（建制順）
     pmVotes: {},        // 首班指名: groupId -> 投票先候補者名
     pmRunoffVotes: {},  // 首班指名決選投票: groupId -> 投票先候補者名
-    formationCabinet: null // 開票後の組閣 [{post, member}]
+    formationCabinet: null // 開票後の組閣 [{post, member, source, reason}]。null=未初期化（初回表示時に自動提案）
   };
 
   // 支持率の初期値: NHK支持率。ない政党は史実比例得票率を基準値とする
@@ -120,7 +120,11 @@
       // （旧グループ値を初期値から変えていた場合はその値を引き継ぐ）。
       // version 8: 思想座標に5軸目（エネルギー）を追加。旧設定（4軸）を
       // 読み込む場合は、エネルギー軸に初期値を補う。
-      version: 8, support: state.support,
+      // version 9: 組閣のデフォルト配置（再任＋専門タグ自動提案）を追加し、
+      // 各行に source / reason（配置の根拠）を持つ。旧設定（version 8以前）で
+      // 組閣が未操作の旧デフォルト（基本14ポスト・首相以外空欄）の場合は
+      // 読み込み時に自動提案を適用し、手動配置はそのまま保持する。
+      version: 9, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       indFixedVoteShares: state.indFixedVoteShares,
@@ -269,8 +273,34 @@
       });
     }
     var formation = c.formationCabinet || c.cabinet || null;
-    state.formationCabinet = Array.isArray(formation)
-      ? engine.sortCabinetPosts(maybeExpand(formation)) : formation;
+    if (Array.isArray(formation)) {
+      var formationRows = engine.sortCabinetPosts(maybeExpand(formation));
+      // version 8以前の未操作デフォルト（基本14ポスト・首相以外空欄）は
+      // 新しい自動提案へ移行する。手動で配置・追加・削除した形跡があれば
+      // そのまま保持し、勝手に上書きしない。
+      var untouchedOldFormation =
+        !(typeof c.version === "number" && c.version >= 9) &&
+        formationRows.length === engine.FORMATION_DEFAULT_POSTS.length &&
+        formationRows.every(function (row) {
+          return engine.FORMATION_DEFAULT_POSTS.indexOf(row.post) >= 0 &&
+            (row.post === "内閣総理大臣" || !row.member);
+        });
+      if (untouchedOldFormation) {
+        state.formationCabinet = null; // 初回表示時に自動提案を適用
+      } else {
+        var knownSources = ["winner", "reappointed", "proposed", "manual"];
+        state.formationCabinet = formationRows.map(function (row) {
+          return { post: row.post, member: row.member || "",
+            source: row.member
+              ? (knownSources.indexOf(row.source) >= 0 ? row.source : "manual")
+              : "",
+            reason: row.member && typeof row.reason === "string"
+              ? row.reason : "" };
+        });
+      }
+    } else {
+      state.formationCabinet = null;
+    }
     state.swapSource = null; state.moveSource = null; state.result = null;
     rebuildCandHome();
     renderSliders(); renderCandidates(); renderPrLists(); renderPreCabinet();
@@ -448,8 +478,8 @@
       "</div>" +
       (partyItems.length
         ? '<div class="summary-items">' + partyItems.join("") + "</div>" : "") +
-      '<div class="summary-note">兼任者は1人として数えます。初入閣は略歴に閣僚経験の' +
-      "記載がない人数です。構成は選挙結果に影響しません。</div></div>";
+      '<div class="summary-note">兼任者は1人として数えます。' +
+      "初入閣は略歴に閣僚経験の記載がない人数です。</div></div>";
   }
 
   // ---- タブ（7項目）----
@@ -546,7 +576,7 @@
 
   // ---- 支持率・政策スライダー（2017年版の構成に統一）----
   // 政党支持率／固定票・浮動票／思想座標（5軸）の3部構成。
-  // 定義・仮定の根拠はREADMEに置き、画面の説明は各項目1行程度に留める。
+  // 定義・仮定の根拠はREADMEに置き、画面の説明は各セクション冒頭2行程度に留める。
   // 諸派は党派（政党コード）ごとに、無所属は小選挙区候補者ごとに
   // （候補者調整画面）設定でき、ここの無所属スライダーは比例・全体用。
   function updateTransferExample() {
@@ -555,9 +585,9 @@
     var rate = engine.transferRate("dpj", "sdp", {
       coordinates: state.partyCoordinates
     });
-    el.textContent = "現在の座標での例: 民主党→社民党の移転率は約" +
+    el.textContent = "例：民主党→社民党の移転率は約" +
       Math.round(rate) + "%（連立ボーナス込み）。" +
-      "連立・推薦は+15（上限85%）、同政党内90%、無所属・諸派は一律30%です。";
+      "連立・推薦+15（上限85%）、同政党内90%、無所属・諸派は一律30%です。";
   }
   function renderSliders() {
     var wrap = document.getElementById("sliders");
@@ -621,8 +651,8 @@
       // 諸派（党派別）。小選挙区・比例とも党派別の値が優先される。
       var shohaHead = document.createElement("p");
       shohaHead.className = "meta";
-      shohaHead.textContent = "諸派は党派ごとに設定します（小選挙区・比例とも党派別の値を使います）。" +
-        "無所属の小選挙区候補は候補者調整画面で候補者ごとに設定します。";
+      shohaHead.textContent = "諸派は党派ごとに設定します。" +
+        "無所属の小選挙区候補は候補者調整で候補者ごとに設定します。";
       fixedWrap.appendChild(shohaHead);
       engine.SHOHA_PARTIES.forEach(function (party) {
         fixedWrap.appendChild(fixedSliderRow(
@@ -2020,10 +2050,8 @@
       cabinetSummaryHtml(lineup, memberPool);
 
     var html = '<div class="toolbar"><button id="reset-lineup">史実の麻生内閣に戻す</button>' +
-      '<span class="meta">ポストは1行ごとに分かれており、同一人物を複数ポストに任命して兼任させることができます（構成サマリーでは兼任者は1人として数えます）。' +
-      "「選択」ボタンで議員ピッカー（衆/参・名前・政党・会派・選挙区・特性・属性で絞り込み）から大臣を選べます。" +
-      "布陣は選挙結果に影響しません。布陣への評価は支持率・政策画面のスライダーで表現してください。" +
-      "特命担当大臣は自由に創設できます。</span></div>" +
+      '<span class="meta">「選択」で議員ピッカーから大臣を選べます。' +
+      "特命担当大臣は下で創設できます。</span></div>" +
       "<table><tr><th>ポスト</th><th>大臣</th><th>政党</th><th></th></tr>";
     lineup.forEach(function (row, i) {
       var person = row.name ? poolByName[row.name] : null;
@@ -2214,9 +2242,8 @@
         .map(function (n) { return esc(n) + " " + totals[n] + "票"; }).join("／") || "—";
     }
     var html =
-      "<p>政党ごとに投票先候補者を選択できます（当選議員から選択）。" +
-      "衆議院の過半数は241票、参議院は121票（定数242・欠員1）です。" +
-      "結果が出たら下の組閣へ進んでください。</p>" +
+      "<p>政党ごとに当選議員から投票先を選べます。" +
+      "過半数は衆241票・参121票（参院は定数242・欠員1）です。</p>" +
       "<table><tr><th>政党</th><th class='num'>衆議院議席</th><th class='num'>参議院議席</th>" +
       "<th>投票先候補者</th>" +
       (pm.house.decisiveRound === 2 || pm.senate.decisiveRound === 2
@@ -2323,26 +2350,36 @@
     pool.forEach(function (m) { poolNames[m.name] = true; });
 
     if (!state.formationCabinet) {
-      // 組閣の初期リストは基本ポストのみ（国家公安委員会委員長・
-      // 内閣府特命担当大臣・その他の担当大臣は含めない。必要に応じて追加する）
-      state.formationCabinet = engine.formationDefaultCabinet();
+      // 初回表示時のみ自動提案を適用する（案B: 首相は勝者、解散前内閣の
+      // 当選・母体内閣僚は同じポストへ再任、空きは専門タグで提案）。
+      // 初期ポストは基本14ポストのみで、追加ポストには提案しない。
+      // 一度配置が決まった後は、手動変更を勝手に上書きしない。
+      state.formationCabinet = engine.proposeFormationCabinet({
+        winner: pm.winner, preCabinet: state.cabinetLineup, pool: pool
+      });
     }
     state.formationCabinet = engine.sortCabinetPosts(state.formationCabinet);
-    // 制約外の選択は外す。首相ポストは勝者を初期値にする
+    // 制約外の選択は外す（従来仕様）。首相ポストは勝者にする。
+    // それ以外の行は、投票先変更などで再提案せず現在の配置を保つ。
     state.formationCabinet.forEach(function (row) {
-      if (row.member && !poolNames[row.member]) row.member = "";
+      if (row.member && !poolNames[row.member]) {
+        row.member = ""; row.source = ""; row.reason = "";
+      }
       if (row.post === "内閣総理大臣" && pm.winner && poolNames[pm.winner]) {
         row.member = pm.winner;
+        row.source = "winner"; row.reason = "首班指名の勝者";
       }
     });
 
     var html = "<p>勝者「" + esc(pm.winner || "—") + "」を指名した政党（" +
       (pm.nominatingParties.map(function (gid) { return groupById[gid].name; }).join("・") || "—") +
-      "）の当選衆議院議員と参議院議員 " + pool.length + "人から閣僚を選べます。" +
-      "初期ポストは内閣総理大臣・副総理・各省大臣・内閣官房長官の基本14ポストのみで、" +
-      "国家公安委員会委員長・内閣府特命担当大臣・その他の担当大臣は下の欄から必要に応じて追加できます。" +
-      "同一人物を複数ポストに任命して兼任させることもできます。" +
-      "内閣府特命担当大臣は自由に創設できます。</p>" +
+      "）の当選衆議院議員と参議院議員" + pool.length + "人から閣僚を選べます。" +
+      "初期配置は自動提案です（再任・専門タグ一致の根拠を各行に表示）。" +
+      "基本14ポストのみで、特命担当大臣などは下で追加できます。兼任も可能です。</p>" +
+      '<div class="toolbar">' +
+      '<button id="formation-repropose">自動提案を再適用</button>' +
+      '<button id="formation-clear">空欄に戻す（首相以外）</button>' +
+      '<span class="meta">再適用は基本ポストのみ（追加ポストは保持）</span></div>' +
       cabinetSummaryHtml(state.formationCabinet, pool) +
       "<table><tr><th>ポスト</th><th>大臣</th><th>政党</th><th></th></tr>";
     var poolMap = peopleByName(pool);
@@ -2351,6 +2388,8 @@
       html += "<tr><td>" + esc(row.post) + "</td><td>" +
         (row.member ? "<strong>" + esc(row.member) + "</strong> " : "（空席） ") +
         '<button data-pick-formation="' + i + '">選択</button>' +
+        (row.member && row.reason
+          ? '<span class="formation-reason">' + esc(row.reason) + "</span>" : "") +
         (person ? traitTagsHtml(person.traits) : "") +
         "</td><td>" + (person ? partyTag(person.group) : "—") + "</td>" +
         '<td><button data-remove-formation-post="' + i + '">ポスト削除</button></td></tr>';
@@ -2369,7 +2408,10 @@
           pool: pool,
           assignments: otherPostsByName(state.formationCabinet, "member", i),
           onSelect: function (chosen) {
+            // 手動変更として記録し、以後は自動提案で上書きしない
             state.formationCabinet[i].member = chosen ? chosen.name : "";
+            state.formationCabinet[i].source = chosen ? "manual" : "";
+            state.formationCabinet[i].reason = "";
             renderFormationScreen(); saveSettings();
           }
         });
@@ -2387,8 +2429,22 @@
       if (name.indexOf("大臣") < 0 && name.indexOf("委員長") < 0) {
         name = "内閣府特命担当大臣（" + name + "）";
       }
-      state.formationCabinet.push({ post: name, member: "" });
+      // 追加ポストには自動提案を適用しない（空欄から手動で選ぶ）
+      state.formationCabinet.push({ post: name, member: "", source: "", reason: "" });
       state.formationCabinet = engine.sortCabinetPosts(state.formationCabinet);
+      renderFormationScreen(); saveSettings();
+    });
+    document.getElementById("formation-clear").addEventListener("click", function () {
+      state.formationCabinet = engine.clearFormationCabinet(state.formationCabinet);
+      renderFormationScreen(); saveSettings();
+    });
+    document.getElementById("formation-repropose").addEventListener("click", function () {
+      // 明示操作のときだけ再提案する。基本ポストは提案し直し（削除分は復活）、
+      // 追加ポストの配置は保持する。
+      state.formationCabinet = engine.proposeFormationCabinet({
+        winner: pm.winner, preCabinet: state.cabinetLineup, pool: pool,
+        existing: state.formationCabinet
+      });
       renderFormationScreen(); saveSettings();
     });
   }

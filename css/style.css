@@ -182,3 +182,12 @@ select.cabinet-select { min-width: 220px; padding: 4px; }
 .cabinet-summary h3 { margin: 0 0 6px; font-size: 15px; color: #1a5276; }
 .cabinet-summary .summary-items { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .cabinet-summary .summary-note { color: #616a6b; font-size: 12px; margin-top: 6px; }
+
+/* 画面冒頭の箇条書き説明（各項目1行程度） */
+.screen-guide { margin: 4px 0 14px; padding-left: 1.4em; line-height: 1.6; }
+.screen-guide li { margin: 2px 0; }
+
+/* 組閣の自動提案の根拠表示（強調色はヘッダー紺 #1a5276 系に統一） */
+.formation-reason { display: inline-block; border: 1px solid #1a5276; color: #fff;
+  background: #1a5276; border-radius: 3px; padding: 0 5px; margin-left: 6px;
+  font-size: 11px; line-height: 1.6; white-space: nowrap; }
