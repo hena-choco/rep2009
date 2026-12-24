@@ -18,15 +18,17 @@
  * 票の配分（候補者調整で不出馬にした候補者から同じ選挙区の残りの候補者へ）:
  *   撤退候補の予測得票は、同じ選挙区の残りの候補者全員へ思想座標の近さに
  *   応じて自動配分される。各残存候補への従来の移転率（思想座標5軸・
- *   各-5〜+5の距離から計算）を重みとし、重み合計が100%を超える場合のみ
- *   比例縮小して合計100%にする（棄権0%）。重み合計が100%以下の場合は
- *   そのまま配分し、残りは棄権・白票扱いで消える。座標は公約に基づく
+ *   各-5〜+5の距離から計算）を重みとし、自動配分は合計80%を上限とする
+ *   （最低20%は棄権・白票）。重み合計が80%を超える場合は配分比率を
+ *   保ったまま比例縮小して合計80%にし、80%以下の場合は重みどおり
+ *   配分して残りを棄権・白票扱いで消える。座標は公約に基づく
  *   暫定評価であり、政党ごとに利用者が変更できる。配分先ごとの割合は
- *   スライダーで手動調整でき（合計100%まで）、手動調整した配分は
+ *   スライダーで手動調整でき（自動配分の上限は適用されず合計100%まで）、
+ *   手動調整した配分は
  *   座標を変更しても上書きされない。「自動配分に戻す」で初期配分に戻る。
  *   複数候補が撤退した場合はそれぞれ独立に配分して合算する。配分先候補が
- *   後から不出馬になった場合、自動配分は残りの候補者で再正規化し、
- *   手動配分は再正規化せず、その分を棄権扱いとする。
+ *   後から不出馬になった場合、自動配分は残りの候補者で再計算し
+ *   （上限80%適用）、手動配分は再正規化せず、その分を棄権扱いとする。
  *
  * 候補者補正係数 correction(candidate, profile):
  *   1.00 を基準に、現職(前)+0.08 / 元職(元)+0.04、当選回数×0.01 (上限10回)、
@@ -293,6 +295,10 @@
     return transferRateDetail(fromParty, toParty, options).rate;
   }
 
+  // 自動配分の上限（%）。最低20%は棄権・白票になる。手動配分には
+  // 適用されず、合計100%まで配分できる（一本化も可能）。
+  var AUTO_ALLOCATION_CAP = 80;
+
   /**
    * 不出馬候補の票の配分（%）。
    * recipients: 同じ選挙区の残りの候補者 [{id, party, profile}]。
@@ -300,18 +306,20 @@
    *           manualShares: {候補者ID: %} | null}
    *
    * 自動配分（manualShares なし）:
-   *   各残存候補への移転率（transferRateDetail）を重みとする。
-   *   重み合計が100%を超える場合のみ比例縮小して合計100%にする
-   *   （棄権0%）。重み合計が100%以下の場合はそのまま配分し、
-   *   残り（100%−合計）は棄権・白票扱いで消える。
+   *   各残存候補への移転率（transferRateDetail）を重みとし、合計80%
+   *   （AUTO_ALLOCATION_CAP）を上限とする。重み合計が80%を超える場合は
+   *   配分比率（配分先同士の割合）を保ったまま比例縮小して合計80%にし
+   *   （棄権20%）、重み合計が80%以下の場合は重みどおり配分して残り
+   *   （100%−合計、20%以上）を棄権・白票扱いで消す。
    *   配分先が後から不出馬になれば recipients から外れるため、
-   *   残りの候補者で自動的に再正規化される。座標変更にも追従する。
+   *   残りの候補者で自動的に再計算される（上限80%適用）。座標変更にも追従する。
    *
    * 手動配分（manualShares あり）:
    *   指定された割合をそのまま使う（座標変更では上書きされない）。
    *   recipients にいない候補者（後から不出馬・移動等）への分は
    *   再正規化せず棄権扱いとし、他の配分先の割合も変えない。
-   *   recipients にいて指定のない候補者は0%。合計が100%を超える
+   *   recipients にいて指定のない候補者は0%。手動配分に自動配分の
+   *   上限80%は適用されず、合計100%まで配分できる。合計が100%を超える
    *   設定は画面側で制限するが、ここでも比例縮小して100%に収める。
    *
    * 戻り値: {manual, normalized, totalRate, abstainRate,
@@ -319,7 +327,8 @@
    *          allocations: [{toId, toParty, weight, rate,
    *                         distance, bonus, reason}]}
    *   weight は自動配分の重み（移転率）、rate は実際に配分される割合。
-   *   totalRate は rate の合計（100%以下）、abstainRate は棄権・白票分。
+   *   totalRate は rate の合計（自動配分は80%以下、手動配分は100%以下）、
+   *   abstainRate は棄権・白票分（自動配分では20%以上）。
    */
   function voteAllocation(fromParty, recipients, options) {
     options = options || {};
@@ -345,12 +354,14 @@
     });
     var total = allocations.reduce(function (a, x) { return a + x.rate; }, 0);
     var normalized = false;
-    if (total > 100) {
-      // 自動配分は重み合計が100%を超えた場合のみ比例縮小する。
-      // 手動配分も合計100%を超えたら同じく比例縮小して収める。
-      var scale = 100 / total;
+    // 自動配分は合計80%が上限（最低20%は棄権・白票）。重み合計が上限を
+    // 超えた場合のみ、配分比率を保ったまま比例縮小する。
+    // 手動配分は上限80%の対象外で、合計100%を超えた場合のみ比例縮小する。
+    var cap = manualShares ? 100 : AUTO_ALLOCATION_CAP;
+    if (total > cap) {
+      var scale = cap / total;
       allocations.forEach(function (x) { x.rate *= scale; });
-      total = 100;
+      total = cap;
       normalized = true;
     }
     // 手動配分で recipients にいない候補者への分（棄権扱いになる分）。
@@ -968,8 +979,9 @@
    *                                        // 不出馬候補の票の配分の手動調整分のみ。
    *                                        // 指定のない不出馬候補は、同じ選挙区の
    *                                        // 残りの候補者全員へ思想座標の近さで
-   *                                        // 自動配分される（重み合計が100%超の
-   *                                        // ときだけ比例縮小、残りは棄権）。
+   *                                        // 自動配分される（合計80%まで。
+   *                                        // 重み合計が80%超のときだけ比例縮小し、
+   *                                        // 最低20%は棄権・白票）。
    *                                        // 手動配分で残りの候補者でなくなった
    *                                        // 相手への分は再正規化せず棄権扱い。
    *   voteTransfers: {candidateId: {to: candidateId, rate: %|null}}
@@ -1409,6 +1421,7 @@
     recommendationGroups: recommendationGroups,
     transferRateDetail: transferRateDetail,
     transferRate: transferRate,
+    AUTO_ALLOCATION_CAP: AUTO_ALLOCATION_CAP,
     voteAllocation: voteAllocation,
     migrateLegacyVoteTransfer: migrateLegacyVoteTransfer,
     simulate: simulate

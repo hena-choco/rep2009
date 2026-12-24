@@ -230,7 +230,7 @@ check("無所属・諸派には座標がない",
   check("推薦関係なら+15", approx(recommended - plain, 15));
 }
 
-// 6. 撤退時に残りの候補者全員へ自動配分される
+// 6. 撤退時に残りの候補者全員へ自動配分される（合計80%が上限）
 //    （岩手第4区: 小沢一郎・民主62.56%が撤退 → 社民・自民・幸福・共産へ）
 {
   const fromId = "iwate-4-1", districtId = "iwate-4";
@@ -245,15 +245,23 @@ check("無所属・諸派には座標がない",
   check("自動配分: 残りの候補者全員（4人）に配分される",
     alloc.manual === false && alloc.shares.length === 4 &&
     alloc.shares.every((a) => a.rate > 0));
-  check("自動配分: 重み合計100%超は比例縮小して合計100%・棄権0%",
-    alloc.normalized === true && approx(alloc.totalRate, 100, 0.001) &&
-    approx(alloc.abstainRate, 0, 0.001) &&
-    alloc.shares.reduce((a, x) => a + x.weight, 0) > 100);
-  check("自動配分: 近い政党ほど配分が多い（社民31.6 > 自民27.2 > 共産27.0 > 幸福14.3）",
-    approx(rateOf("iwate-4-2"), 31.6, 0.1) &&
-    approx(rateOf("iwate-4-3"), 27.2, 0.1) &&
-    approx(rateOf("iwate-4-5"), 27.0, 0.1) &&
-    approx(rateOf("iwate-4-4"), 14.3, 0.1) &&
+  check("自動配分: 重み合計80%超は比例縮小して合計80%・棄権20%",
+    alloc.normalized === true && approx(alloc.totalRate, 80, 0.001) &&
+    alloc.totalRate <= 80.001 && alloc.abstainRate >= 20 - 0.001 &&
+    approx(alloc.abstainRate, 20, 0.001) &&
+    alloc.shares.reduce((a, x) => a + x.weight, 0) > 80);
+  check("自動配分: 上限は80%（AUTO_ALLOCATION_CAP）",
+    engine.AUTO_ALLOCATION_CAP === 80);
+  // 配分比率（配分先同士の割合）は上限適用前（重み比）のまま
+  const weightSum = alloc.shares.reduce((a, x) => a + x.weight, 0);
+  check("自動配分: 配分比率は重み比のまま変わらない",
+    alloc.shares.every((a) =>
+      approx(a.rate / alloc.totalRate, a.weight / weightSum, 0.0001)));
+  check("自動配分: 近い政党ほど配分が多い（社民25.2 > 自民21.7 > 共産21.6 > 幸福11.4・棄権20.0）",
+    approx(rateOf("iwate-4-2"), 25.2, 0.1) &&
+    approx(rateOf("iwate-4-3"), 21.7, 0.1) &&
+    approx(rateOf("iwate-4-5"), 21.6, 0.1) &&
+    approx(rateOf("iwate-4-4"), 11.4, 0.1) &&
     rateOf("iwate-4-2") > rateOf("iwate-4-3") &&
     rateOf("iwate-4-5") > rateOf("iwate-4-4"));
   check("自動配分: 各配分先の得票に予測得票×配分割合が上乗せされる",
@@ -262,26 +270,35 @@ check("無所属・諸派には座標がない",
       rowOf(base, districtId, a.toId).share + fromShare * a.rate / 100, 0.01)));
   check("自動配分後も総480議席", total(moved) === 480);
 
-  // 重み合計が100%以下の場合はそのまま配分し、残りは棄権
+  // 重み合計が80%以下の場合は重みどおり配分し、残り（20%以上）は棄権
   // （北海道第3区: 森山佳則・幸福2.2%が撤退 → 自民・民主へ）
   const small = engine.simulate(data, { withdrawn: { "hokkaido-3-3": true } });
   const smallAlloc = small.districtResults
     .find((x) => x.district.districtId === "hokkaido-3").allocations[0];
-  check("自動配分: 重み合計100%以下はそのまま（合計75.5%・棄権24.5%）",
+  check("自動配分: 重み合計80%以下は重みどおり（合計75.5%・棄権24.5%）",
     smallAlloc.normalized === false &&
     approx(smallAlloc.totalRate, 75.5, 0.1) &&
     approx(smallAlloc.abstainRate, 24.5, 0.1) &&
     approx(smallAlloc.shares.find((a) => a.toId === "hokkaido-3-1").rate,
       engine.transferRate("hrp", "ldp"), 0.01));
 
-  // 配分関数の不変条件: どんな相手構成でも合計は100%以下
+  // 重み合計60%のケース: 配分合計60%・棄権40%（無所属関与は一律30%×2人）
+  const sixty = engine.voteAllocation("ind", [
+    { id: "a", party: "dpj" }, { id: "b", party: "ldp" }
+  ]);
+  check("自動配分: 重み合計60%なら配分60%・棄権40%（重みどおり）",
+    sixty.normalized === false && approx(sixty.totalRate, 60, 0.001) &&
+    approx(sixty.abstainRate, 40, 0.001) &&
+    sixty.allocations.every((a) => approx(a.rate, a.weight, 0.001)));
+  // 配分関数の不変条件: どんな相手構成でも合計は80%以下・棄権20%以上
   const synthetic = engine.voteAllocation("dpj", [
     { id: "a", party: "sdp" }, { id: "b", party: "jcp" },
     { id: "c", party: "ldp" }, { id: "d", party: "komei" },
     { id: "e", party: "dpj" }, { id: "f", party: "ind" }
   ]);
-  check("自動配分: 合計が100%を超えない（同政党・無所属混在でも）",
-    synthetic.totalRate <= 100.001 && synthetic.abstainRate >= 0);
+  check("自動配分: 合計が80%を超えず棄権20%以上（同政党・無所属混在でも）",
+    synthetic.totalRate <= 80.001 && synthetic.abstainRate >= 20 - 0.001 &&
+    approx(synthetic.totalRate, 80, 0.001));
   const none = engine.voteAllocation("dpj", []);
   check("自動配分: 配分先がいなければ全て棄権",
     none.totalRate === 0 && none.abstainRate === 100);
@@ -327,6 +344,24 @@ check("無所属・諸派には座標がない",
   check("手動配分: 合計100%超は比例縮小される（80+80 → 50+50）",
     approx(over.totalRate, 100, 0.001) &&
     over.allocations.every((a) => approx(a.rate, 50)));
+  // 手動配分には上限80%が適用されず、合計100%まで（一本化100%も）可能
+  const manualFull = engine.voteAllocation("dpj",
+    [{ id: "a", party: "sdp" }, { id: "b", party: "ldp" }],
+    { manualShares: { a: 60, b: 40 } });
+  check("手動配分: 合計100%まで配分でき棄権0%にできる",
+    manualFull.normalized === false &&
+    approx(manualFull.totalRate, 100, 0.001) &&
+    approx(manualFull.abstainRate, 0, 0.001));
+  const manualOneHotFull = engine.simulate(data, {
+    withdrawn: { [fromId]: true },
+    voteAllocations: { [fromId]: { manual: true, shares: { "iwate-4-2": 100 } } }
+  });
+  const manualOneHotAlloc = manualOneHotFull.districtResults
+    .find((x) => x.district.districtId === districtId).allocations[0];
+  check("手動配分: 1人へ100%一本化できる",
+    approx(manualOneHotAlloc.shares.find((a) => a.toId === "iwate-4-2").rate, 100) &&
+    approx(manualOneHotAlloc.totalRate, 100, 0.001) &&
+    approx(manualOneHotAlloc.abstainRate, 0, 0.001));
 
   // 複数候補の撤退はそれぞれ独立に配分して合算する
   // （岩手第4区: 民主・自民が撤退 → 社民は両方から受け取る）
@@ -346,17 +381,20 @@ check("無所属・諸派には座標がない",
       al.shares.every((a) => a.toId !== "iwate-4-1" && a.toId !== "iwate-4-3")));
 
   // 配分先が後から不出馬になった場合:
-  // 自動配分は残りの候補者で再正規化、手動配分は再正規化せず棄権扱い
+  // 自動配分は残りの候補者で再計算（上限80%適用）、
+  // 手動配分は再正規化せず棄権扱い
   const autoRecipientOut = engine.simulate(data, {
     withdrawn: { [fromId]: true, "iwate-4-2": true }
   });
   const autoOutAlloc = autoRecipientOut.districtResults
     .find((x) => x.district.districtId === districtId)
     .allocations.find((al) => al.fromId === fromId);
-  check("配分先の不出馬: 自動配分は残り3人で再正規化（合計100%・棄権0%）",
+  check("配分先の不出馬: 自動配分は残り3人で再計算し上限80%（合計80%・棄権20%）",
     autoOutAlloc.shares.length === 3 &&
-    approx(autoOutAlloc.totalRate, 100, 0.001) &&
-    approx(autoOutAlloc.abstainRate, 0, 0.001));
+    autoOutAlloc.totalRate <= 80.001 &&
+    approx(autoOutAlloc.totalRate, 80, 0.001) &&
+    approx(autoOutAlloc.abstainRate, 20, 0.001) &&
+    autoOutAlloc.shares.every((a) => a.toId !== "iwate-4-2"));
   const manualRecipientOut = engine.simulate(data, {
     withdrawn: { [fromId]: true, "iwate-4-2": true },
     voteAllocations: { [fromId]: { manual: true,
@@ -454,9 +492,13 @@ check("無所属・諸派には座標がない",
   check("配分UI: 合計100%を超える設定を制限する処理がある",
     appJs.includes("var maxAllowed = Math.max(0, 100 - others)") &&
     appJs.includes("合計100%まで"));
-  check("画面説明: 自動配分・再正規化の扱いが明記されている",
-    indexHtml.includes("残りの候補者全員へ思想座標の近さで自動配分") &&
-    indexHtml.includes("自動配分は残りの候補者で再正規化し、手動調整分は再正規化せず棄権扱い"));
+  check("画面説明: 自動配分の上限80%・再計算の扱いが明記されている",
+    indexHtml.includes("残りの候補者全員へ思想座標の近さで自動配分され（合計80%まで）") &&
+    indexHtml.includes("最低20%は棄権・白票扱い") &&
+    indexHtml.includes("自動配分は残りの候補者で再計算し（上限80%）、手動調整分は再正規化せず棄権扱い") &&
+    appJs.includes("自動配分は合計80%まで、残りは棄権・白票") &&
+    appJs.includes("自動配分は合計80%までで") &&
+    readme.includes("自動配分は合計80%を上限とし、最低20%は棄権・白票"));
   check("旧初期値のままの政党別固定票割合を新初期値へ移行する処理がある",
     appJs.includes("OLD_FIXED_VOTE_DEFAULTS") &&
     appJs.includes("c.fixedVoteShares[g.id] === OLD_FIXED_VOTE_DEFAULTS[g.id]"));
