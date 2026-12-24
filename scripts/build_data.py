@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""data/*.json（8ファイル）を js/data.js (window.SIM_DATA) に埋め込む生成スクリプト。
+"""data/*.json（9ファイル）を js/data.js (window.SIM_DATA) に埋め込む生成スクリプト。
 file:// でも fetch なしで動くよう、データをJSとして同梱する。
 使い方: python3 scripts/build_data.py
 """
@@ -24,6 +24,9 @@ def main():
     house = load("houseMembersPreDissolution2009.json")
     senate = load("senateMembers2009.json")
     senate_profiles = load("senateProfiles2009.json")
+    # 参院から衆院へ転じた議員の対応表（参院ID <-> 衆院候補者ID）。
+    # 首班指名・組閣のプールと参院集計で同一人物を二重に数えないために使う
+    senate_house_candidates = load("senateHouseCandidates2009.json")
 
     slim_profiles = {}
     for cid, p in profiles.items():
@@ -81,6 +84,11 @@ def main():
              "termEndYear": m.get("termEndYear"), "female": m.get("female"),
              "note": m.get("note")}
             for m in senate
+        ],
+        "senateHouseCandidates": [
+            {"senateId": m["senateId"], "candidateId": m["candidateId"],
+             "name": m["name"]}
+            for m in senate_house_candidates
         ],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

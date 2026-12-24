@@ -1,0 +1,20 @@
+[
+ {
+  "senateId": "senate-026",
+  "candidateId": "kanagawa-4-2",
+  "name": "浅尾慶一郎",
+  "note": "参議院議員から衆議院へ転じた候補者（神奈川第4区・みんなの党）"
+ },
+ {
+  "senateId": "senate-222",
+  "candidateId": "tokyo-12-3",
+  "name": "青木愛",
+  "note": "参議院議員から衆議院へ転じた候補者（東京第12区・民主党）"
+ },
+ {
+  "senateId": "senate-235",
+  "candidateId": "hyogo-8-3",
+  "name": "田中康夫",
+  "note": "参議院議員から衆議院へ転じた候補者（兵庫第8区・新党日本）"
+ }
+]

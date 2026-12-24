@@ -18,7 +18,8 @@ function check(label, cond, detail = "") {
   if (!cond) ok = false;
 }
 
-// app.js と同じ形の組閣母体プール（当選衆院議員＋参院議員）を組み立てる
+// app.js と同じ形の組閣母体プール（当選衆院議員＋参院議員。衆院へ
+// 転じた3人の参院側レコードは除く）を組み立てる
 const historicalNames = new Set(engine.HISTORICAL_CABINET.map((e) => e.name));
 function personTraits(profile, name) {
   const traits = engine.extractTraits(profile);
@@ -43,6 +44,7 @@ function buildPool(groups) {
     seen.add(id);
     const profile = data.profiles[id];
     pool.push({ name, house: "衆", group: engine.PARTY_TO_GROUP[party],
+      candidateId: id,
       reading: profile && profile.reading,
       wins: profile ? profile.houseWins : null,
       traits: personTraits(profile, name),
@@ -50,9 +52,13 @@ function buildPool(groups) {
   };
   result.districtResults.forEach((dr) => add(dr.winner.id, dr.winner.name, dr.winner.party));
   Object.entries(result.prWinners).forEach(([id, w]) => add(id, w.entry.name, w.party));
+  const excludedSenateIds = engine.excludedSenateIds(
+    data.senateHouseCandidates, {});
   for (const m of data.senateMembers) {
+    if (excludedSenateIds[m.id]) continue;
     const profile = data.senateProfiles[m.id];
     pool.push({ name: m.name, house: "参", group: MEMBER_GROUP[m.party],
+      senateId: m.id,
       reading: profile && profile.reading,
       wins: profile && typeof profile.senateWins === "number" ? profile.senateWins : null,
       traits: personTraits(profile, m.name),
@@ -77,7 +83,8 @@ check("無変更で史実議席・総480",
 //    首相1・自動提案13・空欄0
 const poolHist = buildPool(["dpj", "sdp", "pnp"]);
 const rowsHist = engine.proposeFormationCabinet({
-  winner: "鳩山由紀夫", preCabinet: engine.HISTORICAL_CABINET, pool: poolHist });
+  winner: "鳩山由紀夫", preCabinet: engine.HISTORICAL_CABINET, pool: poolHist,
+  senateHouseCandidates: data.senateHouseCandidates });
 const countsHist = countBySource(rowsHist);
 check("史実シナリオ: 基本14ポスト・首相は勝者",
   rowsHist.length === 14 &&
@@ -106,7 +113,8 @@ check("史実シナリオ: 閣僚経験者がいない分野は専門タグの�
 //    解散前内閣の基本ポスト12が同じポストへ再任、副総理のみ自動提案
 const poolLdp = buildPool(["ldp", "komei"]);
 const rowsLdp = engine.proposeFormationCabinet({
-  winner: "麻生太郎", preCabinet: engine.HISTORICAL_CABINET, pool: poolLdp });
+  winner: "麻生太郎", preCabinet: engine.HISTORICAL_CABINET, pool: poolLdp,
+  senateHouseCandidates: data.senateHouseCandidates });
 const countsLdp = countBySource(rowsLdp);
 check("再任シナリオ: 首相1・再任12・自動提案1（副総理）・空欄0",
   countsLdp.winner === 1 && countsLdp.reappointed === 12 &&
@@ -201,7 +209,7 @@ check("組閣画面に自動提案の明記と空欄／再適用ボタンがあ�
   appJs.includes('id="formation-repropose"') &&
   appJs.includes("初期配置は自動提案です"));
 check("手動変更は manual として記録され、初回表示時のみ提案する",
-  appJs.includes('state.formationCabinet[i].source = chosen ? "manual" : "";') &&
+  appJs.includes('row.source = chosen ? "manual" : "";') &&
   appJs.includes("if (!state.formationCabinet) {") &&
   appJs.includes("engine.proposeFormationCabinet({"));
 check("設定version 12で根拠を保存し、旧未操作デフォルトだけ移行する",

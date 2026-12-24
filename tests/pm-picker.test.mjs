@@ -7,10 +7,12 @@
 // 検索しないと表示されず、自民党・共産党などから選択できないように
 // 見えていた。ピッカー共通（内閣編成・組閣・首班指名・決選投票）で
 // 該当者全員を表示することを確認する。
-// あわせて、首班指名の指名対象が衆院当選議員480人＋参議院議員241人で、
+// あわせて、首班指名の指名対象が衆院当選議員480人＋参議院議員238人
+// （衆院へ転じた浅尾慶一郎・青木愛・田中康夫の参院側レコードを除く）で、
 // 社民党党首・福島瑞穂（福島みずほ、参院議員）を社民党・他党とも指名
 // できること、党首デフォルトと連立デフォルト（社民・国民新→鳩山由紀夫、
-// 鳩山318票）の関係、参院過半数121票（実数241人）を確認する。
+// 鳩山318票）の関係、参院過半数120票（実数238人）を確認する。
+// 不出馬切替で参院に戻ること・同名別人の区別は duplicate-persons.test.mjs。
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import vm from "node:vm";
@@ -93,23 +95,29 @@ const hatoyamaIndex = byReading.findIndex((m) => m.name === "鳩山由紀夫");
 check("鳩山由紀夫は氏名順で200人目以降（旧表示上限の外）",
   hatoyamaIndex >= 200, `(${hatoyamaIndex + 1}人目)`);
 
-// ---- 指名対象: 衆院当選議員480人＋参議院議員241人 ----
-const senateTally = {};
-for (const g of engine.DISPLAY_GROUPS) senateTally[g.id] = 0;
+// ---- 指名対象: 衆院当選議員480人＋参議院議員238人 ----
+// 参院集計は衆院へ立候補している参院議員3人を除く（民主108→106、
+// 新党日本1→0、実数241→238人）
 const MEMBER_GROUP = { "自由民主党": "ldp", "民主党": "dpj",
   "公明党": "komei", "社会民主党": "sdp", "日本共産党": "jcp",
   "国民新党": "pnp", "新党日本": "nippon", "新党大地": "daichi",
   "改革クラブ": "shoha", "沖縄社会大衆党": "sdp", "無所属": "ind" };
-for (const m of data.senateMembers) {
-  const gid = MEMBER_GROUP[m.party];
-  if (gid) senateTally[gid]++;
-}
-check("参院議席は実数241人（定数242・欠員1）",
+const senateTally = {};
+for (const g of engine.DISPLAY_GROUPS) senateTally[g.id] = 0;
+Object.assign(senateTally, engine.senateTally(data.senateMembers,
+  data.senateHouseCandidates, {}, MEMBER_GROUP));
+check("参院集計は衆院立候補の3人を除く実数238人（民主106・新党日本0）",
   data.senateMembers.length === 241 &&
-  Object.values(senateTally).reduce((a, n) => a + n, 0) === 241,
+  Object.values(senateTally).reduce((a, n) => a + n, 0) === 238 &&
+  senateTally.dpj === 106 && senateTally.nippon === 0 &&
+  senateTally.ldp === 82 && senateTally.komei === 21,
   JSON.stringify(senateTally));
-// app.js の nomineeMembers と同じ形（当選衆院議員＋参院議員）でプールを作る
-const senatePool = data.senateMembers.map((m) => {
+// app.js の nomineeMembers と同じ形（当選衆院議員＋参院議員）でプールを作る。
+// 衆院へ転じた3人の参院側レコードは除く
+const excludedSenateIds = engine.excludedSenateIds(
+  data.senateHouseCandidates, {});
+const senatePool = data.senateMembers
+  .filter((m) => !excludedSenateIds[m.id]).map((m) => {
   const profile = data.senateProfiles[m.id] || {};
   return { name: m.name, house: "参", partyName: m.party,
     caucus: m.group || "", constituency: m.constituency || "",
@@ -119,15 +127,15 @@ const senatePool = data.senateMembers.map((m) => {
     age: null, female: m.female, traits: [] };
 });
 const nominees = [...elected, ...senatePool];
-check("指名対象は衆院当選480人＋参院241人の721人で福島瑞穂（参・社民）を含む",
-  nominees.length === 721 &&
+check("指名対象は衆院当選480人＋参院238人の718人で福島瑞穂（参・社民）を含む",
+  nominees.length === 718 &&
   nominees.filter((m) => m.house === "衆").length === 480 &&
-  nominees.filter((m) => m.house === "参").length === 241 &&
+  nominees.filter((m) => m.house === "参").length === 238 &&
   nominees.some((m) => m.name === "福島瑞穂" && m.house === "参" &&
     m.group === "sdp") &&
   nominees.some((m) => m.name === "山口那津男" && m.house === "参" &&
     m.group === "komei"),
-  `(721人中、氏名の重複は衆参両方にいる青木愛・田中康夫・浅尾慶一郎の3人で` +
+  `(718人中、青木愛・田中康夫・浅尾慶一郎は当選衆院議員として1行ずつで` +
   `一意な氏名は${new Set(nominees.map((m) => m.name)).size}人)`);
 
 // ---- デフォルト投票先: app.js の実関数 defaultPmVotes を実行する ----
@@ -179,9 +187,13 @@ check("首班指名デフォルト維持: 鳩山由紀夫318票・母体は民�
   ["dpj", "sdp", "pnp"].every((g) => pmDefault.nominatingParties.includes(g)) &&
   pmDefault.nominatingParties.length === 3,
   JSON.stringify(pmDefault.house.round1));
-check("デフォルト参院票: 鳩山由紀夫118票（民主108＋社民6＋国民新4）・合計241",
-  pmDefault.senate.round1["鳩山由紀夫"] === 118 &&
-  Object.values(pmDefault.senate.round1).reduce((a, n) => a + n, 0) === 241,
+check("デフォルト参院票: 鳩山由紀夫116票（民主106＋社民6＋国民新4）・合計238・過半数120で決選投票",
+  pmDefault.senate.round1["鳩山由紀夫"] === 116 &&
+  Object.values(pmDefault.senate.round1).reduce((a, n) => a + n, 0) === 238 &&
+  pmDefault.senate.total === 238 && pmDefault.senate.majority === 120 &&
+  pmDefault.senate.decisiveRound === 2 &&
+  pmDefault.senate.runoff["鳩山由紀夫"] === 116 &&
+  pmDefault.senate.winner === "鳩山由紀夫",
   JSON.stringify(pmDefault.senate.round1));
 
 // ---- 福島瑞穂（福島みずほ、参院議員）の指名 ----
@@ -210,7 +222,7 @@ check("勝者が参院議員・福島瑞穂で母体外でも首相ポストに�
   appJs.includes("勝者が参院議員で組閣母体に含まれない場合も首相ポストに置けるよう加える"),
   JSON.stringify(pmSenateWinner.nominatingParties));
 
-// ---- 参院過半数121票（実数241人） ----
+// ---- 参院過半数（母数から計算。母数241人なら121票） ----
 const pmSenate121 = engine.pmElection(
   { dpj: 480 }, { dpj: 121, ldp: 120 },
   { dpj: "鳩山由紀夫", ldp: "麻生太郎" }, {});
@@ -221,11 +233,12 @@ check("参院過半数121票で第1回投票で決まる（実数241人）",
 const pmSenate120 = engine.pmElection(
   { dpj: 480 }, { dpj: 120, ldp: 100, jcp: 21 },
   { dpj: "鳩山由紀夫", ldp: "麻生太郎", jcp: "志位和夫" }, {});
-check("参院120票では過半数に届かず決選投票になる",
+check("参院120票では過半数に届かず決選投票になる（母数241人の場合）",
   pmSenate120.senate.decisiveRound === 2 &&
   pmSenate120.senate.round1["鳩山由紀夫"] === 120 &&
-  appJs.includes('pmGraphHtml("参議院 第1回投票", pm.senate.breakdown1, 241, 121)') &&
-  appJs.includes("過半数は衆241票・参121票（参院は定数242・欠員1で実数241人）"));
+  pmSenate120.senate.total === 241 && pmSenate120.senate.majority === 121 &&
+  appJs.includes("pm.senate.total, pm.senate.majority") &&
+  appJs.includes("衆院立候補の参院議員"));
 
 const crossVotes = { ...defaultVotes, ldp: "鳩山由紀夫", jcp: "鳩山由紀夫" };
 const pmCross = engine.pmElection(houseTally, senateTally, crossVotes, {});
@@ -298,7 +311,7 @@ check("決選投票で共産党・公明党が参院議員・福島瑞穂を指�
 
 // 首班指名・決選投票ともピッカーのプールは衆院当選議員＋参院議員全員
 // （政党で絞らない）
-check("首班指名・決選投票のピッカーは衆480＋参241人をプールにする",
+check("首班指名・決選投票のピッカーは衆480＋参238人をプールにする",
   (appJs.match(/pool: nominees,/g) || []).length === 2 &&
   appJs.includes("function nomineeMembers(result)") &&
   appJs.includes('sdp: "福島瑞穂"') &&
@@ -340,7 +353,7 @@ const documentStub = {
   },
 };
 const pickerApi = new Function(
-  "document", "esc", "partyTag", "traitTagsHtml", "fillTraitFilter",
+  "document", "esc", "partyTag", "traitTagsHtml", "fillTraitFilter", "engine",
   `"use strict";
    var pickerState = null;
    ${extractFunction("matchesTraitFilter")}
@@ -355,7 +368,8 @@ const pickerApi = new Function(
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
   () => "",
   () => "",
-  (el) => { el.innerHTML = '<option value="">全特性</option>'; }
+  (el) => { el.innerHTML = '<option value="">全特性</option>'; },
+  engine
 );
 
 // フィルタに前回の絞り込みが残っていても、開くたび全政党・全会派に戻る
@@ -379,21 +393,26 @@ check("ピッカー初期フィルタは全政党・全会派（検索も空）"
   elements["picker-party"].innerHTML.includes("社会民主党"));
 
 const listHtml = elements["picker-list"].innerHTML;
+// 選択ボタンは人物キー（候補者ID・参院ID優先）で人物を特定する
 const selectNames = [...listHtml.matchAll(/data-picker-select="([^"]+)"/g)]
   .map((m) => m[1]);
-check("ピッカーが衆480＋参241人の721人全員を表示する（200人超に到達可能）",
-  selectNames.length === 721 &&
+const hatoyamaKey = engine.personKey(
+  nominees.find((m) => m.name === "鳩山由紀夫"));
+const fukushimaKey = engine.personKey(
+  nominees.find((m) => m.name === "福島瑞穂"));
+check("ピッカーが衆480＋参238人の718人全員を表示する（200人超に到達可能）",
+  selectNames.length === 718 &&
   new Set(selectNames).size === 718 &&
-  selectNames.includes("鳩山由紀夫") &&
-  selectNames.includes("福島瑞穂") &&
-  selectNames.indexOf("鳩山由紀夫") >= 200 &&
-  elements["picker-note"].textContent === "該当 721人（全員表示）",
-  `(表示${selectNames.length}人・鳩山由紀夫は${selectNames.indexOf("鳩山由紀夫") + 1}人目)`);
+  selectNames.includes(hatoyamaKey) &&
+  selectNames.includes(fukushimaKey) &&
+  selectNames.indexOf(hatoyamaKey) >= 200 &&
+  elements["picker-note"].textContent === "該当 718人（全員表示）",
+  `(表示${selectNames.length}人・鳩山由紀夫は${selectNames.indexOf(hatoyamaKey) + 1}人目)`);
 
 // 200人目以降の鳩山由紀夫の「選択」ボタンを実際に押して選べる
 const hatoyamaButton = elements["picker-list"]
   .querySelectorAll("[data-picker-select]")
-  .find((b) => b.dataset.pickerSelect === "鳩山由紀夫");
+  .find((b) => b.dataset.pickerSelect === hatoyamaKey);
 if (hatoyamaButton && hatoyamaButton._click) hatoyamaButton._click();
 check("鳩山由紀夫の選択ボタンを押すと投票先として選べる",
   !!hatoyamaButton && chosen !== null && chosen.name === "鳩山由紀夫" &&
@@ -407,7 +426,7 @@ pickerApi.openPicker({
 });
 const fukushimaButton = elements["picker-list"]
   .querySelectorAll("[data-picker-select]")
-  .find((b) => b.dataset.pickerSelect === "福島瑞穂");
+  .find((b) => b.dataset.pickerSelect === fukushimaKey);
 if (fukushimaButton && fukushimaButton._click) fukushimaButton._click();
 check("福島瑞穂（参・社民）の選択ボタンを押すと投票先として選べる",
   !!fukushimaButton && chosen !== null && chosen.name === "福島瑞穂" &&
@@ -433,9 +452,9 @@ check("政党フィルタで参院の日本共産党のみに絞り込める（7
   JSON.stringify(jcpNames));
 elements["picker-party"].value = "";
 pickerApi.renderPickerList();
-check("フィルタを全政党に戻すと721人全員が再び表示される",
+check("フィルタを全政党に戻すと718人全員が再び表示される",
   [...elements["picker-list"].innerHTML
-    .matchAll(/data-picker-select="([^"]+)"/g)].length === 721);
+    .matchAll(/data-picker-select="([^"]+)"/g)].length === 718);
 
 // 内閣編成（解散前衆参719人）でも全員表示される
 const memberPool = [
@@ -458,6 +477,48 @@ check("内閣編成ピッカーも解散前衆参719人全員を表示する",
   memberPool.length === 719 && memberNames.length === 719 &&
   elements["picker-note"].textContent === "該当 719人（全員表示）",
   `(表示${memberNames.length}人)`);
+
+// PM_LEADERS の全エントリが指名対象プール（無変更時の衆院当選議員＋
+// 参院議員）で自党区分として解決できるか。氏名表記のずれがあると
+// デフォルト投票先が黙って代替候補に落ちるため、ここで検出する。
+// 例外は落選した太田昭宏（代替は山口那津男）と議席のない大川隆法のみ。
+{
+  const pmLeaders = Object.fromEntries(
+    [...appJs.match(/var PM_LEADERS = \{[^}]+\};/)[0]
+      .matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const memberPartyGroup = Object.fromEntries(
+    [...appJs.match(/var MEMBER_PARTY_GROUP = \{[^}]+\};/)[0]
+      .matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const nomineePool = [];
+  const nomineeSeen = new Set();
+  for (const dr of base.districtResults) {
+    if (dr.winner && !nomineeSeen.has(dr.winner.id)) {
+      nomineeSeen.add(dr.winner.id);
+      nomineePool.push({ name: dr.winner.name,
+        group: engine.PARTY_TO_GROUP[dr.winner.party] || "shoha" });
+    }
+  }
+  for (const [id, w] of Object.entries(base.prWinners)) {
+    if (!nomineeSeen.has(id)) {
+      nomineeSeen.add(id);
+      nomineePool.push({ name: w.entry.name,
+        group: engine.PARTY_TO_GROUP[w.party] || "shoha" });
+    }
+  }
+  for (const m of data.senateMembers) {
+    if (excludedSenateIds[m.id]) continue; // 衆院へ転じた3人の参院側は除く
+    nomineePool.push({ name: m.name,
+      group: memberPartyGroup[m.party] || "ind" });
+  }
+  const unresolvedLeaders = Object.entries(pmLeaders)
+    .filter(([g, name]) => !nomineePool.some(
+      (m) => m.name === name && m.group === g))
+    .map(([g, name]) => `${g}:${name}`);
+  check("PM_LEADERSが指名対象プールで自党区分として解決できる（既知の落選例外を除く）",
+    JSON.stringify(unresolvedLeaders) ===
+      JSON.stringify(["komei:太田昭宏", "hrp:大川隆法"]),
+    `(未解決=${unresolvedLeaders.join(",") || "なし"})`);
+}
 
 console.log(ok ? "\n首班指名ピッカー検証: 全項目OK" : "\n首班指名ピッカー検証: NGあり");
 process.exit(ok ? 0 : 1);

@@ -238,16 +238,15 @@ check("構成サマリーの人数計算（兼任1人・判定不能を除外）
 // 首班指名: 史実議席で各党が自党候補へ投票すると鳩山由紀夫が過半数で勝つ
 const houseTally = Object.fromEntries(
   Object.entries(base.tally).map(([g, t]) => [g, t.total]));
-const senateTally = {};
-for (const g of engine.DISPLAY_GROUPS) senateTally[g.id] = 0;
 const MEMBER_GROUP = { "自由民主党": "ldp", "民主党": "dpj",
   "公明党": "komei", "社会民主党": "sdp", "日本共産党": "jcp",
   "国民新党": "pnp", "新党日本": "nippon", "新党大地": "daichi",
   "改革クラブ": "shoha", "沖縄社会大衆党": "sdp", "無所属": "ind" };
-for (const m of data.senateMembers) {
-  const gid = MEMBER_GROUP[m.party];
-  if (gid) senateTally[gid]++;
-}
+// 参院集計は衆院へ立候補している参院議員3人を除く（実数238人）
+const senateTally = {};
+for (const g of engine.DISPLAY_GROUPS) senateTally[g.id] = 0;
+Object.assign(senateTally, engine.senateTally(data.senateMembers,
+  data.senateHouseCandidates, {}, MEMBER_GROUP));
 // 党首デフォルト（公明は代表・太田昭宏の落選により後任の山口那津男、
 // 社民は参院議員の福島瑞穂、諸派は改革クラブ代表・渡辺秀央）
 const votes = { dpj: "鳩山由紀夫", ldp: "麻生太郎", komei: "山口那津男",
@@ -307,7 +306,8 @@ check("参院プロフィール241人分（略歴215人、読み190人、学歴1
   senateProfiles.filter((p) => typeof p.senateWins === "number").length === 205,
   `(n=${senateProfiles.length})`);
 
-// 首班指名グラフ用 breakdown: 票数合計が衆480・参241と一致
+// 首班指名グラフ用 breakdown: 票数合計が衆480・参238と一致
+// （参院は衆院立候補の3人を除く実数238人）
 function breakdownTotal(bd) {
   return Object.values(bd || {}).reduce((a, r) => a + r.total, 0);
 }
@@ -315,11 +315,11 @@ function breakdownPartyTotal(bd) {
   return Object.values(bd || {}).reduce(
     (a, r) => a + Object.values(r.byParty).reduce((x, y) => x + y, 0), 0);
 }
-check("首班指名 breakdown 合計: 衆480・参241",
+check("首班指名 breakdown 合計: 衆480・参238",
   breakdownTotal(pm.house.breakdown1) === 480 &&
   breakdownPartyTotal(pm.house.breakdown1) === 480 &&
-  breakdownTotal(pm.senate.breakdown1) === 241 &&
-  breakdownPartyTotal(pm.senate.breakdown1) === 241,
+  breakdownTotal(pm.senate.breakdown1) === 238 &&
+  breakdownPartyTotal(pm.senate.breakdown1) === 238 &&
   `(衆=${breakdownTotal(pm.house.breakdown1)}, 参=${breakdownTotal(pm.senate.breakdown1)})`);
 check("首班指名 breakdown: 鳩山由紀夫308票は民主党票のみ",
   pm.house.breakdown1["鳩山由紀夫"].total === 308 &&
