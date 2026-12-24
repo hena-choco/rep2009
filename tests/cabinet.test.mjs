@@ -248,9 +248,11 @@ for (const m of data.senateMembers) {
   const gid = MEMBER_GROUP[m.party];
   if (gid) senateTally[gid]++;
 }
-const votes = { dpj: "鳩山由紀夫", ldp: "麻生太郎", komei: "太田昭宏",
+// 党首デフォルト（公明は代表・太田昭宏の落選により後任の山口那津男、
+// 社民は参院議員の福島瑞穂、諸派は改革クラブ代表・渡辺秀央）
+const votes = { dpj: "鳩山由紀夫", ldp: "麻生太郎", komei: "山口那津男",
   jcp: "志位和夫", sdp: "福島瑞穂", your: "渡辺喜美", pnp: "亀井静香",
-  nippon: "田中康夫", daichi: "鈴木宗男", ind: "平沼赳夫" };
+  nippon: "田中康夫", daichi: "鈴木宗男", shoha: "渡辺秀央", ind: "平沼赳夫" };
 const pm = engine.pmElection(houseTally, senateTally, votes, {});
 check("首班指名: 鳩山由紀夫が衆議院で過半数（308票）",
   pm.winner === "鳩山由紀夫" && pm.house.round1["鳩山由紀夫"] === 308 &&

@@ -69,9 +69,11 @@
     hrp: "hrp", kaikakuClub: "shoha", honshitsu: "shoha", other: "shoha", ind: "ind"
   };
 
-  // 首班指名のデフォルト投票先（連立相手は連立の首相候補を指名する）。
+  // 首班指名の連立デフォルト（連立相手は連立の首相候補を指名する）。
   // 2009年は民主党・社民党・国民新党の連立で、社民・国民新とも鳩山由紀夫を指名した。
-  // 以前は各党とも自党候補がデフォルトだったため、連立相手が組閣母体に入らなかった。
+  // 党首デフォルト（社民＝福島瑞穂、国民新＝亀井静香など）は app.js の
+  // PM_LEADERS にあり、連立デフォルトがそれに優先する。指名対象は
+  // 衆院当選議員480人＋参議院議員241人で、参院議員の党首も指名できる。
   var PM_COALITION_DEFAULTS = { sdp: "鳩山由紀夫", pnp: "鳩山由紀夫" };
 
   // ---- 固定票・浮動票 ----
@@ -804,8 +806,10 @@
     var rowByPost = {};
     rows.forEach(function (row) { rowByPost[row.post] = row; });
     var used = {}; // 提案で重複配置しない人物（再任・勝者を含む）
-    // 1) 首相は勝者（母体内にいる場合のみ。従来仕様どおり）
-    if (winner && poolByName[winner]) {
+    // 1) 首相は勝者。勝者が参院議員で組閣母体（pool）に含まれない場合も
+    // 首相ポストに置けるよう、pool の有無によらず勝者を配置する
+    // （app.js 側でも勝者を組閣プールへ加えて選択・表示できるようにする）。
+    if (winner) {
       rowByPost["内閣総理大臣"].member = winner;
       rowByPost["内閣総理大臣"].source = "winner";
       rowByPost["内閣総理大臣"].reason = "首班指名の勝者";

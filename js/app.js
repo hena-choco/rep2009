@@ -134,7 +134,11 @@
       // version 11: 思想座標を4軸（経済・安全保障・価値観・エネルギー）に
       // 変更。旧設定（version 10以前）の座標配列は2番目の要素を除いて
       // 読み込み、version 7以前はエネルギー軸に初期値を補う。手動配分は不変。
-      version: 11, support: state.support,
+      // version 12: 首班指名の指名対象に参議院議員を追加し、党首デフォルトを
+      // 更新（社民＝福島瑞穂など）。旧設定（version 11以前）で旧デフォルトの
+      // ままだった公明・無所属の投票先は新デフォルトへ移行し、手動で変えた
+      // 投票先（参院議員への投票先を含む）はそのまま保持する。
+      version: 12, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       indFixedVoteShares: state.indFixedVoteShares,
@@ -298,6 +302,16 @@
       Object.keys(engine.PM_COALITION_DEFAULTS || {}).forEach(function (gid) {
         delete state.pmVotes[gid];
       });
+    }
+    // version 11以前は首班指名の指名対象が衆院当選議員のみで、公明党は
+    // 代表・太田昭宏の落選により当選回数最多の坂口力、無所属は中村喜四郎が
+    // 自動デフォルトだった。旧デフォルトと一致する投票先だけを破棄して
+    // 新デフォルト（公明＝山口那津男、無所属＝平沼赳夫）を適用し、
+    // 手動で選び直した投票先は保持する。参院議員への投票先も保持される
+    // （指名対象の判定は首班指名画面の pmContext が衆参両方で行う）。
+    if (!(typeof c.version === "number" && c.version >= 12)) {
+      if (state.pmVotes.komei === "坂口力") delete state.pmVotes.komei;
+      if (state.pmVotes.ind === "中村喜四郎") delete state.pmVotes.ind;
     }
     var formation = c.formationCabinet || c.cabinet || null;
     if (Array.isArray(formation)) {
@@ -2131,8 +2145,9 @@
       return true;
     });
     sortPeople(rows, sortMode);
-    // 該当者全員を表示する。首班指名では当選議員480人、内閣編成では
-    // 解散前衆参719人が対象になりうるが、この規模の表描画は問題ない。
+    // 該当者全員を表示する。首班指名では衆院当選議員480人＋参議院議員
+    // 241人の721人、内閣編成では解散前衆参719人が対象になりうるが、
+    // この規模の表描画は問題ない。
     // 先頭だけに絞ると、氏名順で後ろの議員（鳩山由紀夫など）が
     // 検索しない限り選択できず、他党候補を選べないように見えてしまう。
     var shown = rows;
@@ -2260,10 +2275,26 @@
   }
 
   // ---- 首班指名 ----
+  // 党首デフォルト（2009年8月30日投開票時点の党首。自党候補がデフォルト）。
+  // 社民党党首の福島瑞穂（福島みずほ）は参議院議員のため、指名対象には
+  // 参院議員も含める。ただし連立相手の社民・国民新は、党首デフォルトより
+  // 連立デフォルト（engine.PM_COALITION_DEFAULTS＝鳩山由紀夫）が優先される。
+  // 連立相手でなくなった場合や投票先を選び直す場合の基準が党首デフォルト。
+  // 国民新党は投開票時点の代表・綿貫民輔が落選して代表代行の亀井静香が
+  // 代表に昇格したため亀井静香、諸派は参院の改革クラブ代表・渡辺秀央、
+  // 無所属は党首がないため史実の首班指名で無所属票を受けた平沼赳夫とする。
+  // 幸福実現党総裁・大川隆法は落選し議席もないため通常は表示されないが、
+  // シミュレーションで当選した場合は党首デフォルトとして使われる。
   var PM_LEADERS = {
     dpj: "鳩山由紀夫", ldp: "麻生太郎", komei: "太田昭宏", jcp: "志位和夫",
-    your: "渡辺喜美", pnp: "亀井静香", nippon: "田中康夫", daichi: "鈴木宗男"
+    sdp: "福島瑞穂", your: "渡辺喜美", pnp: "亀井静香", nippon: "田中康夫",
+    daichi: "鈴木宗男", hrp: "大川隆法", shoha: "渡辺秀央", ind: "平沼赳夫"
   };
+  // 党首が落選等で指名対象（衆院当選議員・参院議員）にいない場合の代替。
+  // 公明党代表・太田昭宏は落選し、後任代表の山口那津男（参院議員）が
+  // 史実の首班指名でも公明党票を受けた。シミュレーションで太田昭宏が
+  // 当選した場合は党首デフォルト（太田昭宏）が使われる。
+  var PM_LEADER_FALLBACKS = { komei: "山口那津男" };
   function electedMembers(result) {
     // [{name, house, partyName, caucus, constituency, group, wins, age,
     //   female, traits, cabinetExperience, candidateId}]
@@ -2307,28 +2338,48 @@
     });
     return tally;
   }
+  // 首班指名の指名対象: 衆院当選議員480人＋参議院議員241人（首相は
+  // 国会議員から指名されるため、参院議員の党首・福島瑞穂なども指名できる。
+  // どの政党も全員を指名可能で、決選投票でも同じプールを使う）。
+  function nomineeMembers(result) {
+    var list = electedMembers(result);
+    memberPool.forEach(function (m) {
+      if (m.house === "参") list.push(m);
+    });
+    return list;
+  }
   function defaultPmVotes(result) {
-    var elected = electedMembers(result);
+    var nominees = nomineeMembers(result);
     var votes = {};
     GROUPS.forEach(function (g) {
-      var mine = elected.filter(function (m) { return m.group === g.id; });
+      var mine = nominees.filter(function (m) { return m.group === g.id; });
       if (!mine.length) return;
+      // 連立デフォルトが党首デフォルトに優先する（社民・国民新→鳩山由紀夫）
       var coalitionLeader = (engine.PM_COALITION_DEFAULTS || {})[g.id];
-      if (coalitionLeader && elected.some(function (m) { return m.name === coalitionLeader; })) {
+      if (coalitionLeader && nominees.some(function (m) { return m.name === coalitionLeader; })) {
         votes[g.id] = coalitionLeader;
         return;
       }
       var leader = PM_LEADERS[g.id];
       if (leader && mine.some(function (m) { return m.name === leader; })) {
         votes[g.id] = leader;
-      } else {
-        mine.sort(function (a, b) {
-          var wa = (data.profiles[a.candidateId] || {}).houseWins || 0;
-          var wb = (data.profiles[b.candidateId] || {}).houseWins || 0;
-          return wb - wa;
-        });
-        votes[g.id] = mine[0].name;
+        return;
       }
+      var fallbackLeader = PM_LEADER_FALLBACKS[g.id];
+      if (fallbackLeader && mine.some(function (m) { return m.name === fallbackLeader; })) {
+        votes[g.id] = fallbackLeader;
+        return;
+      }
+      // 党首・代替とも指名対象にいない場合は、当選回数最多の自党議員
+      // （衆院当選議員を優先し、いなければ参院議員から選ぶ）
+      var houseMine = mine.filter(function (m) { return m.house === "衆"; });
+      var pool = houseMine.length ? houseMine : mine;
+      pool.sort(function (a, b) {
+        var wa = (data.profiles[a.candidateId] || {}).houseWins || a.wins || 0;
+        var wb = (data.profiles[b.candidateId] || {}).houseWins || b.wins || 0;
+        return wb - wa;
+      });
+      votes[g.id] = pool[0].name;
     });
     return votes;
   }
@@ -2367,11 +2418,14 @@
   function pmContext() {
     var r = runSimulation();
     var elected = electedMembers(r);
-    var electedNames = {};
-    elected.forEach(function (m) { electedNames[m.name] = m; });
+    var nominees = nomineeMembers(r);
+    var nomineeNames = {};
+    nominees.forEach(function (m) { nomineeNames[m.name] = m; });
     var defaults = defaultPmVotes(r);
     GROUPS.forEach(function (g) {
-      if (!state.pmVotes[g.id] || !electedNames[state.pmVotes[g.id]]) {
+      // 保存済みの投票先が指名対象（衆院当選議員・参院議員）にいれば保持し、
+      // いない場合だけデフォルトへ戻す（参院議員への投票先も保持される）
+      if (!state.pmVotes[g.id] || !nomineeNames[state.pmVotes[g.id]]) {
         if (defaults[g.id]) state.pmVotes[g.id] = defaults[g.id];
         else delete state.pmVotes[g.id];
       }
@@ -2379,12 +2433,13 @@
     var houseTally = {}, sTally = senateTally();
     GROUPS.forEach(function (g) { houseTally[g.id] = r.tally[g.id].total; });
     var pm = engine.pmElection(houseTally, sTally, state.pmVotes, state.pmRunoffVotes);
-    return { result: r, elected: elected, houseTally: houseTally, senateTally: sTally, pm: pm };
+    return { result: r, elected: elected, nominees: nominees,
+      houseTally: houseTally, senateTally: sTally, pm: pm };
   }
 
   function renderPm() {
     var ctx = pmContext();
-    var r = ctx.result, elected = ctx.elected;
+    var nominees = ctx.nominees;
     var houseTally = ctx.houseTally, sTally = ctx.senateTally, pm = ctx.pm;
 
     function totalsText(totals) {
@@ -2392,8 +2447,8 @@
         .map(function (n) { return esc(n) + " " + totals[n] + "票"; }).join("／") || "—";
     }
     var html =
-      "<p>政党ごとに当選議員から投票先を選べます。" +
-      "過半数は衆241票・参121票（参院は定数242・欠員1）です。</p>" +
+      "<p>政党ごとに衆院当選議員・参議院議員から投票先を選べます。" +
+      "過半数は衆241票・参121票（参院は定数242・欠員1で実数241人）です。</p>" +
       "<table><tr><th>政党</th><th class='num'>衆議院議席</th><th class='num'>参議院議席</th>" +
       "<th>投票先候補者</th>" +
       (pm.house.decisiveRound === 2 || pm.senate.decisiveRound === 2
@@ -2449,7 +2504,7 @@
         var gid = b.dataset.pickPmVote;
         openPicker({
           title: groupById[gid].name + " の投票先候補者を選択",
-          pool: elected,
+          pool: nominees,
           onSelect: function (chosen) {
             if (chosen) state.pmVotes[gid] = chosen.name;
             else delete state.pmVotes[gid];
@@ -2463,7 +2518,7 @@
         var gid = b.dataset.pickPmRunoff;
         openPicker({
           title: groupById[gid].name + " の決選投票先を選択",
-          pool: elected,
+          pool: nominees,
           onSelect: function (chosen) {
             if (chosen) state.pmRunoffVotes[gid] = chosen.name;
             else delete state.pmRunoffVotes[gid];
@@ -2496,6 +2551,13 @@
     memberPool.forEach(function (m) {
       if (m.house === "参" && eligible[m.group]) pool.push(m);
     });
+    // 勝者が参院議員で組閣母体に含まれない場合も首相ポストに置けるよう加える
+    if (pm.winner && !pool.some(function (m) { return m.name === pm.winner; })) {
+      var winnerEntry = elected.concat(memberPool).filter(function (m) {
+        return m.name === pm.winner;
+      })[0];
+      if (winnerEntry) pool.push(winnerEntry);
+    }
     var poolNames = {};
     pool.forEach(function (m) { poolNames[m.name] = true; });
 

@@ -487,12 +487,12 @@ check("無所属・諸派には座標がない",
       .allocations[0].shares.find((a) => a.toId === "iwate-4-3").rate, 10));
 }
 
-// 7. 設定保存（version 11）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
+// 7. 設定保存（version 12）に新項目が含まれ、旧設定でも壊れない形か（静的確認）
 {
   const appJs = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  check("設定versionが11に上がっている（思想座標4軸）", /version: 11/.test(appJs));
+  check("設定versionが12に上がっている（首班指名の参院議員指名）", /version: 12/.test(appJs));
   check("設定に固定票割合（政党別・諸派党派別・無所属候補者別）等が含まれる",
     appJs.includes("fixedVoteShares: state.fixedVoteShares") &&
     appJs.includes("shohaFixedVoteShares: state.shohaFixedVoteShares") &&

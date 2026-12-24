@@ -204,8 +204,8 @@ check("手動変更は manual として記録され、初回表示時のみ提�
   appJs.includes('state.formationCabinet[i].source = chosen ? "manual" : "";') &&
   appJs.includes("if (!state.formationCabinet) {") &&
   appJs.includes("engine.proposeFormationCabinet({"));
-check("設定version 11で根拠を保存し、旧未操作デフォルトだけ移行する",
-  /version: 11/.test(appJs) &&
+check("設定version 12で根拠を保存し、旧未操作デフォルトだけ移行する",
+  /version: 12/.test(appJs) &&
   appJs.includes("untouchedOldFormation") &&
   appJs.includes("formationCabinet: state.formationCabinet"));
 
