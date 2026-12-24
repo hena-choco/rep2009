@@ -17,7 +17,7 @@
  *
  * 票の配分（候補者調整で不出馬にした候補者から同じ選挙区の残りの候補者へ）:
  *   撤退候補の予測得票は、同じ選挙区の残りの候補者全員へ思想座標の近さに
- *   応じて自動配分される。各残存候補への従来の移転率（思想座標5軸・
+ *   応じて自動配分される。各残存候補への従来の移転率（思想座標4軸・
  *   各-5〜+5の距離から計算）を重みとし、自動配分は合計80%を上限とする
  *   （最低20%は棄権・白票）。重み合計が80%を超える場合は配分比率を
  *   保ったまま比例縮小して合計80%にし、80%以下の場合は重みどおり
@@ -178,30 +178,29 @@
   }
 
   // ---- 思想座標と票の移転率 ----
-  // 5軸（各-5〜+5）。座標は公約に基づく暫定評価であり、支持率・政策画面で
+  // 4軸（各-5〜+5）。座標は公約に基づく暫定評価であり、支持率・政策画面で
   // 政党ごとに変更できる。無所属・諸派には座標を置かない。
   var COORDINATE_AXES = [
     { id: "economy", label: "経済", name: "経済", negative: "市場重視", positive: "再分配" },
-    { id: "state", label: "市場介入", name: "市場介入", negative: "民間主導", positive: "国家主導" },
     { id: "constitution", label: "安全保障", name: "安全保障", negative: "護憲", positive: "改憲" },
     { id: "society", label: "価値観", name: "価値観", negative: "保守", positive: "リベラル" },
     { id: "energy", label: "エネルギー", name: "エネルギー", negative: "原発推進", positive: "脱原発" }
   ];
-  // 表示区分ID -> [経済, 市場介入, 安全保障, 価値観, エネルギー]
+  // 表示区分ID -> [経済, 安全保障, 価値観, エネルギー]
   // エネルギー軸（-5原発推進／+5脱原発）の初期値は暫定評価で、2009年は
   // 自民-4・民主-3・公明-2・共産+3・社民+5・みんな-2・国民新-3・
   // 新党日本+2・新党大地-2・幸福実現-5。
   var PARTY_COORDINATES = {
-    ldp: [-1, 2, 4, -3, -4],
-    dpj: [3, 1, -1, 2, -3],
-    komei: [2, 1, -1, 1, -2],
-    jcp: [5, 4, -5, 4, 3],
-    sdp: [4, 3, -5, 5, 5],
-    your: [-4, -5, 2, 0, -2],
-    pnp: [2, 5, 2, -3, -3],
-    nippon: [3, 2, -1, 2, 2],
-    daichi: [2, 4, -1, 0, -2],
-    hrp: [-4, -4, 5, -5, -5]
+    ldp: [-1, 4, -3, -4],
+    dpj: [3, -1, 2, -3],
+    komei: [2, -1, 1, -2],
+    jcp: [5, -5, 4, 3],
+    sdp: [4, -5, 5, 5],
+    your: [-4, 2, 0, -2],
+    pnp: [2, 2, -3, -3],
+    nippon: [3, -1, 2, 2],
+    daichi: [2, -1, 0, -2],
+    hrp: [-4, 5, -5, -5]
     // shoha（諸派）・ind（無所属）は座標なし（移転率は一律30%）
   };
   // 連立関係（解散前の自民＋公明、選挙後の民主＋社民＋国民新）。
@@ -215,14 +214,29 @@
         (pair[0] === groupB && pair[1] === groupA);
     });
   }
-  // 初期座標に利用者の上書き（表示区分ID -> [5軸]）を重ねる。
-  // 旧設定（4軸）の上書きには5軸目（エネルギー）の初期値を補う。
+  // 旧設定の座標配列を現行の4軸 [経済, 安全保障, 価値観, エネルギー] へ
+  // 変換する。version 8〜10 の5要素配列は2番目の要素を除き、version 7以前の
+  // 4要素配列（エネルギー軸なし）は2番目の要素を除いてエネルギーに初期値
+  // （base の4番目）を補う。version 省略時は要素数で判定し、4要素は現行形式
+  // として扱う。変換できない場合は null。
+  function normalizeCoordinateOverride(over, base, version) {
+    if (!Array.isArray(over)) return null;
+    if (over.length >= 5) return [over[0], over[2], over[3], over[4]];
+    if (over.length === 4 && typeof version === "number" && version <= 7) {
+      return [over[0], over[2], over[3], base ? base[3] : undefined];
+    }
+    return over.slice();
+  }
+  // 初期座標に利用者の上書き（表示区分ID -> [4軸]）を重ねる。
+  // 旧設定の上書きは normalizeCoordinateOverride で現行形式へ変換する
+  // （version は設定バージョン。省略時は要素数で判定する）。
   // 座標のない諸派・無所属への上書きは受け付けない（一律30%の扱いを保つ）。
-  function mergedCoordinates(overrides) {
+  function mergedCoordinates(overrides, version) {
     var out = {};
     Object.keys(PARTY_COORDINATES).forEach(function (g) {
       var base = PARTY_COORDINATES[g];
-      var over = overrides && Array.isArray(overrides[g]) ? overrides[g] : null;
+      var over = overrides
+        ? normalizeCoordinateOverride(overrides[g], base, version) : null;
       out[g] = base.map(function (v, i) {
         var o = over && typeof over[i] === "number" && isFinite(over[i])
           ? over[i] : v;
@@ -231,7 +245,7 @@
     });
     return out;
   }
-  // 5軸差のRMS（二乗平均平方根）。座標がなければ null。
+  // 4軸差のRMS（二乗平均平方根）。座標がなければ null。
   function coordinateDistance(coordsA, coordsB) {
     if (!coordsA || !coordsB) return null;
     var sum = 0;
@@ -256,10 +270,12 @@
   }
   /**
    * 票の移転率（%）の自動計算。
-   *   移転率 = 5 + 70 × exp(-(距離÷5)²)   距離は思想座標5軸差のRMS
+   *   移転率 = 5 + 70 × exp(-(距離÷5)²)   距離は思想座標4軸差のRMS
    *   連立相手・推薦関係なら +15（上限85）。同政党内は90。
    *   無所属・諸派が関わる場合は一律30。
-   * options: {coordinates: 座標の上書き, recommended: 推薦関係を明示する場合 true,
+   * options: {coordinates: 座標の上書き, coordinatesVersion: 旧設定の
+   *           設定バージョン（旧形式の座標配列の変換用）,
+   *           recommended: 推薦関係を明示する場合 true,
    *           fromProfile / toProfile: 推薦欄から推薦関係を判定する場合のプロフィール}
    * 戻り値: {rate, baseRate, bonus, distance, reason}
    *   reason: "sameParty" | "independent" | "distance" | "coalitionOrRecommendation"
@@ -273,7 +289,7 @@
     if (gFrom === gTo) {
       return { rate: 90, baseRate: 90, bonus: 0, distance: 0, reason: "sameParty" };
     }
-    var coords = mergedCoordinates(options.coordinates);
+    var coords = mergedCoordinates(options.coordinates, options.coordinatesVersion);
     var distance = coordinateDistance(coords[gFrom], coords[gTo]);
     if (distance === null) {
       return { rate: 30, baseRate: 30, bonus: 0, distance: null, reason: "independent" };
@@ -302,7 +318,8 @@
   /**
    * 不出馬候補の票の配分（%）。
    * recipients: 同じ選挙区の残りの候補者 [{id, party, profile}]。
-   * options: {coordinates: 座標の上書き, fromProfile,
+   * options: {coordinates: 座標の上書き, coordinatesVersion: 旧設定の
+   *           設定バージョン, fromProfile,
    *           manualShares: {候補者ID: %} | null}
    *
    * 自動配分（manualShares なし）:
@@ -337,6 +354,7 @@
     var allocations = (recipients || []).map(function (r) {
       var detail = transferRateDetail(fromParty, r.party, {
         coordinates: options.coordinates,
+        coordinatesVersion: options.coordinatesVersion,
         fromProfile: options.fromProfile,
         toProfile: r.profile
       });
@@ -973,7 +991,9 @@
    *   indFixedVoteShares: {candidateId: 固定票割合%}
    *                                        // 無所属・小選挙区候補者別。
    *                                        // 省略時は新前元による初期値
-   *   partyCoordinates: {groupId: [5軸]} // 思想座標の上書き。省略時は初期座標
+   *   partyCoordinates: {groupId: [4軸]} // 思想座標の上書き。省略時は初期座標
+   *   partyCoordinatesVersion / version: 旧形式の座標配列を渡す場合の
+   *                                        設定バージョン（変換用）
    *   withdrawn: {candidateId: true}      // 小選挙区の不出馬（全政党分）
    *   voteAllocations: {candidateId: {manual: true, shares: {candidateId: %}}}
    *                                        // 不出馬候補の票の配分の手動調整分のみ。
@@ -1024,6 +1044,10 @@
     var shohaFixedVoteShares = state.shohaFixedVoteShares || {};
     var indFixedVoteShares = state.indFixedVoteShares || {};
     var partyCoordinates = state.partyCoordinates || {};
+    var partyCoordinatesVersion =
+      typeof state.partyCoordinatesVersion === "number"
+        ? state.partyCoordinatesVersion
+        : (typeof state.version === "number" ? state.version : undefined);
     var voteAllocations = state.voteAllocations || {};
     var legacyVoteTransfers = state.voteTransfers || {};
     var profiles = data.profiles || {};
@@ -1154,6 +1178,7 @@
           autoRate = transferRate(fromCand.party,
             effCandidate(legacyEntry.candidate).party, {
               coordinates: partyCoordinates,
+              coordinatesVersion: partyCoordinatesVersion,
               fromProfile: profiles[fromId],
               toProfile: profiles[legacy.to]
             });
@@ -1163,6 +1188,7 @@
       }
       var allocation = voteAllocation(fromCand.party, recipients, {
         coordinates: partyCoordinates,
+        coordinatesVersion: partyCoordinatesVersion,
         fromProfile: profiles[fromId],
         manualShares: manualShares
       });
@@ -1416,6 +1442,7 @@
     PARTY_COORDINATES: PARTY_COORDINATES,
     COALITION_PAIRS: COALITION_PAIRS,
     isCoalitionPair: isCoalitionPair,
+    normalizeCoordinateOverride: normalizeCoordinateOverride,
     mergedCoordinates: mergedCoordinates,
     coordinateDistance: coordinateDistance,
     recommendationGroups: recommendationGroups,

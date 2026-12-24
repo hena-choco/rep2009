@@ -64,7 +64,7 @@
     fixedVoteShares: defaultFixedVoteShares(), // groupId -> 固定票割合%（仮定・変更可）
     shohaFixedVoteShares: defaultShohaFixedVoteShares(), // 諸派の政党コード -> 固定票割合%
     indFixedVoteShares: {}, // 無所属候補者ID -> 固定票割合%（上書きのみ。新前元初期値が既定）
-    partyCoordinates: defaultPartyCoordinates(), // groupId -> 思想座標[5軸]（暫定評価・変更可）
+    partyCoordinates: defaultPartyCoordinates(), // groupId -> 思想座標[4軸]（暫定評価・変更可）
     withdrawn: {},
     voteAllocations: {}, // candidateId -> {manual: true, shares: {candidateId: %}}
                         // 不出馬候補の票の配分の手動調整分のみ。指定がなければ
@@ -121,7 +121,7 @@
       // 政党別の固定票割合初期値を更新。旧設定（version 6以前）には
       // 党派別・候補者別の値がないため、読み込み時に初期値を補う
       // （旧グループ値を初期値から変えていた場合はその値を引き継ぐ）。
-      // version 8: 思想座標に5軸目（エネルギー）を追加。旧設定（4軸）を
+      // version 8: 思想座標にエネルギー軸を追加。旧設定（エネルギー軸なし）を
       // 読み込む場合は、エネルギー軸に初期値を補う。
       // version 9: 組閣のデフォルト配置（再任＋専門タグ自動提案）を追加し、
       // 各行に source / reason（配置の根拠）を持つ。旧設定（version 8以前）で
@@ -131,7 +131,10 @@
       // 残りの候補者全員への思想座標別自動配分に変更。手動調整分だけを
       // voteAllocations に保存する。旧設定（version 9以前）の voteTransfers
       // （譲る相手指定）は、その相手への一本化配分として移行する。
-      version: 10, support: state.support,
+      // version 11: 思想座標を4軸（経済・安全保障・価値観・エネルギー）に
+      // 変更。旧設定（version 10以前）の座標配列は2番目の要素を除いて
+      // 読み込み、version 7以前はエネルギー軸に初期値を補う。手動配分は不変。
+      version: 11, support: state.support,
       fixedVoteShares: state.fixedVoteShares,
       shohaFixedVoteShares: state.shohaFixedVoteShares,
       indFixedVoteShares: state.indFixedVoteShares,
@@ -213,12 +216,14 @@
         });
       });
     }
-    // 思想座標は5軸。旧設定（version 7以前・4軸）には5軸目がないため、
-    // 初期値（エネルギー軸の暫定評価）で補う。
+    // 思想座標は4軸（経済・安全保障・価値観・エネルギー）。旧設定
+    // （version 10以前）の座標配列は2番目の要素を除いて読み込み、
+    // version 7以前（エネルギー軸なし）はエネルギーに初期値を補う。
     state.partyCoordinates = defaultPartyCoordinates();
     if (c.partyCoordinates) Object.keys(state.partyCoordinates).forEach(function (g) {
-      var arr = c.partyCoordinates[g];
-      if (!Array.isArray(arr)) return;
+      var arr = engine.normalizeCoordinateOverride(
+        c.partyCoordinates[g], state.partyCoordinates[g], c.version);
+      if (!arr) return;
       state.partyCoordinates[g] = state.partyCoordinates[g].map(function (def, i) {
         var v = arr[i];
         return typeof v === "number" && isFinite(v)
@@ -620,7 +625,7 @@
   window.addEventListener("hashchange", applyHash);
 
   // ---- 支持率・政策スライダー（2017年版の構成に統一）----
-  // 政党支持率／固定票・浮動票／思想座標（5軸）の3部構成。
+  // 政党支持率／固定票・浮動票／思想座標（4軸）の3部構成。
   // 定義・仮定の根拠はREADMEに置き、画面の説明は各セクション冒頭2行程度に留める。
   // 諸派は党派（政党コード）ごとに、無所属は小選挙区候補者ごとに
   // （候補者調整画面）設定でき、ここの無所属スライダーは比例・全体用。
@@ -713,7 +718,7 @@
           }));
       });
     }
-    // 思想座標5軸（公約に基づく暫定評価）。無所属・諸派は座標なし。
+    // 思想座標4軸（公約に基づく暫定評価）。無所属・諸派は座標なし。
     var ideologyWrap = document.getElementById("ideology-sliders");
     if (ideologyWrap) {
       ideologyWrap.innerHTML = "";
